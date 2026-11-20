@@ -4,11 +4,11 @@
 
 | 資料夾 | 網站名稱 | 網址 | 備份狀態 |
 |---|---|---|---|
-| 藥理學B1-期末複習 | CMU_藥理學B1期末複習_1151_D45菜菜撈撈_v1.4 | [開啟](https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq) | ✅ 完整 |
-| 微免B1-期末複習 | CMU_微免B1期末複習_1151_D45菜菜撈撈_v1.5 | [開啟](https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X) | ✅ 完整 |
-| 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v1.3 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) | ✅ 完整 |
+| 藥理學B1-期末複習 | CMU_藥理學B1期末複習_1151_D45菜菜撈撈_v1.5 | [開啟](https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq) | ✅ 完整 |
+| 微免B1-期末複習 | CMU_微免B1期末複習_1151_D45菜菜撈撈_v1.6 | [開啟](https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X) | ✅ 完整 |
+| 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v1.4 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) | ✅ 完整 |
 | 牙體復形學-期中複習 | CMU_OD期中複習_1151_D45菜菜撈撈_v2.1 | [開啟](https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa) | ✅ 完整 |
-| 大體解剖學B-全範圍複習 | CMU大體解剖學B全範圍複習_1151_D45菜菜撈撈_v1.1 | [開啟](https://claude.ai/artifact/8FC1G7wgnNL2CMzXQtDvSw) | ✅ 完整 |
+| 大體解剖學B-全範圍複習 | CMU大體解剖學B全範圍複習_1151_D45菜菜撈撈_v1.2 | [開啟](https://claude.ai/artifact/8FC1G7wgnNL2CMzXQtDvSw) | ✅ 完整 |
 | 病理學C-期末複習 | CMU_病理學C期末複習_1151_D45菜菜撈撈_v1.0 | [開啟](https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny) | ✅ 完整 |
 
-最後整理：2026-11-20
+最後整理：2026-11-21
