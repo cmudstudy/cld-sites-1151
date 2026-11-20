@@ -9,5 +9,6 @@
 | 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v1.3 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) | ✅ 完整 |
 | 牙體復形學-期中複習 | CMU_OD期中複習_1151_D45菜菜撈撈_v2.1 | [開啟](https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa) | ✅ 完整 |
 | 大體解剖學B-全範圍複習 | CMU大體解剖學B全範圍複習_1151_D45菜菜撈撈_v1.1 | [開啟](https://claude.ai/artifact/8FC1G7wgnNL2CMzXQtDvSw) | ✅ 完整 |
+| 病理學C-期末複習 | CMU_病理學C期末複習_1151_D45菜菜撈撈_v1.0 | [開啟](https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny) | ✅ 完整 |
 
 最後整理：2026-11-20
