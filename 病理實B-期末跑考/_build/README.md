@@ -32,17 +32,10 @@ json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, inden
 - 題目 id：`<章前綴><兩位數>`，章前綴 `cv` 心血管、`hm` 造血、`rp` 呼吸、`ur` 腎泌尿、`gi` 胃腸肝膽、`gb` 生殖乳房。id 就是作答紀錄的 key，要加題只能往後加新 id；拿掉的題目只能不顯示，id 不可重用。
 - 已拿掉不用的 id：cv19、cv20、cv22、cv23、ur21、ur27（標註遮不乾淨）、cv24（D43 的陳舊性心肌梗塞和 D44 衝突）。
 
-## 這個資料夾的檔案
-| 檔案 | 內容 |
-|---|---|
-| `mask.py` | 遮圖上燒進去的標註：藍、綠、淡綠圈、紅筆（`--red`）、白底黑字標籤、黑字黑框（`--dark`，D43 用，逐張看過才開） |
-| `textbox.py` | D43 共筆直接打在圖上的灰黑色中文字，整塊 inpaint（逐張看過才用；cv24 當時另外手動補一塊） |
-| `build_fig_v11.py` | v1.1 新圖的做法：D43 共筆抽圖＋遮標註；L08 用講義內嵌原圖當作答圖、頁面裁切當原圖 |
-| `items_v11.py` | v1.1 新增的 99 題對應表：來源圖檔、頁碼、這張圖看得到什麼、干擾選項；新診斷的看片重點 |
-| `build_data_v11.py` | 以舊 data.json 為底加入新題的做法（加題範本） |
-| `test_site.py` | Playwright 實測（多寬度、作答、錯題本、收藏本、重整保留） |
+## 製作時用的程式
+當時的抽圖、遮標註、加題、實測程式都沒有保留（2026-11-21 刪除）：它們產生的題目與圖片已經全部在 `../index.html` 與 `../fig/` 裡，通用的做法（抽圖 `pdf_figs.py`、組裝 `build.py`、遮標註方法、實測項目）都在 `image-id-drill-site` skill。需要時照 skill 重做即可；若要舊版程式，可在本 repo 2026-11-21 的 commit 歷史找到。
 
-v1.0 的舊流程（dx.py、items.py、groups.py、build_data.py、extract.py、build_fig.py）已經被「直接以 data.json 為底加題」取代，沒有保留；裡面的看片重點、干擾選項、選項寫法都已經在 data.json 裡。
+遮標註的經驗值（重寫時參考）：D43 共筆與玻片總整的標註有純藍、純綠、淡綠圈、鮮紅手寫、白底黑字標籤，以及直接打在圖上的黑字黑框與灰黑中文字；藍綠紅用顏色差抓、黑字用「低飽和度＋細筆畫」抓，inpaint 後羽化貼回，黑字要逐張看過才遮，避免遮到組織。
 
 ## 圖片來源
 | 來源 | 用在哪 |
@@ -70,9 +63,9 @@ v1.0 的舊流程（dx.py、items.py、groups.py、build_data.py、extract.py、
 
 ## 重建 / 更新步驟
 1. 從 `../index.html` 取回 data.json（上面的程式）。
-2. 新圖：`pdfimages -j -p <PDF> ex/<代號>/i` 抽圖 → `mask.py`（必要時 `textbox.py`）遮標註；講義用 `pdftoppm -r 200` 轉頁後依投影片圖框裁切當原圖、內嵌原圖縮到同尺寸當作答圖。
-3. 照 `build_data_v11.py` 的寫法加新題（id 往後加）。
-4. 一律從考前小窩抓最新 kit：`python3 <kit>/scripts/build.py <kit>/assets/template.html data.json theme.css out/index.html --prompt <kit>/references/prompt.md` → `align_check.py` → `python3 -I test_site.py`。
+2. 新圖：今年講義用 skill 的 `pdf_figs.py --both`（像 L08 一樣，內嵌原圖沒有標註就直接當作答圖、有標註的當原圖）；共筆圖遮標註見上面的經驗值。
+3. 以 data.json 為底加新題（id 往後加），新診斷補看片重點、鑑別與當干擾選項時的說明。
+4. 一律從考前小窩抓最新 kit：`python3 <kit>/scripts/build.py <kit>/assets/template.html data.json theme.css out/index.html --prompt <kit>/references/prompt.md` → `align_check.py` → 照 skill 的項目用 Playwright 實測。
 5. 發布時只傳 index.html 與改動的圖；發布後同步回這個 repo。
 
 ## 版本紀錄
