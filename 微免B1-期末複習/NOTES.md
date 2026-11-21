@@ -1,0 +1,28 @@
+# 微免B1 期末複習網 — 維護備忘
+
+網址：https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X（slug `459e70f4-e573-44cd-922e-8b8133a0a076`）
+範圍：L09–L16，**內文以今年 1151 上課講義為準**；去年（D44）共筆 n09–n16 只作參考與取圖。期末考 2027/01/05。
+
+## 只有這一個網站
+2026-11-14 曾誤建第二個網站，已合併回本站並刪除。要改網站一律發布到上面的 slug，不要新建。
+
+## 絕對不能改（改了所有人的進度與雲端同步會歸零）
+- `site.storageKey` = `cmu-micro-fin`
+- `site.dbDoc` = `progress`
+- 節的 id 或切法有變動時，改用 `contentVersion` ＋ `secMap`（目前 `contentVersion` = `2026-11-14-merge`）。現在已經有人在用，下次換 `contentVersion` 時 `secMap` 要列出「舊 id → 新 id」，不能再用空的 `{}`。規則見 `interactive-review-site` skill 的 schema.md。
+
+## 必考標記的兩種來源（每則都附出處）
+- 出處 `L09 p.11` → 今年講義原文，依考古題重複頻率判定，**不是老師親口說的**。
+- 出處 `共筆 n09 p.4` → 去年共筆裡老師親口說的標記（師說、常考、不會考）。
+
+## 圖
+`fig/` 底下的圖：L09–L15 取自去年共筆，L16 取自今年 L16 講義。檔名就是 data.json 的 `figSize` 代號。
+
+## 修改流程
+1. 從此資料夾的 `index.html` 取出 `<script id="site-data">`（data.json）與 `<style id="theme">`（theme.css）。
+2. 改 data.json，用 `interactive-review-site` skill 的 `build.py` 以最新模板重新組裝。
+3. 用 `publish_files` 發布到原 slug，版本號遞增（`pageTitle`、`version`、`sub` 一起改），並更新此資料夾。
+
+## 待辦
+- [ ] 今年（D45）共筆出來後，把內文與今年老師的口頭標記補進來，取代沿用的去年共筆標記。
+- [ ] L09–L15 目前用去年共筆的圖，之後可考慮換成今年講義的圖。
