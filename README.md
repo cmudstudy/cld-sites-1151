@@ -5,7 +5,7 @@
 | 資料夾 | 網站名稱 | 網址 | 備份狀態 |
 |---|---|---|---|
 | 牙體復形學-期末刷題 | CMU牙體復形學期末刷題_1151_D45菜菜撈撈_v1.1 | [開啟](https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW) | ✅ 完整 |
-| 藥理學B1-期末刷題 | CMU藥理學B1期末刷題_1151_D45菜菜撈撈_v1.1 | [開啟](https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc) | ✅ 完整 |
+| 藥理學B1-期末刷題 | CMU藥理學B1期末刷題_1151_D45菜菜撈撈_v1.2 | [開啟](https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc) | ✅ 完整 |
 | 藥理學B1-期中刷題 | CMU藥理學B1期中刷題_1151_D45菜菜撈撈_v3.2 | [開啟](https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR) | ✅ 完整 |
 | 公衛-期末刷題 | CMU公衛期末刷題_1151_D45菜菜撈撈_v1.1 | [開啟](https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj) | ✅ 完整 |
 | 公衛-期中刷題 | CMU公衛期中刷題_1151_D45菜菜撈撈_v3.1 | [開啟](https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T) | ✅ 完整 |
@@ -16,4 +16,4 @@
 | 牙體復形學-期中刷題 | CMU牙體復形學期中刷題_1151_D45菜菜撈撈_v1.1 | [開啟](https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS) | ✅ 完整 |
 | 大體解剖學B-全範圍刷題 | CMU大體解剖學B全範圍刷題_1151_D45菜菜撈撈_v1.0 | [開啟](https://claude.ai/artifact/K7JS2fhP2FMixgLPGw7xFt) | ✅ 完整 |
 
-最後整理：2026-11-21
+最後整理：2026-11-23
