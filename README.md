@@ -4,7 +4,7 @@
 
 | 資料夾 | 網站名稱 | 網站最後更新 | 網址 | 備份狀態 |
 |---|---|---|---|---|
-| 藥理學B1-期末複習 | CMU_藥理學B1期末複習_1151_D45菜菜撈撈_v1.7 | 2026-11-26 | [開啟](https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq) | ✅ 完整 |
+| 藥理學B1-期末複習 | CMU_藥理學B1期末複習_1151_D45菜菜撈撈_v1.8 | 2026-11-26 | [開啟](https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq) | ✅ 完整 |
 | 微免B1-期末複習 | CMU_微免B1期末複習_1151_D45菜菜撈撈_v1.7 | 2026-11-26 | [開啟](https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X) | ✅ 完整 |
 | 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v1.5 | 2026-11-26 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) | ✅ 完整 |
 | 牙體復形學-期中複習 | CMU_OD期中複習_1151_D45菜菜撈撈_v2.1 | 2026-11-07 | [開啟](https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa) | ✅ 完整 |
