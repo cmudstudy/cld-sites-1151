@@ -1,4 +1,4 @@
-# cla-practical-sites-backup（跑考網備份）
+# cla-image-sites-backup（跑考網備份）
 
 已發布跑考網的備份，每個網站一個資料夾。資料夾裡的 `index.html` 就是網站本體，下載後用瀏覽器打開即可離線使用。
 
