@@ -2,7 +2,7 @@
 
 這個 repo 放 1151 學期所有讀書網站（刷題、複習、認圖片）的本體與備份，以及考前小窩的 GitHub 版。每個網站一個資料夾，資料夾裡的 `index.html` 就是網站本體，下載後用瀏覽器打開也能離線使用。
 
-- **GitHub Pages 網址**：https://cmudstudy.github.io/cld-sites-1151/ （根目錄會自動跳到考前小窩 `xiaowo/`；要在 repo 的 Settings → Pages 選 main、/(root) 才會生效）
+- **GitHub Pages 網址**：https://cmudstudy.github.io/cld-sites-1151/ （根目錄會自動跳到這學期的考前小窩 `study-hub-site-1151/`；要在 repo 的 Settings → Pages 選 main、/(root) 才會生效）
 - 網站網址＝`https://cmudstudy.github.io/cld-sites-1151/<資料夾>/`
 
 ## 分支
@@ -39,14 +39,14 @@
 
 | 資料夾 | 內容 |
 |---|---|
-| `xiaowo/` | 考前小窩 GitHub 版（study-hub-site 用 `--target pages` build；`kit/` 是網頁製作教學面板讀的工具組）。正本 data.json 在 `cmudstudy/cld-study-site-skills` 的 `kaoqian-xiaowo/data.json` |
-| `index.html` | 跳轉到 `xiaowo/` |
+| `study-hub-site-1151/` | 這學期的考前小窩（每學期獨立一個，下學期是 `cld-sites-1152` 的 `study-hub-site-1152/`）。`index.html`＝GitHub 版（study-hub-site 用 `--target pages` build，`pagesBase` 為 `../`）；`index-claude.html`＝Claude 版 artifact（https://claude.ai/artifact/REGepkZ1k3JbTyvjPHvEE9）的備份；`data.json`＝**這學期小窩的資料正本**，兩個版本都由它 build；`kit/`＝網頁製作教學面板讀的工具組（兩個版本共用） |
+| `index.html` | 跳轉到 `study-hub-site-1151/` |
 
 有些網站資料夾另外有 `NOTES.md`、`README_備份說明.md` 或 `_build/`：維護備忘與重建說明，網站本身用不到。
 
 ## 歷史
 
-2026-12-01 由 `mayshowgunsmore/cla-quiz-sites-backup`、`cla-review-sites-backup`、`cla-image-sites-backup` 三個舊備份 repo 連同 git 歷史合併而來，資料夾從中文名改成上表的英文短名（「原名」欄）。舊 repo 已封存，內容不再更新。
+2026-12-01 由 `mayshowgunsmore/cla-quiz-sites-backup`、`cla-review-sites-backup`、`cla-image-sites-backup` 三個舊備份 repo 連同 git 歷史合併而來，資料夾從中文名改成上表的英文短名（「原名」欄）。考前小窩的 Claude 版備份與 data.json 同日從 `cmudstudy/cld-study-site-skills` 的 `kaoqian-xiaowo/` 搬進 `study-hub-site-1151/`。舊 repo 已封存，內容不再更新。
 
 最後整理：2026-12-01
 
