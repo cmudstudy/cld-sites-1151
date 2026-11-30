@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>CMU_OD實期中跑考_1151_D45菜菜撈撈_v1.4</title>
+<style id="theme">
+/* 版面：手機單欄＋底部分頁；980px 以上改左側目錄。米黃方格紙、奶油紙卡、紙膠帶、螢光筆。 */
+:root{
+  --paper:#FAF4E4;--grid:#EADFC4;--surface:#FFFDF6;--surface2:#F4ECD8;
+  --ink:#332E26;--muted:#7A6F5C;--line:#DED0B2;
+  --blue:#2F6FD0;--blue-soft:#DCE8FA;
+  --red:#D1543F;--red-soft:#FAE2DB;
+  --green:#5F8B57;--green-soft:#E2EEDE;
+  --hi:#F7D257;--hi-soft:#FCEFC2;--hi-ink:#8A6A10;--on-hi:#2E2A24;
+  --tape:#BFD9E6;--mask:#D9CCAE;
+  --good:#3F7A46;--bad:#B8422F;--on-blue:#FFFFFF;--photo:#FFFFFF;--main:#6B4F2A;--on-main:#FFFDF6;
+  --sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  --hand:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15130F;--grid:#1E1B15;--surface:#211E17;--surface2:#2B271E;
+  --ink:#EFE7D5;--muted:#A99C84;--line:#3D3729;
+  --blue:#7FAEF2;--blue-soft:#1E2C44;
+  --red:#F0917E;--red-soft:#3C241E;
+  --green:#8FBE86;--green-soft:#1F2E1D;
+  --hi:#F7D257;--hi-soft:#3B3014;--hi-ink:#F0CB64;--on-hi:#2E2A24;
+  --tape:#35505C;--mask:#4A4334;
+  --good:#7FC08A;--bad:#F08E78;--on-blue:#14202F;--photo:#E9E4D8;--main:#E2C393;--on-main:#2A2116;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#15130F;--grid:#1E1B15;--surface:#211E17;--surface2:#2B271E;
+  --ink:#EFE7D5;--muted:#A99C84;--line:#3D3729;
+  --blue:#7FAEF2;--blue-soft:#1E2C44;
+  --red:#F0917E;--red-soft:#3C241E;
+  --green:#8FBE86;--green-soft:#1F2E1D;
+  --hi:#F7D257;--hi-soft:#3B3014;--hi-ink:#F0CB64;--on-hi:#2E2A24;
+  --tape:#35505C;--mask:#4A4334;
+  --good:#7FC08A;--bad:#F08E78;--on-blue:#14202F;--photo:#E9E4D8;--main:#E2C393;--on-main:#2A2116;
+  color-scheme:dark;
+}
+
+</style>
+<style id="base">
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.75;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+a{color:var(--blue)}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.35}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+
+/* 頂列 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:2px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:8px;min-height:52px;padding-block:6px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-title{font-weight:900;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:.9rem;white-space:nowrap}
+.ibtn.on{background:var(--hi);border-color:var(--hi-ink);color:var(--on-hi)}
+
+/* 外框 */
+.shell{display:block}
+.side{display:none}
+.wrap{max-width:860px;margin:0 auto;padding-block:22px 110px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stack{display:flex;flex-direction:column;gap:22px}
+
+/* 底部分頁 */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:2px solid var(--line);
+  display:grid;grid-template-columns:repeat(var(--tabs,6),1fr);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs button{min-height:54px;border:0;background:none;font-size:.82rem;font-weight:700;color:var(--muted);border-top:3px solid transparent;margin-top:-2px}
+.tabs button.on{color:var(--blue);border-top-color:var(--blue)}
+
+/* 卡片 */
+.card{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:4px;box-shadow:2px 3px 0 var(--line);padding:18px 16px}
+.tape::before{content:"";position:absolute;top:-11px;left:22px;width:76px;height:22px;background:var(--tape);opacity:.85;transform:rotate(-2.5deg);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px)}
+.hero h1{font-size:1.7rem;font-weight:900;letter-spacing:.01em}
+.hero h1 .mk{background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%)}
+.eyebrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.folds{margin-top:12px;display:flex;flex-direction:column}
+.folds details{border-top:1.5px dashed var(--line)}
+.folds summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::before{content:"＋";color:var(--blue);margin-right:8px;font-family:var(--mono)}
+.folds details[open] summary::before{content:"－"}
+.folds .body{padding:0 0 14px;font-size:.95rem}
+.folds .body ul{margin:6px 0;padding-left:1.2em}
+.prompt{white-space:pre-wrap;font-family:var(--mono);font-size:.78rem;line-height:1.6;background:var(--surface2);border:1.5px solid var(--line);border-radius:4px;padding:12px;max-height:320px;overflow:auto;margin:8px 0 0}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat .lab{font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.stat .num{font-family:var(--mono);font-weight:800;font-size:2.1rem;line-height:1.15;color:var(--red);font-variant-numeric:tabular-nums}
+.stat .num.b{color:var(--blue)}
+.stat .sub{font-size:.8rem;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;color:var(--blue);font-weight:700;font-size:.85rem;text-decoration:underline}
+.daterow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.daterow input{font:inherit;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);max-width:100%}
+
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:.9rem}
+.pill.on{background:var(--hi);border-color:var(--hi-ink);color:var(--on-hi)}
+.pill.primary{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.pill.off{color:var(--muted);background:var(--surface2);border-style:dashed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+.chlist{display:grid;gap:14px;grid-template-columns:1fr}
+.chcard{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:4px;box-shadow:2px 3px 0 var(--line);padding:14px 16px}
+.chcard .no{font-family:var(--hand);font-weight:800;color:var(--red);font-size:.85rem}
+.chcard .t{font-weight:800;font-size:1.08rem;display:block}
+.chcard .en{display:block;font-size:.8rem;color:var(--muted)}
+.chcard .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bar{height:6px;background:var(--surface2);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+
+.tag{display:inline-block;border-radius:4px;font-size:.7rem;font-weight:800;padding:1px 7px;line-height:1.7;white-space:normal}
+.tag.hl{background:var(--hi-soft);color:var(--hi-ink)}
+.tag.hw{background:var(--blue-soft);color:var(--blue)}
+.tag.rd{background:var(--red-soft);color:var(--red)}
+.tag.gn{background:var(--green-soft);color:var(--green)}
+.tag.pg{background:var(--surface2);color:var(--muted);font-family:var(--mono)}
+
+.pagehead h2{font-size:1.4rem;font-weight:900}
+.pagehead .en{color:var(--muted);font-size:.85rem}
+.plain{border-left:5px solid var(--blue);background:var(--blue-soft);border-radius:0 4px 4px 0;padding:10px 14px;font-size:.95rem}
+.plain b{color:var(--blue)}
+body.mask .plain{display:none}
+.note{border-left:5px solid var(--red);background:var(--red-soft);border-radius:0 4px 4px 0;padding:8px 12px;font-size:.88rem;margin-top:10px}
+.note.g{border-color:var(--green);background:var(--green-soft)}
+.note.b{border-color:var(--blue);background:var(--blue-soft)}
+
+/* 器械卡 */
+.inst{display:grid;gap:12px;grid-template-columns:1fr}
+.photo{display:block;width:100%;padding:8px;border:1.5px solid var(--line);border-radius:4px;background:var(--photo);min-height:44px}
+.photo img{display:block;margin:0 auto;max-width:100%;height:auto;max-height:230px;width:auto}
+.inst h3{font-size:1.12rem;font-weight:800}
+.inst h3 .zh{font-weight:700}
+.inst dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.95rem}
+.inst dt{font-weight:800;color:var(--muted);font-size:.8rem;padding-top:3px;white-space:nowrap}
+.inst dd{margin:0;min-width:0}
+.inst dd ul{margin:0;padding-left:1.1em}
+.inst .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.inst details{margin-top:8px;font-size:.85rem}
+.inst details summary{min-height:44px;display:flex;align-items:center;color:var(--blue);font-weight:700;cursor:pointer}
+.inst details p{margin:0 0 6px;color:var(--muted)}
+.star{min-height:44px;min-width:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:.82rem;font-weight:700;padding:0 12px}
+.star.on{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.k{border-radius:3px;padding:0 2px;background:linear-gradient(transparent 68%,var(--hi-soft) 68%)}
+body.mask .k{background:var(--mask);color:transparent;cursor:pointer;user-select:none}
+body.mask .k *{color:transparent}
+body.mask .k.show{background:var(--hi-soft);color:inherit}
+body.mask .k.show *{color:inherit}
+
+/* 口訣 */
+.mn{border:2px solid var(--hi);border-radius:4px;background:var(--surface);overflow:hidden}
+.mn .h{background:var(--hi-soft);color:var(--hi-ink);font-weight:800;font-size:.82rem;padding:4px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mn .m{font-family:var(--hand);font-weight:800;font-size:1.3rem;color:var(--red);padding:8px 12px 0}
+.mn .a{padding:4px 12px 10px;font-size:.92rem}
+
+/* 托盤 */
+.tray .photo img{max-height:none;width:100%}
+.tlist{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+.tlist li{display:grid;grid-template-columns:2.2em 1fr;gap:6px;padding:7px 4px;border-bottom:1px dashed var(--line);align-items:start;min-width:0}
+.tlist .n{font-family:var(--mono);font-weight:800;color:var(--red);text-align:right}
+.tlist .b{min-width:0}
+.tlist li.hl .nm{background:linear-gradient(transparent 55%,var(--hi) 55%,var(--hi) 95%,transparent 95%)}
+.tlist .x{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.jump{background:none;border:0;padding:0;color:var(--blue);font-size:.8rem;font-weight:700;text-decoration:underline;min-height:28px}
+
+/* 圖 */
+figure{margin:0}
+figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+.diag svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.diag ol{margin:8px 0 0;padding-left:1.4em;font-size:.92rem}
+.tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:.8rem;color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .jump{font-size:.92rem;text-align:left}
+
+/* 測驗 */
+.quiz>summary{min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;cursor:pointer}
+.q{border-top:1.5px dashed var(--line);padding:14px 0}
+.q .src{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
+.q .stem{font-weight:700;margin:4px 0 8px}
+.q .photo{max-width:420px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:8px 12px;background:var(--surface2);border:1.5px solid var(--line);border-radius:8px}
+.opt.ok{background:var(--green-soft);border-color:var(--green)}
+.opt.no{background:var(--red-soft);border-color:var(--red)}
+.opt.lock{cursor:default}
+.opt .ex{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.verdict{font-weight:800;margin-top:8px}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
+
+/* 跑考練習 */
+.drillcard{text-align:center}
+.drillcard .photo img{max-height:300px}
+.timer{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:10px 0}
+.timer i{display:block;height:100%;background:var(--red);width:100%}
+.flip{min-height:120px;border:1.5px dashed var(--line);border-radius:8px;padding:14px;background:var(--surface2);width:100%;text-align:center}
+.flip .big{font-size:1.25rem;font-weight:800}
+.rowc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.lab2{font-size:.8rem;font-weight:800;color:var(--muted);margin:10px 0 6px}
+
+.pill.good{background:var(--green-soft);border-color:var(--green);color:var(--good)}
+.pill.bad{background:var(--red-soft);border-color:var(--red);color:var(--bad)}
+.pill.out{background:var(--red);border-color:var(--red);color:var(--surface)}
+.pill.wb{border-color:var(--red);color:var(--red)}
+.clock{font-family:var(--mono);font-weight:800;font-size:.9rem;color:var(--muted);text-align:left;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.next{font-size:.85rem;color:var(--muted);margin-top:6px}
+.flip{display:block}
+.pbox{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{display:block;width:100%;height:100%}
+.ring .rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring .rc b{font-family:var(--mono);font-size:1.5rem;color:var(--blue)}
+.ring .rc span{font-size:.72rem;color:var(--muted);font-family:var(--mono)}
+.pinfo .lab{font-weight:900;font-size:1.08rem}
+.pinfo .sub{font-size:.84rem;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.dot.b{background:var(--blue)}.dot.g{background:var(--green)}
+.wlist{display:flex;flex-direction:column}
+.wrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 2px;border-bottom:1px dashed var(--line);text-align:left;cursor:pointer}
+.wrow:not(label){grid-template-columns:minmax(0,1fr);cursor:default}
+.wrow input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--hi-ink)}
+.wrow .b{min-width:0}.wrow .b b{display:block}
+.wrow .x{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px}
+.pill.sm{min-height:36px;padding:0 12px;font-size:.82rem}
+.pill.wide{min-width:200px}
+.pill.rec{border-color:var(--hi-ink)}
+.pill .rt{font-size:.68rem;background:var(--hi);color:var(--on-hi);border-radius:999px;padding:0 6px;margin-left:6px}
+.starb.on{background:var(--hi-soft);border-color:var(--hi-ink);color:var(--hi-ink)}
+.ghost{background:none;border:0;color:var(--muted);font-weight:700;font-size:.88rem;min-height:44px;padding:0 10px;border-radius:999px}
+.ghost:hover{color:var(--hi-ink);background:var(--hi-soft)}
+.spread{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .pill{white-space:nowrap;padding:0 8px}
+.card>h3,.card .spread>h3{font-size:1.12rem;font-weight:900}
+.dp>.card{display:flex;flex-direction:column;gap:12px}
+.dp>.card>*{min-width:0}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--surface);font-family:var(--hand);font-size:.85rem;margin-right:8px;vertical-align:2px}
+.wb-entry{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wb-entry h3{font-size:1.12rem;font-weight:900}
+.wb-entry>b{font-family:var(--mono);font-size:1.6rem;color:var(--red)}
+details.info summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue);font-weight:800;font-size:.92rem}
+ol.howto{margin:4px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.units{display:grid;gap:10px;grid-template-columns:1fr}
+.unit{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);box-shadow:2px 3px 0 var(--line);cursor:pointer;min-width:0}
+.unit.on{border-color:var(--hi-ink);background:var(--hi-soft)}
+.unit input{position:absolute;top:12px;right:12px;width:22px;height:22px;accent-color:var(--hi-ink)}
+.unit .date{align-self:flex-start;font-family:var(--hand);font-weight:800;font-size:.76rem;color:var(--red)}
+.unit b{padding-right:30px;line-height:1.4}
+.unit small{color:var(--muted);font-size:.76rem}
+.unit .count{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.unit .bar{margin-top:4px;background:var(--surface2)}
+.unit.on .bar{background:var(--surface)}
+.pagehead h2 .mk,.card h3 .mk{background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%)}
+.verdict.ok,.verdict.no{font-family:var(--hand)}
+.flip{border-radius:4px}
+.drillcard .photo,.rq .photo{border-radius:4px}
+.xbox{border-radius:4px}
+.bd{color:var(--bad)}.bl{color:var(--blue)}
+.selbox{background:var(--hi-soft);border:1.5px dashed var(--hi-ink);border-radius:4px;padding:10px 14px;font-size:.92rem}
+.selbox b{font-family:var(--mono);font-size:1.1rem}
+.startcard{border:1.5px solid var(--line)}
+.actions{display:flex;flex-direction:column;gap:8px}
+.actions .pill{width:100%}
+.actions .pill[aria-disabled="true"]{opacity:.45}
+.confirm{background:var(--red-soft);border:1.5px solid var(--red);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:5;background:var(--paper);padding-block:6px;display:flex;flex-direction:column;gap:4px;margin-bottom:-10px}
+.dots{display:flex;gap:2px}
+.dots button{flex:1;min-width:0;height:26px;padding:9px 0;margin:0;border:0;background:none}
+.dots button::before{content:"";display:block;height:8px;border-radius:4px;background:var(--line)}
+.dots button.ok::before{background:var(--good)}.dots button.no::before{background:var(--bad)}.dots button.cur::before{background:var(--hi)}
+.dots button.at::before{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.drillcard{text-align:left}
+.drillcard .clock{margin:0}
+.qhead{display:flex;gap:12px;align-items:center}
+.qno{font-family:var(--hand);font-weight:800;font-size:2rem;line-height:1;color:var(--red)}
+.flip .ans{font-size:.92rem;margin-top:6px;text-align:left}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vrow .verdict{margin:0;font-size:1.3rem;font-family:var(--hand)}
+.sched{font-size:.9rem;color:var(--muted);justify-content:space-between}
+.sched b{color:var(--ink)}
+.srcl{font-size:.76rem;color:var(--muted)}
+.nextbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xbox{border-style:dashed;border-color:var(--red);max-height:260px}
+.scorecard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ring.big{width:132px;height:132px}.ring.big .rc b{font-size:1.8rem}
+.ub{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ub .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:.88rem}
+.ub .r .bar{grid-column:1/-1;margin:0}.ub .r .bar i{background:var(--good)}
+.rq{border-left:6px solid var(--line)}.rq.ok{border-left-color:var(--good)}.rq.no{border-left-color:var(--bad)}
+.photo.sm{max-width:320px}.photo.sm img{max-height:150px}
+.toast.copied{background:var(--good);color:var(--surface)}
+@media (max-width:480px){.scorecard{grid-template-columns:1fr;justify-items:center}.ub{width:100%}}
+@media (min-width:640px){.units{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.rail{top:calc(env(safe-area-inset-top,0px) + 58px)}}
+/* 搜尋 */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--paper);overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet-in{max-width:720px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.srow{display:flex;gap:8px}
+.srow input{flex:1;min-width:0;font:inherit;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.hit{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:8px;min-height:48px}
+.hit small{display:block;color:var(--muted)}
+
+/* 放大 */
+.lb{position:fixed;inset:0;z-index:30;background:rgba(20,18,14,.94);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.lb-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.lb-bar button{min-width:48px;min-height:44px;border-radius:999px;border:1.5px solid #6b6455;background:#2b271e;color:#efe7d5;font-weight:800;padding:0 14px}
+.lb-view{flex:1;overflow:auto;display:flex}
+.lb-view img{margin:auto;max-width:none;height:auto;background:#fff;flex:none}
+.lb-cap{color:#efe7d5;text-align:center;font-size:.85rem;padding:6px 12px}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:700;max-width:90vw}
+
+@media (min-width:640px){
+  .inst{grid-template-columns:240px 1fr;align-items:start}
+  .chlist{grid-template-columns:1fr 1fr}
+  .tlist.two{grid-template-columns:1fr 1fr;column-gap:18px}
+}
+@media (min-width:980px){
+  .tabs{display:none}
+  .shell{display:grid;grid-template-columns:250px minmax(0,1fr)}
+  .side{display:block;position:sticky;top:calc(54px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 54px);overflow:auto;border-right:2px solid var(--line);background:var(--surface);padding:14px 10px}
+  .side button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;background:none;border-radius:8px;font-weight:700;font-size:.92rem}
+  .side button.on{background:var(--hi-soft);color:var(--hi-ink)}
+  .side .sec{font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.08em;padding:12px 12px 4px}
+  .side .cd{font-family:var(--mono);font-size:.8rem;color:var(--red);padding:4px 12px 0;font-weight:800}
+  .wrap{padding-bottom:60px}
+  .toast{bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tlist .b,.wrow .b,.inst h3,.tray h3,.flip .big,td{overflow-wrap:anywhere}
+.hero h1 .ver{font-family:var(--mono);font-size:.5em;font-weight:700;color:var(--muted);margin-left:.5em;vertical-align:.25em;letter-spacing:0;white-space:nowrap}
+
+/* 必考星號與只看圖 */
+.inst.must{border-color:var(--hi-ink);box-shadow:2px 3px 0 var(--hi)}
+.st{color:var(--hi-ink)}
+body.imgonly .inst dl,body.imgonly .inst details,body.imgonly .inst .note,body.imgonly .inst .row,body.imgonly .inst .star,body.imgonly .plain,body.imgonly .mn,body.imgonly .diag,body.imgonly details.quiz,body.imgonly .tray figcaption{display:none}
+body.imgonly .inst{grid-template-columns:1fr;gap:8px}
+body.imgonly .inst .photo img{max-height:150px}
+body.imgonly .inst h3{font-size:1rem}
+/* 選擇題練習、必考、功能開關（模板通用） */
+.copts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.copt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;padding:11px 12px;border-radius:12px;background:var(--surface2);border:1.5px solid var(--line);font-size:.95rem;line-height:1.55;min-height:44px}
+.copt .cl{font-family:var(--mono);font-weight:800;color:var(--muted);text-align:center}
+.copt.ok{background:var(--green-soft);border-color:var(--green)}
+.copt.no{background:var(--red-soft);border-color:var(--red)}
+.copt .cexp{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--ink)}
+body.nodrill .star,body.nodrill .starb{display:none}
+body.noatlas .jump[data-act="jump"]{display:none}
+</style>
+</head><body>
+<script id="site-data" type="application/json">{"schema":"image-id-drill-site/1","site":{"pageTitle":"CMU_OD實期中跑考_1151_D45菜菜撈撈_v1.4","h1":"OD實期中跑考","topTitle":"OD實期中跑考","version":"v1.4","band":["CMU・牙體復形學實驗・牙醫系・1151・by D45菜菜撈撈","器械講義 p.3–19＋L02 講義＋D44 考古"],"heroLine":"實地跑考認器材用：{items} 張圖、{groups} 個托盤，依器械講義、今年 L02 講義與 D44 考古整理。","examDefault":"2026-11-18","storageKey":"od-lab-mid-v1","dbDoc":"progress"},"features":{"atlas":true,"drill":true,"modes":["flash"]},"labels":{"item":"器械","f":"功能","c":"特徵","group":"托盤","groupsTitle":"托盤擺設","groupsEn":"Tray Set-Ups","source":"器械講義","nameOrder":"en","question":"這是什麼器械？功能是什麼？","searchHint":"輸入英文或中文，例如 burnisher、成形片"},"info":["範圍與依據：只依專案裡的「DENTAL INSTRUMENTS PACKET_器械講義.pdf」（共 19 頁，印刷頁碼 3–36，中間缺頁是講義本來就沒有）。沒有另外加課本內容。","名稱一律寫成「英文(中文)」。中文譯名、功能與特徵的中文說明是另外翻譯整理的，講義只有英文；譯名可能和老師或課本用詞不同，考試請以英文原名為準，每張卡都能展開看英文原文。","原圖：{items} 張器械照片與 {groups} 張托盤照片，都從講義裁切。","必考標記：只收講義上看得到的螢光筆與手寫字。畫的人是誰、代表什麼，講義上沒有寫。沒有螢光筆的器械不代表不會考。","每章測驗是依講義自編的選擇題，沒有考古題，也沒有老師審閱。「跑考」練習是看講義原圖的單字卡，對錯由你自己評。","口訣 {mn} 則、示意圖 {diag} 張、「白話說」都是自編，不是講義或老師提供。","講義疑似有誤或前後不一致的地方，保留原文並在「必考」頁最下方列表。","進度存在這台裝置的瀏覽器；在 claude.ai 登入後開啟，也會存到你自己的帳號，換裝置可以接續。每個人的紀錄只有自己看得到。","D44 考古（去年跑考原卷）已納入：考古考過的器械在卡片上標「D44 考古第 N 題考過」，10 題的逐題對照放在「必考」頁最上方。考古沒有官方答案，對應到哪一支是依原卷文字判斷的。","第 9 章取自今年的 L02 上課講義（投影片 p.17–59）與 n02 共筆，圖是投影片裡的插圖；為了不洩答案，chisel 的練習圖只取單支、圖譜才顯示整組標示版，握法圖的說明框已裁掉。","只有 clamp 的挑選與小青蛙(mouth prop)兩項沒有任何圖，寫在必考頁的文字裡，不會出現在跑考練習。辨認重點取自手寫器械筆記，筆記是手寫掃描、字跡可能辨識錯誤，也沒有老師審閱。"],"howto":["先照章節看器械卡：看圖 → 名稱 → 功能 → 特徵。","按右上「遮重點」，名稱和關鍵字會被蓋住，看圖先自己講一次，再點一下對答案。","每章最後有測驗，全部答完才能「標記完成」。","「跑考」分頁可以設定每站秒數，模擬跑考的節奏；每題都會計時。","跑考練習：先選章節、題數與順序，按「開始練習」。看圖想好後按「看答案」，再自己按「答對」或「答錯」。","答錯的器械進「錯題本」，照記憶曲線排下次複習日；首頁的跑考練習方塊會顯示今天到期幾個。","想特別記住的器械按「☆ 收藏」，會出現在「收藏本」，可以只練收藏。"],"keyNote":"\u003cb>先看這裡：去年 D44 跑考考了什麼\u003c/b>\u003cbr>10 題中有 5 題在器械講義上找不到，但其中 4 題在今年的 \u003cb>L02 上課講義\u003c/b>裡，已經補成\u003cb>第 9 章\u003c/b>的卡片（也會出現在跑考練習）。只剩 clamp 的挑選與小青蛙兩項沒有圖，只能看文字。考法是現場認實物並\u003cb>寫英文\u003c/b>。\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">1\u003c/b>\u003cb>enamel hatches\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Enamel Hatchet(牙釉質斧形器)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">第 9 章有卡片（L02 p.27）。比一般 hatchet 更大更重、只有單刃，刀刃平行握柄長軸。器械講義的 Hatchet 卡片也標了考古。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">2\u003c/b>\u003cb>gingival marginal trimmer\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Gingival Margin Trimmer(齒齦邊緣修整器)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">第 9 章有卡片（L02 p.29）。刀刃是\u003cb>彎的\u003c/b>，enamel hatchet 是直的。看 formula 第二個數字：75–85 近心壁、90–100 遠心壁。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">3\u003c/b>\u003cb>hollenback carver\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Hollenback Carver(Hollenback 雕刻器)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">器械講義第 4 章。長刀片、兩端角度不同；小一號的是 Half-Hollenback。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">4\u003c/b>\u003cb>cleoid-discloid carver\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Discoid-Cleoid Carver(盤狀-爪狀雕刻器)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">器械講義第 4 章。考古寫 cleoid-discoid，講義寫 Discoid-Cleoid，同一支。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">5\u003c/b>\u003cb>握筆法 Pen grasp\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Pen grasp(握筆式握法)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">第 9 章有卡片（L02 p.34）。拇指、食指、中指指腹持器械，無名指指尖放鄰牙當支點；最常用的其實是 modified pen grasp。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">6\u003c/b>\u003cb>夾 premolar 的 clamp 是哪一個\u003c/b>\u003cspan class=\"tag rd\">只有文字\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Rubber dam clamp(橡皮障夾)的選擇\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">器械講義只有一張 clamp 照片、沒有分型號，今年 L02 也沒有。依手寫筆記：bow(弓)×1、hole(孔)×2、prong(爪)×4，裝的時候 \u003cb>bow 朝遠心\u003c/b>，分有翼與無翼；小臼齒夾比大臼齒夾小、弓窄。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">7\u003c/b>\u003cb>哪個是 carbide bur (blade cutting bur)，多選\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Carbide bur(碳化鎢車針)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">第 9 章「車針刀刃的三個角」（L02 p.59）。\u003cb>Carbide\u003c/b> 有一條條刀刃、靠切削；\u003cb>Diamond\u003c/b> 靠表面磨粒研磨、沒有刀刃，所以形狀可以千奇百怪、壽命較長。刀刃數 12 以上適合拋光，12 以下適合切削。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">8\u003c/b>\u003cb>air high speed(轉速>20000)\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Air-driven high speed handpiece(氣動高速手機)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">第 9 章「氣動與電動手機」（L02 p.43）。氣動：成本低、輕，但震動與 bur chatter 多。\u003cb>注意：轉速分級以今年講義為準——low &lt;12,000、medium 12,000–200,000、high &gt;200,000 rpm，和考古寫的 20000 不同。\u003c/b>\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">9\u003c/b>\u003cb>electron high speed\u003c/b>\u003cspan class=\"tag gn\">卡片\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Electric high speed handpiece(電動高速手機)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">同上。電動：較安靜、扭力大、可精準控制 rpm，可換多種接頭。原卷寫 electron，應是 electric。\u003c/div>\u003c/div>\u003cdiv style=\"padding:8px 0;border-top:1px dashed var(--line)\">\u003cdiv style=\"display:flex;gap:6px;flex-wrap:wrap;align-items:baseline\">\u003cb class=\"mono\" style=\"color:var(--red)\">10\u003c/b>\u003cb>小青蛙 Mouth props\u003c/b>\u003cspan class=\"tag rd\">只有文字\u003c/span>\u003c/div>\u003cdiv style=\"font-size:.92rem;margin-top:2px\">→ Mouth prop(開口器)\u003c/div>\u003cdiv style=\"font-size:.9rem;color:var(--muted);margin-top:2px\">器械講義與今年 L02 都沒有。撐開病人的嘴，讓病人不必一直出力張口；橡膠或塑膠製，有大小尺寸。\u003c/div>\u003c/div>\u003cdiv style=\"margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)\">標「卡片」的在器械卡上會顯示「必考・D44 考古第 N 題考過」。考古沒有官方答案，對應到哪一支是依原卷文字判斷的。\u003c/div>\u003cdiv style=\"margin-top:12px;padding-top:8px;border-top:2px solid var(--line)\">\u003cb>講義上的螢光筆\u003c/b>\u003cbr>螢光筆都畫在托盤清單上：洗牙拋光托盤 4 項、SRP 托盤 4 項、銀粉充填托盤 17 項；複合樹脂托盤的清單沒有任何螢光筆。畫的人和用意講義沒有寫，沒被畫到的器械一樣可能出現在跑考。\u003c/div>","items":{"tray":{"n":"Dental Tray","z":"器械盤","img":"p03_0","p":3,"pp":3,"f":["提供一個專門擺放器械的區域"],"c":["不同處置有不同設計，例如 hygiene tray(洗牙盤)、operative tray(復形盤)、surgical tray(手術盤)"],"ef":"To provide an area specific for instruments","ec":"Different designs for different procedures, e.g. hygiene tray, operative tray, surgical tray."},"mirror":{"n":"Mouth Mirror","z":"口鏡","img":"p03_1","p":3,"pp":3,"f":["提供 ==indirect vision(間接視野)==","==retract(牽引)== 嘴唇、臉頰與舌頭","把光線 ==reflect(反射)== 進口腔"],"c":["flat surface(平面鏡)影像準確","concave(凹面鏡)影像會放大"],"ef":"To provide indirect vision. To retract lips, cheeks, and tongue. To reflect light into the mouth","ec":"Accurate image from flat surface mirrors, image magnified with concave mirrors."},"cforceps":{"n":"Cotton Forceps","z":"棉花鑷","img":"p03_2","p":3,"pp":3,"f":["夾取並傳遞材料進出口腔"],"c":["尖端有 plain(平滑)或 serrated(鋸齒)兩種","多種尺寸，==尖端有角度=="],"ef":"To grasp and/or transfer material in and out of the oral cavity.","ec":"Plain or serrated tips, variety of sizes, angled tip."},"explorer":{"n":"Explorers","z":"探針","img":"p03_3","p":3,"pp":3,"f":["檢查牙齒有無 decay／caries(齲齒)、calculus(牙結石)、furcation(根分叉)、canals(根管)及其他異常"],"c":["尖端：==尖、細、有彈性==","三種：1. ==Orbin==　2. ==Shepherds(牧羊人鉤)==　3. ==Pigtail(豬尾形)=="],"ef":"To examine teeth for decay (caries), calculus, furcation, or canals and other anomalies","ec":"Pointed tips: sharp, thin and flexible. 1. Orbin; 2. Shepherds; 3. Pigtail"},"probe":{"n":"Perioprobe","z":"牙周探針","img":"p03_4","p":3,"pp":3,"f":["尖端有刻度，用來測量 ==periodontal pockets(牙周囊袋)==的深度"],"c":["刻度設計不同，例如 1 mm、3 mm、PSR probe(PSR 探針)"],"ef":"An instrument with incremental marks on the tip to measure the periodontal pockets","ec":"Designed with different increments, e.g. 1mm, 3 mm, PSR probe"},"bibholder":{"n":"Bib holder","z":"圍巾夾","img":"p03_5","p":3,"pp":3,"f":["把 patient bib(病人圍巾)固定在病人脖子周圍"],"c":["拋棄式：snap／adhesive clips(按扣或黏貼夾)","==Alligator clip(鱷魚夾)==：非拋棄式"],"ef":"To attach the patient bib around the patient’s neck","ec":"Disposable snap/adhesive clips. Alligator clip (not disposable)"},"handle":{"n":"Instrument Handles","z":"器械柄","img":"p04_0","p":4,"pp":4,"f":["可拆式器械的握柄，工作頭用==旋入==的方式裝上"],"c":["例如 mouth mirror(口鏡)"],"ef":"Handles for detachable instrument, heads screw into handle","ec":"E.g. mouth mirror"},"bib":{"n":"Patient Bib","z":"病人圍巾","img":"p04_1","p":4,"pp":4,"f":["避免材料、碎屑、液體碰到病人"],"c":["顏色、形狀、設計各有不同","一面是防水的 protective liquid barrier(防護層)，一面是 absorbent(吸水層)"],"ef":"To prevent materials, debris, fluids from contacting the patient","ec":"Differs in colors, shapes and designs; has a protective liquid barrier side and an absorbent side"},"croll":{"n":"Cotton Rolls","z":"棉捲","img":"p04_2","p":4,"pp":4,"f":["==isolate(隔離)==牙齒並吸收唾液","當作保護軟組織的屏障","協助 endodontic diagnostics(根管診斷)"],"c":["吸水的捲狀物，長約 1 英吋"],"ef":"To isolate teeth and absorb saliva. Act as a protective tissue barrier; aid in endodontic diagnostics","ec":"Fluid absorbent roll ~ 1 in long"},"gauze":{"n":"2 x 2 gauze","z":"2×2 紗布","img":"p04_3","p":4,"pp":4,"f":["吸水的布料，幫助止血（講義原文寫 homeostasis）、清潔器械，牙科各種處置都會用到"],"c":["大小 ==2 × 2 英吋==，白色，織得薄或厚的吸水纖維"],"ef":"Absorbent cloth, aid in homeostasis, clean instruments, used in all aspects of dentistry","ec":"2 x 2 inches in size, white, thinly/thick woven absorbent fiber"},"syringe":{"n":"Anesthetic Syringe","z":"麻醉針筒","img":"p07_0","p":7,"pp":11,"f":["施打 local anesthetic(局部麻醉劑)"],"c":["分 aspirating(回抽式)與 self-aspirating(自動回抽式)","回抽式針筒有一個 ==barb(倒鉤)==，會插進 carpule(麻藥卡式安瓿)"],"ef":"To administer local anesthetic","ec":"Aspirating and self-aspirating syringe. Aspirating syringes have a barb that inserts in the carpule"},"capsule":{"n":"Amalgam Capsule","z":"銀粉膠囊","img":"p07_1","p":7,"pp":11,"f":["用來填補窩洞、做 crown(牙冠)的 build up(支台築造)的材料"],"c":["內含 amalgam(銀粉／汞齊)","使用前必須 ==triturate(研磨調拌)==，時間依銀粉種類而不同"],"ef":"Material used to restore a cavity, build up for crown","ec":"Contains amalgam, has to be triturated, times differ on types of amalgams"},"well":{"n":"Amalgam Well","z":"銀粉盅","img":"p07_2","p":7,"pp":11,"f":["在銀粉放進窩洞之前，先用來盛裝銀粉"],"c":["材質有 metal(金屬)、plastic(塑膠)或 glass(玻璃)"],"ef":"To hold amalgam before it is placed in the preparation","ec":"Metal, plastic, or glass"},"carrier":{"n":"Amalgam Carrier","z":"銀粉輸送器","img":"p07_3","p":7,"pp":11,"f":["把銀粉==攜帶並推送==到窩洞裡"],"c":["銀粉裝在 ==hollow tubes(中空管)==內，再推進窩洞","有 double(雙頭)或 single sided(單頭)"],"ef":"To carry and dispense amalgam for cavity preparation","ec":"Amalgam is placed in hollow tubes, and is then placed in cavity preparation, double or single sided"},"hatchet":{"n":"Hatchet","z":"斧形器","img":"p07_4","p":7,"pp":11,"f":["讓窩洞內、外輪廓的 ==line angle(線角)與 point angle(點角)==更明顯","移除 ==unsupported enamel(無支持的牙釉質)=="],"c":["cutting edge(切刃)有不同角度"],"ef":"An instrument to accentuate line and point angles of internal and external outlines, remove unsupported enamel","ec":"Cutting edges at differing angles","must":"D44 考古第 1 題考過"},"spoon":{"n":"Spoon Excavator","z":"匙形挖除器","img":"p14_0","p":14,"pp":18,"f":["挖除 ==carious dentin(齲蝕牙本質)==","移除 temp cement(暫時黏著劑)、provisional crowns(臨時牙冠)"],"c":["==湯匙形==，帶 cutting edge(切刃)","有大、小尺寸"],"ef":"To remove carious dentin. To remove temp cement, provisional crowns","ec":"Spoon-shaped with a cutting edge, small and large sizes"},"smooth":{"n":"Smooth Condenser","z":"平滑面填壓器","img":"p07_5","p":7,"pp":11,"f":["把銀粉==填壓==進窩洞"],"c":["工作端==平滑==","有圓形、平面，大小尺寸，單頭或雙頭"],"ef":"To pack and condense amalgam into cavity preparation","ec":"Has smooth ends, round, flat, small and large sizes, single or double sided"},"serrated":{"n":"Serrated Condenser","z":"鋸齒面填壓器","img":"p08_0","p":8,"pp":12,"f":["把銀粉填壓進窩洞"],"c":["工作端有 ==serrated(鋸齒紋)==","有圓形、平面，大小尺寸，單頭或雙頭"],"ef":"To pack and condense amalgam into cavity preparation","ec":"Ends are serrated, round, flat, small and large sizes, single or double sided"},"interprox":{"n":"Interproximal Condenser","z":"鄰接面填壓器","img":"p08_1","p":8,"pp":12,"f":["把銀粉填壓進窩洞的 ==interproximal(鄰接面)==區域"],"c":["工作端的形狀可放進 ==mesial 或 distal box(近心或遠心盒狀窩洞)==","平滑面或鋸齒面都有"],"ef":"To pack and condense amalgam into interproximal areas of the cavity preparation","ec":"Ends are shaped to fit in the mesial or distal box. Smooth or serrated ends"},"football":{"n":"Football Burnisher","z":"橄欖球形磨光器","img":"p08_2","p":8,"pp":12,"f":["填壓後把銀粉==磨平==","==contour(修整)== matrix band(成形片)的外形","burnish(磨光)銀粉"],"c":["平滑的==橄欖球形==金屬器械","單頭或雙頭"],"ef":"To smooth amalgam after condensing, to contour matrix band, to burnish amalgam","ec":"Smooth football shaped metal instrument, single or double sided","hw":"ovate（手寫在名稱下方，ovate 是卵圓形的意思）"},"acorn":{"n":"Acorn Burnisher","z":"橡實形磨光器","img":"p08_3","p":8,"pp":12,"f":["填壓後把銀粉磨平","用來做出 ==occlusal anatomy(咬合面形態)==","burnish(磨光)銀粉"],"c":["工作端==橡實形==","金屬，單頭或雙頭"],"ef":"To smooth amalgam after condensing, used to create occlusal anatomy, burnish amalgam","ec":"Acorn shaped tip, metal, single or double sided"},"tball":{"n":"T-Ball Burnisher","z":"T 球形磨光器","img":"p08_5","p":8,"pp":12,"f":["填壓後把銀粉磨平","修整 matrix band(成形片)外形","開始 carving(雕刻)與咬合面形態"],"c":["平滑金屬，一端是 ==ball(球)==、一端是 ==paddle(槳狀)==","單頭或雙頭"],"ef":"To smooth amalgam after condensing; to contour matrix band, initiate carving and occlusal anatomy","ec":"Smooth metal, has a ball and paddle, single or double sided"},"beavertail":{"n":"Beavertail Burnisher","z":"海狸尾形磨光器","img":"p08_4","p":8,"pp":12,"f":["填壓後把銀粉磨平","磨光復形體的 ==lingual、facial(舌側、頰側)==銀粉壁"],"c":["形狀像==海狸尾巴==","平滑金屬，單頭或雙頭"],"ef":"To smooth amalgam after condensing; to burnish the lingual, facial amalgam walls of a restoration","ec":"Similar shape to beaver tail, smooth metal, single or double sided"},"ball":{"n":"Ball Burnisher","z":"球形磨光器","img":"p09_0","p":9,"pp":13,"f":["填壓後把銀粉磨平","==放銀粉之前==先修整 matrix band(成形片)的外形"],"c":["磨光 alloy restorations(合金復形體)","單頭或雙頭"],"ef":"To smooth amalgam after condensing. To contour matrix band before amalgam placement","ec":"Burnishes alloy restorations, single or double sided"},"tanner":{"n":"Tanner Carver","z":"Tanner 雕刻器","img":"p09_1","p":9,"pp":13,"f":["在銀粉復形體上雕出 occlusal anatomy(咬合面形態)"],"c":["雙頭，工作端的形狀用來雕刻合金復形體","銳利"],"ef":"To carve occlusal anatomy into amalgam restorations","ec":"Double ended, ends are shaped to carve alloy restorations, sharp"},"discoid":{"n":"Discoid-Cleoid Carver","z":"盤狀-爪狀雕刻器","img":"p09_2","p":9,"pp":13,"f":["在銀粉復形體上雕出 occlusal anatomy(咬合面形態)"],"c":["雙頭","==Discoid(盤狀)==端是圓盤形","==Cleoid(爪狀)==端是尖的，銳利"],"ef":"To carve occlusal anatomy into amalgam restorations","ec":"Double ended; Discoid is disk shaped; cleoid is pointed, sharp","must":"D44 考古第 4 題考過"},"woodson":{"n":"Woodson","z":"Woodson 器械","img":"p09_3","p":9,"pp":13,"f":["同時當作 ==burnisher(磨光器)與 condenser(填壓器)=="],"c":["雙頭","一端是 condenser(填壓器)，另一端是 ==paddle shaped(槳狀)=="],"ef":"Used as a burnisher and condenser","ec":"Doubled ended, one end a condenser while other is paddle shaped","hw":"Cord packer（手寫在這一格圖片上方；cord packer 是排齦線充填器）"},"hollenback":{"n":"Hollenback Carver","z":"Hollenback 雕刻器","img":"p09_4","p":9,"pp":13,"f":["修整並雕刻銀粉復形體的 ==occlusal(咬合面)與 interproximal(鄰接面)==形態"],"c":["雙頭，刀片是銳利堅硬的金屬，尖端銳利","兩端伸出的==角度不同==","也可以雕刻其他復形材料"],"ef":"To contour and carve occlusal and interproximal anatomy in amalgam restorations","ec":"Double ended, sharp stiff metal blade, sharp point; ends are protrude at different angles; carves other restorative materials","must":"D44 考古第 3 題考過"},"half":{"n":"Half-Hollenback Carver","z":"半 Hollenback 雕刻器","img":"p09_5","p":9,"pp":13,"f":["修整並雕刻銀粉復形體的咬合面與鄰接面形態"],"c":["大小是 Hollenback 的==一半==（圖中 1 是 Hollenback，2 是 Half-Hollenback）","雙頭，刀片銳利堅硬，尖端銳利，兩端角度不同","也可以雕刻其他復形材料"],"ef":"To contour and carve occlusal and interproximal anatomy in amalgam restorations","ec":"Half the size of Hollenback (1); double ended, sharp stiff metal blade, sharp point; ends are protrude at different angles; carves other restorative materials"},"knife":{"n":"Interproximal Knife","z":"鄰接面刀","img":"p10_4","p":10,"pp":14,"f":["雕刻銀粉的 ==interproximal walls(鄰接面壁)==","恢復 proximal walls(鄰接面壁)的外形"],"c":["雙頭","銳利、可雕刻的硬金屬刀片"],"ef":"To carve interproximal walls of amalgams, to restore contour of proximal walls","ec":"Double ended, sharp carving hard metal blade"},"dycal":{"n":"Dycal/Liner Applicator","z":"氫氧化鈣／墊底材塗佈器","img":"p10_0","p":10,"pp":14,"f":["放置 ==Calcium Hydroxide(氫氧化鈣)==或 ==Glass Ionomer(玻璃離子體)=="],"c":["握柄有長有短","像一支==很小的 ball burnisher(球形磨光器)=="],"ef":"To place Calcium Hydroxide or Glass Ionomer","ec":"Has short or long handle, similar to a tiny ball burnisher"},"apholder":{"n":"Articulating Paper Holder","z":"咬合紙夾","img":"p10_1","p":10,"pp":14,"f":["夾住 articulating paper(咬合紙)來檢查病人的咬合"],"c":["咬合紙是==藍色或紅色==，有薄有厚"],"ef":"To hold articulating paper in checking patients bite","ec":"Articulating paper is blue or red, thin to thick"},"tofflemire":{"n":"Tofflemire/Matrix Band Retainer","z":"成形片固定器","img":"p10_2","p":10,"pp":14,"f":["在填壓復形材料時，維持 matrix band(成形片)的穩定"],"c":["有 ==guide slot(導槽)、spindle(軸桿)、outer knob 與 inner knob(外旋鈕與內旋鈕)=="],"ef":"To maintain stability of matrix band during condensation of restorations","ec":"Has a guide slot, spindle, outer and inner knob"},"band":{"n":"Matrix Band","z":"成形片","img":"p10_3","p":10,"pp":14,"f":["==取代缺失的 proximal walls(鄰接面壁)==，讓復形材料可以填壓"],"c":["有 universal(通用)、premolar(小臼齒)、molar(大臼齒)、pediatric(兒童)用"],"ef":"To replace missing proximal walls of cavity preparation for condensation of restorative material","ec":"Universal, premolar, molar, and pediatric bands"},"wedge":{"n":"Wood Wedges","z":"木楔","img":"p14_1","p":14,"pp":18,"f":["在 ==class II(第二類窩洞)==的 ==gingival margin(齒齦邊緣)==把 matrix band(成形片)固定住"],"c":["斷面是 triangular(三角形)或 rounded(圓形)","塑膠或木製，多種尺寸與顏色"],"ef":"To hold matrix band in place along gingival margin of class II","ec":"Triangular or rounded plastic or wooden, various sizes and color"},"plastic":{"n":"Plastic Instrument","z":"樹脂充填器","img":"p14_2","p":14,"pp":18,"f":["把 composite(複合樹脂)帶進窩洞並塑形","==不可做其他用途=="],"c":["有==特殊塗層==","不可用於銀粉或其他用途"],"ef":"To carry composite material for cavity preparation, and shape composite, not for any other use","ec":"Specially coated instrument, not for amalgam or any other use"},"microbrush":{"n":"Micro Brush","z":"微型刷","img":"p14_3","p":14,"pp":18,"f":["塗 primer(底劑)、dentin bond(牙本質黏著劑)、enamel bond(牙釉質黏著劑)、sealants(溝隙封填劑)"],"c":["小型塑膠器械，前端是小小的纖維刷毛頭"],"ef":"Use to apply primer, dentin bond, enamel bond, sealants","ec":"Small plastic instrument with small fiber bristled head"},"mylar":{"n":"Mylar Strip","z":"透明成形片","img":"p14_4","p":14,"pp":18,"f":["薄而透明的條片，用來隔離窩洞","==可以透過它照 cure light(光聚合燈)=="],"c":["大小和 matrix band(成形片)差不多","==透明=="],"ef":"Thin clear strip used to isolate cavity prep, able to use cure light","ec":"Similar size to matrix band, clear"},"cwell":{"n":"Composite Well","z":"樹脂調和皿","img":"p14_5","p":14,"pp":18,"f":["塑膠小皿，用來盛裝 composite(複合樹脂)、etch(酸蝕劑)、bond(黏著劑)、cavity conditioner(窩洞調理劑)"],"c":["塑膠製","==比 amalgam well(銀粉盅)小=="],"ef":"Plastic well used to hold composite, etch, bond, cavity conditioner","ec":"Plastic well, smaller than amalgam well"},"burblock":{"n":"Magnetic Bur Block with Burs","z":"磁性車針座","img":"p17_0","p":17,"pp":34,"f":["（講義原文）插入 dental handpiece(牙科手機)使用；把 discs(磨片)裝到 mandrel(心軸)上，在口內或口外做修形與拋光"],"c":["車針的 shank(柄)有三種：","1. ==Long shank(長柄)==：配 straight slow-speed handpiece(直式低速手機)","2. ==Short latch-type shank(短栓鎖式柄)==：配 contra-angle slow-speed handpiece(彎角低速手機)","3. ==Friction grip(摩擦固定式)==：配 high speed handpiece(高速手機)"],"ef":"To be used by inserting into dental handpiece; to attach discs to mandrel for finishing and polishing inside or outside of oral cavity","ec":"Different shanks: 1. Long shanks – straight slow-speed handpiece, 2. Short latch-type shank – contra-angle slow-speed handpiece, 3. Friction grip – high speed handpiece","warn":"這一格的 Function 和 Mandrel(心軸)那一格幾乎一樣，疑似講義誤植。跑考認物時記「放車針的磁性座」即可。"},"bur":{"n":"Bur","z":"車針","img":"p17_1","p":17,"pp":34,"f":["裝在高速或低速手機上使用"],"c":["三個部位（圖中 1、2、3）：","1. ==Head(頭部)==：負責切削、拋光或修形的部分","2. ==Neck(頸部)==：由粗變細，連接柄與頭部","3. ==Shank(柄部)==：插進手機的部分，長度與樣式依手機而不同","直而長的柄 → straight slow-speed handpiece(直式低速手機)","柄尾有 latch(栓鎖) → contra-angle slow-speed handpiece(彎角低速手機)","Friction grip(摩擦固定式) → high-speed handpiece(高速手機)，由 chuck(夾頭，講義誤植為 chunk)夾緊"],"ef":"To be inserted in high-speed or low-speed handpiece","ec":"Parts: 1. Head: part of bur that cuts, polishes, or finishes; 2. Neck: part of bur that tapers to connect shank to head of bur; 3. Shank: part of bur that is inserted into the handpiece. Straight and long shank fits into straight slow-speed handpiece; latch type fits into contra-angle slow-speed handpiece; friction grip bur fits into high-speed handpiece; a chunk tightens bur into handpiece"},"rubberpt":{"n":"Rubber Points","z":"橡皮磨頭","img":"p17_2","p":17,"pp":34,"f":["（講義原文）To remove amalgam restorations，移除銀粉復形體"],"c":["有不同拋光粗細","==Brown points(Brownies，棕色)==：較粗，用於拋光","==Green points(Greenies，綠色)==：較細","柄有兩種：1. Latch type(栓鎖式)　2. Friction grip(摩擦固定式)"],"ef":"To remove amalgam restorations","ec":"Various polishing grits; brown points (Brownies) are abrasive for polishing; green points (Greenies) are less abrasive; variety of shanks: 1. Latch type, 2. Friction grip","warn":"Function 寫「移除銀粉復形體」，但特徵寫的都是拋光粗細，兩者不太一致（這是我的推論，講義沒有更正）。作答以講義原文為準，有疑問請問老師。"},"roundbur":{"n":"Round Bur","z":"圓形車針","img":"p17_3","p":17,"pp":34,"f":["移除牙齒上的 ==caries(齲齒)==","為 ==endodontic treatment(根管治療)==開髓"],"c":["多種尺寸，由小到大"],"ef":"To remove caries from tooth structure; to open tooth for endodontic treatment","ec":"Various sizes; small to large"},"whitestone":{"n":"White Stone","z":"白石磨頭","img":"p18_0","p":18,"pp":35,"f":["==拋光==復形材料"],"c":["多種形狀與柄"],"ef":"To polish restorative material","ec":"Various shapes and shanks"},"sfx":{"n":"Straight Fissure - Crosscut","z":"直裂溝車針（橫切）","img":"p18_1","p":18,"pp":35,"f":["切削窩洞","形成窩洞的壁","在窩洞壁上做 ==retention grooves(固位溝)=="],"c":["切削部分==兩側平行==","帶有 ==horizontal cutting edge(水平切刃)=="],"ef":"To cut cavity preparation; to form walls of cavity preparation; to place retention grooves in walls of cavity preparation","ec":"Cutting part of bur has parallel sides with horizontal cutting edge"},"sfp":{"n":"Straight Fissure – Plain Cut","z":"直裂溝車針（平切）","img":"p18_2","p":18,"pp":35,"f":["切削窩洞","形成窩洞的 inner walls(內壁)","在窩洞壁上做 retention grooves(固位溝)（講義原文寫 replace）"],"c":["切削部分==兩側平行==（沒有水平切刃）"],"ef":"To cut cavity preparation; to form inner walls of cavity preparation; to replace retention grooves in walls of cavity preparation","ec":"Cutting part of bur has parallel sides"},"tfx":{"n":"Taper Fissure - Crosscut","z":"錐形裂溝車針（橫切）","img":"p18_3","p":18,"pp":35,"f":["切削窩洞","在窩洞壁形成 ==angles(角度)=="],"c":["切削部分==兩側漸細(tapered)==","帶有 horizontal cutting edges(水平切刃)"],"ef":"To cut cavity preparation; to form angles in walls of cavity preparation","ec":"Cutting part of bur has tapered sides with horizontal cutting edges"},"tfp":{"n":"Taper Fissure – Plain Cut","z":"錐形裂溝車針（平切）","img":"p18_4","p":18,"pp":35,"f":["切削窩洞","在窩洞壁形成 angles(角度)"],"c":["切削部分==兩側漸細(tapered)==（沒有水平切刃）"],"ef":"To cut cavity preparation; to form angles in walls of cavity preparation","ec":"Cutting part of bur has tapered sides"},"carbide":{"n":"Carbide Football Finishing Bur","z":"碳化鎢橄欖球形修形車針","img":"p18_5","p":18,"pp":35,"f":["修整 composite(複合樹脂)復形體，恢復牙齒的形態","==equilibrate(咬合調整)==或調整咬合"],"c":["形狀像橄欖球"],"ef":"To finish composite restoration by restoring anatomy in tooth; to equilibrate or adjust occlusion","ec":"Shaped like a football","must":"D44 考古第 7 題考過"},"dfootball":{"n":"Diamond Football","z":"橄欖球形鑽石車針","img":"p19_0","p":19,"pp":36,"f":["為 crown preparation(牙冠修形)修磨牙齒，用於 ==subgingival margins(齦下邊緣)=="],"c":["粗細由 coarse(粗)到 super-fine(超細)","多種形狀與尺寸","super-fine(超細)用於修整復形體"],"ef":"To reduce a tooth for crown preparation for subgingival margins","ec":"Different grits: coarse to super-fine; various shapes and sizes; super-fine used finishing restorations."},"mandrel":{"n":"Mandrel","z":"心軸","img":"p19_1","p":19,"pp":36,"f":["插入牙科手機使用","把 ==discs(磨片)==裝上去，在口內或口外做 finishing(修形)與 polishing(拋光)"],"c":["柄有兩種：","1. Long shank(長柄)：straight slow-speed handpiece(直式低速手機)","2. Short latch-type shank(短栓鎖式柄)：contra-angle slow speed handpiece(彎角低速手機)"],"ef":"To be used by inserting into a dental handpiece; to attach discs to mandrel for finishing and polishing inside or outside of oral cavity","ec":"Different shanks: 1. Long shank – straight slow-speed handpiece; 2. short latch-type shank – contra-angle slow speed handpiece."},"discs":{"n":"Polishing Discs","z":"拋光片","img":"p19_2","p":19,"pp":36,"f":["coarse grit(粗粒)：==contour(修整外形)==","extra-fine grit(極細粒)：==polish and smooth(拋光與磨平)==復形材料"],"c":["粗細由 coarse(粗)到 extra-fine(極細)，多種尺寸","固定方式：==snap-on(卡扣式，中心有金屬)==或 ==screw-on(旋入式)=="],"ef":"To contour (coarse grit) or polish and smooth (extra-fine grit) restorative material","ec":"Different grits: coarse to extra-fine; various sizes; snap-on (with metal center) or screw-on"},"dtaper":{"n":"Diamond Flat-End Taper","z":"平頭錐形鑽石車針","img":"p19_3","p":19,"pp":36,"f":["為牙冠修形修磨牙齒，需要 ==square shoulder(直角肩台)==時使用"],"c":["粗細由 coarse(粗)到 super-fine(超細)，多種尺寸與形狀","super-fine(超細)用於修整復形體"],"ef":"To reduce a tooth for crown preparation when a square shoulder is needed","ec":"Different grits: coarse to super-fine; various sizes and shapes; super-fine used for finishing restorations"},"dcyl":{"n":"Diamond Flat-End Cylinder","z":"平頭圓柱形鑽石車針","img":"p19_4","p":19,"pp":36,"f":["為牙冠修形修磨牙齒，需要 ==parallel walls(平行壁)與 flat floors(平坦底部)==時使用"],"c":["粗細由 coarse(粗)到 super-fine(超細)，多種尺寸與形狀","super-fine(超細)用於修整復形體"],"ef":"To reduce a tooth for crown preparation when parallel walls and flat floors are needed","ec":"Different grits: coarse to super-fine; various sizes and shapes; super-fine used for finishing restorations"},"ehatchet":{"n":"Enamel Hatchet","z":"牙釉質斧形器","img":"l_enamelhatchet","p":27,"f":["劈除牙釉質，修整窩洞壁與 ==line angle(線角)=="],"c":["比 ==original hatchet(一般斧形器)== 更 ==大、更重==","==只有單側開刃(bevelled on only one side)==","屬於 ==Chisels(鑿類)== 這一族"],"must":"D44 考古第 1 題考過（原卷寫 enamel hatches）"},"ehoe":{"n":"Hoe","z":"鋤形器","img":"l_hoe","p":22,"f":["==planing walls(刨平窩洞壁)== 與形成 line angle(線角)","常用於 ==Class III 與 Class V== 移除 free enamel"],"c":["刀刃 ==垂直(perpendicular)== 於握柄長軸，像鋤頭","屬於 ==Excavators(挖除器)== 這一族"]},"eangle":{"n":"Angle Former","z":"成角器","img":"l_angleformer","p":23,"f":["銳化 ==line angle(線角)==","為 ==gold restorations(金修復體)== 製作固位區"],"c":["==Mon-angled(單彎)==","主要刀刃與刀身 ==成一個角度(angled)==","屬於 Excavators 這一族"]},"echisel":{"n":"Chisel","z":"鑿","img":"l_chisel","orig":"l_chisel_o","p":26,"f":["鑿除硬的部位，主要用在 ==enamel(牙釉質)=="],"c":["主要刀刃 ==垂直握柄長軸==","使用 ==straight thrust(直推)== 的動作","==Mesial bevel 修 outer wall；Distal bevel 修 inner wall==","有 straight(直)、curved(彎)、bin-angle(雙彎)、Wedelstaedt 等型"],"warn":"圖譜顯示的是整組 chisel（含 binangled、monoangle、Wedelstaedt 標示），跑考練習用的是單支無標示的版本。"},"egmt":{"n":"Gingival Margin Trimmer (GMT)","z":"齒齦邊緣修整器","img":"l_gmt","p":29,"f":["移除 ==gingival wall(齦壁)== 或 ==proximal wall(鄰接壁)== 的 ==free enamel(無支持牙釉質)==","==Class II== 最常用，沿箭頭來回刨，把 gingival floor(齦側底) 刨平"],"c":["成對出現，刀刃是 ==彎的==（enamel hatchet 是直的）","看 ==formula 第二個數字(切端角度)== 判斷用途：==75–85 近心壁、90–100 遠心壁==；==90、85 直接修復；75、100 間接金修復=="],"must":"D44 考古第 2 題考過；共筆註明「老師說每個角度做什麼事情大概記一下」"},"epengrasp":{"n":"Pen grasp / Modified pen grasp","z":"握筆式與改良握筆式","img":"l_pengrasp","p":34,"f":["拿手器械最常用的握法"],"c":["==拇指、食指、中指的指腹== 接觸器械，==無名指指尖放在同一齒弓的鄰牙當支點(rest)==","==Modified pen grasp 最常用==：比 pen grasp 更穩、更好施力，差別在 ==中指的位置=="],"must":"D44 考古第 5 題考過（握筆法）"},"einvpen":{"n":"Inverted pen grasp","z":"倒握筆式","img":"l_invpen","p":36,"f":["主要用於 ==前牙舌側(lingual)== 的窩洞修形"],"c":["握法與 pen grasp 相同，但手掌 ==轉向==，器械朝上"]},"ethumb":{"n":"Thumb grasp / Modified thumb grasp","z":"掌拇式與改良掌拇式","img":"l_thumbgrasp","p":38,"f":["切削時需小心控制力量","用於 ==上顎門齒 Class III 窩洞的 incisal retention(切端固位)=="],"c":["用 ==拇指== 抵住器械施力","共筆註明老師沒提太多"]},"eformula":{"n":"Instrument formula","z":"器械命名公式","img":"l_formula","p":17,"f":["用 ==三或四個數字== 描述一支手器械的刀刃規格"],"c":["1 ==Blade width(刀刃寬度)==：以 ==0.1 mm== 為單位（寫 10 = 1 mm）","2 ==Cutting edge angle(切端角度)==：長軸到刀刃斜角，取 ==大的那個角==，以 ==百分比(clockwise centigrade)== 表示，數字通常大於 360 才會出現","3 ==Blade length(刀刃長度)==：以 ==1 mm== 為單位（寫 10 = 10 mm）","4 ==Blade angle(刀刃角度)==：長軸到整支 blade 的角度，取 ==小的那個角==，同樣用百分比"],"must":"共筆標【國考必考!】"},"eburblade":{"n":"Bur blade design","z":"車針刀刃的三個角","img":"l_burblade","p":59,"f":["描述 ==carbide bur== 每一片刀刃的幾何"],"c":["==Rake angle(前角)==：影響切削力，==positive rake angle 效率最好==，但最容易斷與卡碎屑","==Edge angle(刃角，又叫 blade angle)==：刀刃本身的夾角","==Clearance angle(後角)==：刀背讓開的角，避免摩擦","另有 ==rake face(前刀面)== 與 ==clearance face(後刀面)==","刀刃數 ==12 以上== 適合 finish & polish，==12 以下== 適合 cutting"],"must":"D44 考古第 7 題考過（要分辨 carbide 與 diamond）"},"ehpdrive":{"n":"Air-driven vs Electric motor handpiece","z":"氣動與電動手機","img":"l_hp","p":43,"f":["兩種高速手機的驅動方式"],"c":["==Air-driven(氣動)==：成本低、重量輕，但 ==震動與 bur chatter 較多==","==Electric(電動)==：==較安靜、扭力大、可精準控制 rpm==，可換多種接頭","轉速分級：==Low \u003c 12,000 rpm；Medium 12,000–200,000 rpm；High > 200,000 rpm=="],"must":"D44 考古第 8、9 題考過","warn":"考古原卷把 air high speed 寫成「轉速>20000」，但今年 L02 講義與共筆寫 high speed 是 >200,000 rpm、low speed \u003c12,000 rpm。數字以講義為準。"}},"groups":{"t_basic":{"n":"Basic Tray Set-Up","z":"基本托盤","img":"t_basic","p":4,"pp":4,"list":[[1,"2x2 Gauzes","2×2 紗布",0,"","gauze",""],[2,"Cotton Rolls","棉捲",0,"","croll",""],[3,"Mouth Mirror","口鏡",0,"mouth mirror","mirror",""],[4,"Explorer","探針",0,"explorer","explorer",""],[5,"Cotton Forcep","棉花鑷",0,"cotton forcep","cforceps",""]]},"t_prophy":{"n":"Prophylaxis Tray Set-Up","z":"洗牙拋光托盤","img":"t_prophy","p":5,"pp":8,"list":[[1,"Cavitron Tip","超音波洗牙機工作尖",0,"","",""],[2,"Mouth Mirror","口鏡",1,"mouth mirror","mirror",""],[3,"Perioprobe","牙周探針",1,"Perioprobe","probe",""],[4,"Scalars","洗牙刮刀",0,"","","Scalers"],[5,"Straight Nose","直式機頭",0,"","",""],[6,"Prohpy Angle","拋光彎角頭",0,"","","Prophy Angle"],[7,"Prophy Paste","拋光膏",0,"","",""],[8,"2x2 Gauzes","2×2 紗布",0,"","gauze",""],[9,"Cotton Rolls","棉捲",1,"","croll",""],[10,"Floss","牙線",1,"","",""]]},"t_srp":{"n":"SRP (Scaling & Root Planing) Tray Set-Up","z":"牙結石刮除與牙根整平托盤","img":"t_srp","p":6,"pp":9,"list":[[1,"Cotton Rolls","棉捲",1,"cotton rolls","croll",""],[2,"2x2 Gauzes","2×2 紗布",0,"","gauze",""],[3,"Topical Anesthetic","表面麻醉劑",0,"","",""],[4,"Long Needle","長針頭",0,"","",""],[5,"Short Needle","短針頭",0,"","",""],[6,"Anesthetic Carpule","麻藥卡式安瓿",0,"","",""],[7,"Chlorohexidine","氯己定漱口水",0,"","","Chlorhexidine"],[8,"Syringe","麻醉針筒",0,"","syringe",""],[9,"Floss","牙線",1,"floss","",""],[10,"Mouth Mirror","口鏡",1,"mouth mirror","mirror",""],[11,"Perioprobe","牙周探針",1,"Perioprobe","probe",""],[12,"Scalars","洗牙刮刀",0,"","","Scalers"],[13,"Cavitron Tip","超音波洗牙機工作尖",0,"","",""]]},"t_amalgam":{"n":"Amalgam Tray Set-Up","z":"銀粉充填托盤","img":"t_amalgam","p":11,"pp":15,"lp":12,"lpp":16,"list":[[1,"2x2 Gauzes","2×2 紗布",0,"","gauze",""],[2,"Topical Anesthetics","表面麻醉劑",0,"","",""],[3,"Cotton Rolls","棉捲",1,"","croll",""],[4,"Needle","針頭",0,"","",""],[5,"Anesthetic Carpules","麻藥卡式安瓿",1,"","",""],[6,"Floss","牙線",0,"","",""],[7,"Syringe","麻醉針筒",0,"","syringe",""],[8,"Restorative Bur Block","復形車針座",0,"","burblock",""],[9,"Articulating Paper","咬合紙",0,"","",""],[10,"Amalgam pellets","銀粉膠囊",1,"","capsule",""],[11,"Mouth Mirror","口鏡",1,"","mirror",""],[12,"Explorer/ Perioprobe","探針／牙周探針",1,"","explorer",""],[13,"Spoon Excavator","匙形挖除器",1,"","spoon",""],[14,"Condenser","填壓器",1,"","smooth",""],[15,"Plastic","樹脂充填器",0,"","plastic",""],[16,"Discloid-Celoid Carver","盤狀-爪狀雕刻器",1,"","discoid","Discoid-Cleoid Carver"],[17,"Ball Burnisher","球形磨光器",1,"","ball",""],[18,"Cotton Forcep","棉花鑷",1,"","cforceps",""],[19,"Articulating Paper Holder","咬合紙夾",0,"","apholder",""],[20,"Amalgam Carrier","銀粉輸送器",1,"","carrier",""],[21,"Wood Wedges","木楔",1,"","wedge",""],[22,"Matrix Band","成形片",1,"","band",""],[23,"Tofflemier","成形片固定器",1,"","tofflemire","Tofflemire"],[24,"Amalgam Well","銀粉盅",1,"","well",""],[25,"High Speed Handpiece","高速手機",1,"","",""],[26,"Low Speed Handpiece","低速手機",1,"","",""]]},"t_rubber":{"n":"Rubber Dam Tray Set-Up","z":"橡皮障托盤","img":"t_rubber","p":13,"pp":17,"list":[[1,"Rubber Dam","橡皮障",0,"rubber dam","",""],[2,"Clamp holder","橡皮障夾鉗",0,"forceps","",""],[3,"Rubber Dam Holder","橡皮障架",0,"frame","",""],[4,"Rubber Dam Hole Puncher","橡皮障打洞器",0,"hole puncher","",""],[5,"Clamp","橡皮障夾",0,"clamp","",""]]},"t_composite":{"n":"Composite Tray Set-Up","z":"複合樹脂充填托盤","img":"t_composite","p":15,"pp":20,"lp":16,"lpp":21,"list":[[1,"2x2 Gauzes","2×2 紗布",0,"","gauze",""],[2,"Topical Anesthetic","表面麻醉劑",0,"","",""],[3,"Anesthetic carpules","麻藥卡式安瓿",0,"","",""],[4,"Needle","針頭",0,"","",""],[5,"Cotton Rolls","棉捲",0,"","croll",""],[6,"Syringe","麻醉針筒",0,"","syringe",""],[7,"High Speed Handpiece","高速手機",0,"","",""],[8,"Restorative Bur Block","復形車針座",0,"","burblock",""],[9,"Cotton Forcep","棉花鑷",0,"","cforceps",""],[10,"Floss","牙線",0,"","",""],[11,"Hand Mirror","手鏡（講義原文；照片 11 號位置是口鏡）",0,"","mirror",""],[12,"Perioprobe","牙周探針",0,"","probe",""],[13,"Spoon Excavator","匙形挖除器",0,"","spoon",""],[14,"Acorn Burnisher","橡實形磨光器",0,"","acorn",""],[15,"Ball/ Football Burnisher","球形／橄欖球形磨光器",0,"","ball",""],[16,"Condenser","填壓器",0,"","smooth",""],[17,"Plastic Instrument","樹脂充填器",0,"","plastic",""],[18,"Discloid-Cleoid Carver","盤狀-爪狀雕刻器",0,"","discoid","Discoid-Cleoid Carver"],[19,"Beavertail Carver","海狸尾形（講義器械卡寫 Beavertail Burnisher）",0,"","beavertail",""],[20,"Bonding Agents","黏著劑",0,"","",""],[21,"Microbrush","微型刷",0,"","microbrush",""],[22,"Mixing Well","調和皿",0,"","cwell",""],[23,"Articulating Paper","咬合紙",0,"","",""],[24,"Wooden Wedges","木楔",0,"","wedge",""],[25,"Matrix Band","成形片",0,"","band",""],[26,"Packable Composite","可填壓式複合樹脂",0,"","",""],[27,"Tofflemire","成形片固定器",0,"","tofflemire",""],[28,"Flowable Composite","流動式複合樹脂",0,"","",""],[29,"Etch","酸蝕劑",0,"","",""],[30,"Slow speed","低速手機",0,"","",""]],"note":"照片裡 20 號出現兩次：右上角的瓶子，和中間白色的槍型器具。清單 20 號是 Bonding Agents(黏著劑)，槍型器具在清單裡沒有對應名稱。"},"t_burblock":{"n":"Restorative Bur Block","z":"復形車針座","img":"t_burblock","p":16,"pp":21,"list":[[1,"Diamond Football","橄欖球形鑽石車針",0,"","dfootball",""],[2,"Round Bur","圓形車針",0,"","roundbur",""],[3,"Latch Round Bur","栓鎖式圓形車針",0,"","roundbur",""],[4,"Diamond Round-Nosed","圓頭鑽石車針",0,"","",""],[5,"White Stone","白石磨頭",0,"","whitestone",""],[6,"330","330 號車針",0,"","",""],[7,"557","557 號車針",0,"","",""],[8,"Diamond Tree Top","樹頂形鑽石車針",0,"","",""]]}},"chapters":[{"id":"c1","t":"基本器械與耗材","en":"Basic Dental Instruments & Supplies","pg":"p.3–4（印 3–4）","plain":"每一種處置都會先擺出來的基本配備：看（口鏡）、探（探針、牙周探針）、夾（棉花鑷），再加上隔濕與擦拭用的棉捲、紗布。跑考時這幾支最容易混在別的托盤裡出現，先把外形記熟。","items":["tray","mirror","cforceps","explorer","probe","bibholder","handle","bib","croll","gauze"],"trays":["t_basic"]},{"id":"c2","t":"麻醉、銀粉輸送與手切削器械","en":"Operative Instruments","pg":"p.7、14（印 11、18）","plain":"充填前要先麻醉、把蛀掉的牙本質挖乾淨、把窩洞邊角修清楚；銀粉調好後先放在盅裡，再用輸送器一管一管送進窩洞。這一節就是照這個順序會用到的器械。","items":["syringe","spoon","hatchet","capsule","well","carrier"],"trays":[]},{"id":"c3","t":"填壓器與磨光器","en":"Condensers & Burnishers","pg":"p.7–9（印 11–13）","plain":"銀粉送進窩洞後要先「壓實」（condenser），再「磨平磨光」（burnisher）。填壓器看工作端是平滑還是鋸齒；磨光器幾乎都用形狀命名，看到頭的形狀就能叫出名字。","items":["smooth","serrated","interprox","football","acorn","tball","beavertail","ball"],"trays":[]},{"id":"c4","t":"雕刻器","en":"Carvers","pg":"p.9–10（印 13–14）","plain":"磨光之後要把咬合面的溝和鄰接面的外形「雕」出來。雕刻器都是銳利的雙頭器械，差別在刀片形狀：圓盤配尖爪、長刀片、或專門伸進鄰接面的彎刀。","items":["tanner","discoid","woodson","hollenback","half","knife"],"trays":[]},{"id":"c5","t":"墊底、成形片與咬合檢查","en":"Liner, Matrix & Occlusion","pg":"p.10、14（印 14、18）","plain":"窩洞缺了一面鄰接壁時，要用成形片圍出一道牆、用固定器鎖緊、再用木楔卡在牙齦邊緣，材料才壓得進去。墊底材用小球頭塗佈器放，填完用咬合紙檢查高點。","items":["dycal","band","tofflemire","wedge","apholder"],"trays":[]},{"id":"c6","t":"複合樹脂專用器械","en":"Composite Instruments","pg":"p.14（印 18）","plain":"複合樹脂不能用碰過銀粉的器械，所以有自己的一套：有塗層的充填器、塗黏著劑的小刷子、可以透光的透明成形片，以及比銀粉盅小的塑膠調和皿。","items":["plastic","microbrush","mylar","cwell"],"trays":[]},{"id":"c7","t":"車針與拋光器材","en":"Burs for High Speed and Low Speed Handpieces","pg":"p.17–19（印 34–36）","plain":"車針分三段：頭、頸、柄。柄的樣式決定它裝在哪一種手機上；頭的形狀決定它切出什麼樣的窩洞或肩台。拋光類（橡皮磨頭、白石、拋光片）則是修形完成後用的。","items":["burblock","bur","roundbur","sfx","sfp","tfx","tfp","carbide","dfootball","dtaper","dcyl","rubberpt","whitestone","mandrel","discs"],"trays":["t_burblock"]},{"id":"c8","t":"托盤擺設","en":"Tray Set-Ups","pg":"p.4–6、11–13、15–16（印 4、8–9、15–17、20–21）","plain":"每個托盤是一種處置會擺出來的整套器械，照片上的紅色號碼對應下面的清單。跑考如果考「這個托盤的幾號是什麼」，就是看這幾張圖。清單裡有螢光筆的項目是講義上被畫起來的。","items":[],"trays":["t_basic","t_prophy","t_srp","t_amalgam","t_rubber","t_composite","t_burblock"]},{"id":"c9","t":"考古補充：手器械、握法與車針","en":"From L02 lecture, not in the packet","pg":"L02 投影片 p.17–59、n02 共筆","items":["ehatchet","ehoe","eangle","echisel","egmt","epengrasp","einvpen","ethumb","eformula","eburblade","ehpdrive"],"trays":[],"plain":"去年 D44 考古有一半的題目，器械講義上找不到——因為那些在今年的 L02 上課講義裡。這一章補上 enamel hatchet、hoe、angle former、chisel、GMT 四種手器械與握法，加上國考必考的器械命名公式和車針刀刃三個角。圖取自 L02 投影片，文字依 L02 與 n02 共筆。"}],"mnemonics":[{"id":"m1","ch":"c1","after":"mirror","topic":"Mouth Mirror(口鏡)的三個功能","mn":"看、拉、照","ans":"看：==indirect vision(間接視野)==；拉：==retract(牽引)==唇、頰、舌；照：==reflect light(反射光線)==。"},{"id":"m2","ch":"c1","after":"explorer","topic":"Explorers(探針)三種","mn":"O 牧豬","ans":"==Orbin==、==Shepherds(牧羊人鉤)==、==Pigtail(豬尾形)==。"},{"id":"m3","ch":"c3","after":"interprox","topic":"Condenser(填壓器)三種","mn":"平、齒、鄰","ans":"==Smooth(平滑面)==、==Serrated(鋸齒面)==、==Interproximal(鄰接面)==；功能都是把銀粉填壓進窩洞。"},{"id":"m4","ch":"c3","after":"ball","topic":"Burnisher(磨光器)五種","mn":"橄欖橡實 T，海狸追著球","ans":"==Football(橄欖球形)==、==Acorn(橡實形)==、==T-Ball(T 球形)==、==Beavertail(海狸尾形)==、==Ball(球形)==。"},{"id":"m5","ch":"c4","after":"discoid","topic":"Discoid-Cleoid 兩端","mn":"D 圓盤、C 尖爪","ans":"==Discoid==端是 disk shaped(圓盤形)；==Cleoid==端是 pointed(尖的)。"},{"id":"m6","ch":"c7","after":"bur","topic":"Bur(車針)三個部位","mn":"頭、頸、柄（從工作端往手機數）","ans":"1 ==Head(頭部)==切削；2 ==Neck(頸部)==連接；3 ==Shank(柄部)==插進手機。"},{"id":"m7","ch":"c7","after":"bur","topic":"Shank(柄)配哪種手機","mn":"長直配直機、栓鎖配彎機、摩擦配高速","ans":"Long straight shank → ==straight slow-speed(直式低速)==；Latch-type → ==contra-angle slow-speed(彎角低速)==；Friction grip → ==high speed(高速)==。"},{"id":"m8","ch":"c7","after":"tfp","topic":"Fissure bur(裂溝車針)四種","mn":"直平行、錐漸細；Crosscut 多橫刃","ans":"Straight = ==parallel sides(兩側平行)==；Taper = ==tapered sides(兩側漸細)==；Crosscut 多了 ==horizontal cutting edges(水平切刃)==，Plain cut 沒有。"},{"id":"m9","ch":"c7","after":"dcyl","topic":"三支 Diamond(鑽石車針)各做什麼","mn":"橄欖下牙齦、錐形做肩台、圓柱平壁平底","ans":"Football → ==subgingival margins(齦下邊緣)==；Flat-End Taper → ==square shoulder(直角肩台)==；Flat-End Cylinder → ==parallel walls(平行壁)與 flat floors(平坦底部)==。"},{"id":"m10","ch":"c7","after":"rubberpt","topic":"Rubber Points(橡皮磨頭)顏色","mn":"棕粗綠細","ans":"==Brownies(棕色)==較粗(abrasive)；==Greenies(綠色)==較細(less abrasive)。"},{"id":"m11","ch":"c8","after":"t_rubber","topic":"Rubber Dam Tray(橡皮障托盤)五件","mn":"布、鉗、架、孔、夾","ans":"1 ==Rubber Dam(橡皮障)==、2 ==Clamp holder(夾鉗，手寫 forceps)==、3 ==Rubber Dam Holder(架，手寫 frame)==、4 ==Hole Puncher(打洞器)==、5 ==Clamp(夾)==。"}],"cmp":[{"id":"x1","t":"Condenser(填壓器)三種","head":["器械","工作端","用在哪"],"rows":[["smooth","==平滑==","窩洞"],["serrated","==鋸齒紋==","窩洞"],["interprox","形狀配合 mesial／distal box(近遠心盒)，平滑或鋸齒","==鄰接面=="]]},{"id":"x2","t":"Burnisher(磨光器)五種","head":["器械","形狀","講義寫的特別用途"],"rows":[["football","橄欖球形","修整 matrix band(成形片)"],["acorn","橡實形","==做出咬合面形態=="],["tball","一端球、一端槳","修整成形片、==開始雕刻=="],["beavertail","海狸尾形","==舌側、頰側==的銀粉壁"],["ball","球形","==放銀粉前==修整成形片"]]},{"id":"x3","t":"Carver(雕刻器)","head":["器械","外形","雕哪裡"],"rows":[["tanner","雙頭、銳利","咬合面"],["discoid","一端圓盤、一端尖爪","咬合面"],["hollenback","長刀片，兩端角度不同","==咬合面＋鄰接面=="],["half","Hollenback 的一半大","咬合面＋鄰接面"],["knife","雙頭彎刀","==鄰接面壁=="],["woodson","一端填壓、一端槳狀","不是雕刻器：當 burnisher 與 condenser 用"]]},{"id":"x4","t":"Fissure bur(裂溝車針)四種","head":["車針","側面","水平切刃","講義寫的用途"],"rows":[["sfx","平行","有","形成窩洞壁、做固位溝"],["sfp","平行","無","形成窩洞內壁、固位溝"],["tfx","漸細","有","在窩洞壁形成角度"],["tfp","漸細","無","在窩洞壁形成角度"]]},{"id":"x5","t":"橄欖球形與鑽石車針","head":["車針","材質／外形","用途"],"rows":[["carbide","Carbide(碳化鎢)，橄欖球形","修整複合樹脂、==調整咬合=="],["dfootball","Diamond(鑽石)，橄欖球形","牙冠修形，==齦下邊緣=="],["dtaper","鑽石，平頭錐形","==直角肩台=="],["dcyl","鑽石，平頭圓柱","==平行壁、平坦底部=="]]},{"id":"x6","t":"兩種 Well(盅／皿)與兩種成形片","head":["器械","材質","重點"],"rows":[["well","金屬、塑膠或玻璃","放銀粉"],["cwell","塑膠，==比銀粉盅小==","放樹脂、酸蝕劑、黏著劑、窩洞調理劑"],["band","金屬條片（通用、小臼齒、大臼齒、兒童）","取代缺失的鄰接面壁"],["mylar","==透明==條片","隔離窩洞、可透光照光聚合燈"]]},{"id":"x7","t":"拋光器材","head":["器械","講義寫的用途","辨認重點"],"rows":[["rubberpt","（原文）移除銀粉復形體","棕色較粗、綠色較細"],["whitestone","拋光復形材料","白色磨頭"],["discs","粗粒修外形、極細粒拋光","圓片，卡扣式或旋入式"],["mandrel","裝磨片用的軸","長柄或短栓鎖式柄"]]}],"doubt":[["p.4（印 4）","2 x 2 gauze 功能寫 aid in homeostasis","應是 hemostasis(止血)；homeostasis 是恆定","推論"],["p.5、6（印 8、9）","Scalars、Prohpy Angle、Chlorohexidine","通用拼法是 Scalers、Prophy Angle、Chlorhexidine","推論（拼字）"],["p.12（印 16）","Discloid-Celoid Carver、Tofflemier","講義器械卡（p.9、10）寫 Discoid-Cleoid、Tofflemire","講義前後不一致"],["p.12（印 16）","Amalgam 托盤 10 號寫 Amalgam pellets","器械卡（p.7）寫 Amalgam Capsule，照片是藍色膠囊","講義前後不一致"],["p.16（印 21）","Composite 托盤 11 號寫 Hand Mirror","照片 11 號位置是 Mouth Mirror(口鏡)","推論（看照片）"],["p.16（印 21）","Composite 托盤 19 號寫 Beavertail Carver","器械卡（p.8）寫 Beavertail Burnisher","講義前後不一致"],["p.15（印 20）","Composite 托盤照片出現兩個 20 號","清單 20 號是 Bonding Agents；中間白色槍型器具沒有對應名稱","看照片"],["p.17（印 34）","Magnetic Bur Block 的 Function 與 Mandrel 幾乎相同","疑似把 Mandrel 的敘述貼到車針座","推論"],["p.17（印 34）","Bur：a chunk tightens bur into handpiece","應是 chuck(夾頭)","推論（拼字）"],["p.17（印 34）","Rubber Points 功能寫 To remove amalgam restorations","特徵寫的都是拋光粗細，功能與特徵不太一致","推論"],["p.18（印 35）","Straight Fissure – Plain Cut 寫 to replace retention grooves","同頁 Crosscut 寫 to place retention grooves","講義前後不一致"],["p.3（印 3）","Explorers 寫 1. Orbin","講義原文如此；常見寫法另有 Orban，無法從講義確認","僅提醒"]],"quiz":{"c1":[{"s":"自編｜依講義 p.3（印 3）","o":["Perioprobe(牙周探針)","Mouth Mirror(口鏡)","Patient Bib(病人圍巾)","Explorers(探針)"],"a":1,"e":["Perioprobe(牙周探針)：尖端有刻度，用來測量 periodontal pockets(牙周囊袋)的深度","正確。Mouth Mirror(口鏡)：提供 indirect vision(間接視野)","Patient Bib(病人圍巾)：避免材料、碎屑、液體碰到病人","Explorers(探針)：檢查牙齒有無 decay／caries(齲齒)、calculus(牙結石)、furcation(根分叉)、canals(根管)及其他異常"],"self":true,"q":"看圖：這是什麼器械？","img":"p03_1"},{"s":"自編｜依講義 p.3（印 3）","o":["Cotton Rolls(棉捲)","Cotton Forceps(棉花鑷)","Patient Bib(病人圍巾)","Instrument Handles(器械柄)"],"a":1,"e":["Cotton Rolls(棉捲)：isolate(隔離)牙齒並吸收唾液","正確。Cotton Forceps(棉花鑷)：夾取並傳遞材料進出口腔","Patient Bib(病人圍巾)：避免材料、碎屑、液體碰到病人","Instrument Handles(器械柄)：可拆式器械的握柄，工作頭用旋入的方式裝上"],"self":true,"q":"依講義的敘述，這是哪一個器械？功能：夾取並傳遞材料進出口腔。特徵：尖端有 plain(平滑)或 serrated(鋸齒)兩種；多種尺寸，尖端有角度。"},{"s":"自編｜依講義 p.3（印 3）","o":["Cotton Forceps(棉花鑷)","Perioprobe(牙周探針)","Instrument Handles(器械柄)","Explorers(探針)"],"a":3,"e":["Cotton Forceps(棉花鑷)：夾取並傳遞材料進出口腔","Perioprobe(牙周探針)：尖端有刻度，用來測量 periodontal pockets(牙周囊袋)的深度","Instrument Handles(器械柄)：可拆式器械的握柄，工作頭用旋入的方式裝上","正確。Explorers(探針)：檢查牙齒有無 decay／caries(齲齒)、calculus(牙結石)、furcation(根分叉)、canals(根管)及其他異常"],"self":true,"q":"看圖：這是什麼器械？","img":"p03_3"},{"s":"自編｜依講義 p.4（印 4）","o":["Patient Bib(病人圍巾)","Dental Tray(器械盤)","Explorers(探針)","Perioprobe(牙周探針)"],"a":0,"e":["正確。Patient Bib(病人圍巾)：避免材料、碎屑、液體碰到病人","Dental Tray(器械盤)：提供一個專門擺放器械的區域","Explorers(探針)：檢查牙齒有無 decay／caries(齲齒)、calculus(牙結石)、furcation(根分叉)、canals(根管)及其他異常","Perioprobe(牙周探針)：尖端有刻度，用來測量 periodontal pockets(牙周囊袋)的深度"],"self":true,"q":"看圖：這是什麼器械？","img":"p04_1"},{"s":"自編｜依講義 p.4（印 4）","o":["Dental Tray(器械盤)","Bib holder(圍巾夾)","Cotton Rolls(棉捲)","2 x 2 gauze(2×2 紗布)"],"a":2,"e":["Dental Tray(器械盤)：提供一個專門擺放器械的區域","Bib holder(圍巾夾)：把 patient bib(病人圍巾)固定在病人脖子周圍","正確。Cotton Rolls(棉捲)：isolate(隔離)牙齒並吸收唾液","2 x 2 gauze(2×2 紗布)：吸水的布料，幫助止血（講義原文寫 homeostasis）、清潔器械，牙科各種處置都會用到"],"self":true,"q":"看圖：這是什麼器械？","img":"p04_2"}],"c2":[{"s":"自編｜依講義 p.14（印 18）","o":["Amalgam Well(銀粉盅)","Spoon Excavator(匙形挖除器)","Hatchet(斧形器)","Anesthetic Syringe(麻醉針筒)"],"a":1,"e":["Amalgam Well(銀粉盅)：在銀粉放進窩洞之前，先用來盛裝銀粉","正確。Spoon Excavator(匙形挖除器)：挖除 carious dentin(齲蝕牙本質)","Hatchet(斧形器)：讓窩洞內、外輪廓的 line angle(線角)與 point angle(點角)更明顯","Anesthetic Syringe(麻醉針筒)：施打 local anesthetic(局部麻醉劑)"],"self":true,"q":"看圖：這是什麼器械？","img":"p14_0"},{"s":"自編｜依講義 p.7（印 11）","o":["Amalgam Carrier(銀粉輸送器)","Spoon Excavator(匙形挖除器)","Anesthetic Syringe(麻醉針筒)","Amalgam Capsule(銀粉膠囊)"],"a":3,"e":["Amalgam Carrier(銀粉輸送器)：把銀粉攜帶並推送到窩洞裡","Spoon Excavator(匙形挖除器)：挖除 carious dentin(齲蝕牙本質)","Anesthetic Syringe(麻醉針筒)：施打 local anesthetic(局部麻醉劑)","正確。Amalgam Capsule(銀粉膠囊)：用來填補窩洞、做 crown(牙冠)的 build up(支台築造)的材料"],"self":true,"q":"看圖：這是什麼器械？","img":"p07_1"},{"s":"自編｜依講義 p.7（印 11）","o":["Amalgam Capsule(銀粉膠囊)","Amalgam Well(銀粉盅)","Amalgam Carrier(銀粉輸送器)","Anesthetic Syringe(麻醉針筒)"],"a":1,"e":["Amalgam Capsule(銀粉膠囊)：用來填補窩洞、做 crown(牙冠)的 build up(支台築造)的材料","正確。Amalgam Well(銀粉盅)：在銀粉放進窩洞之前，先用來盛裝銀粉","Amalgam Carrier(銀粉輸送器)：把銀粉攜帶並推送到窩洞裡","Anesthetic Syringe(麻醉針筒)：施打 local anesthetic(局部麻醉劑)"],"self":true,"q":"看圖：這是什麼器械？","img":"p07_2"},{"s":"自編｜依講義 p.7（印 11）","o":["Amalgam Carrier(銀粉輸送器)","Anesthetic Syringe(麻醉針筒)","Amalgam Capsule(銀粉膠囊)","Amalgam Well(銀粉盅)"],"a":0,"e":["正確。Amalgam Carrier(銀粉輸送器)：把銀粉攜帶並推送到窩洞裡","Anesthetic Syringe(麻醉針筒)：施打 local anesthetic(局部麻醉劑)","Amalgam Capsule(銀粉膠囊)：用來填補窩洞、做 crown(牙冠)的 build up(支台築造)的材料","Amalgam Well(銀粉盅)：在銀粉放進窩洞之前，先用來盛裝銀粉"],"self":true,"q":"看圖：這是什麼器械？","img":"p07_3"},{"s":"自編｜依講義 p.7（印 11）","o":["Amalgam Carrier(銀粉輸送器)","Amalgam Capsule(銀粉膠囊)","Anesthetic Syringe(麻醉針筒)","Amalgam Well(銀粉盅)"],"a":2,"e":["Amalgam Carrier(銀粉輸送器)：把銀粉攜帶並推送到窩洞裡","Amalgam Capsule(銀粉膠囊)：用來填補窩洞、做 crown(牙冠)的 build up(支台築造)的材料","正確。Anesthetic Syringe(麻醉針筒)：施打 local anesthetic(局部麻醉劑)","Amalgam Well(銀粉盅)：在銀粉放進窩洞之前，先用來盛裝銀粉"],"self":true,"q":"看圖：這是什麼器械？","img":"p07_0"}],"c3":[{"s":"自編｜依講義 p.7（印 11）","o":["Beavertail Burnisher(海狸尾形磨光器)","Smooth Condenser(平滑面填壓器)","Football Burnisher(橄欖球形磨光器)","Ball Burnisher(球形磨光器)"],"a":1,"e":["Beavertail Burnisher(海狸尾形磨光器)：填壓後把銀粉磨平","正確。Smooth Condenser(平滑面填壓器)：把銀粉填壓進窩洞","Football Burnisher(橄欖球形磨光器)：填壓後把銀粉磨平","Ball Burnisher(球形磨光器)：填壓後把銀粉磨平"],"self":true,"q":"看圖：這是什麼器械？","img":"p07_5"},{"s":"自編｜依講義 p.8（印 12）","o":["T-Ball Burnisher(T 球形磨光器)","Football Burnisher(橄欖球形磨光器)","Beavertail Burnisher(海狸尾形磨光器)","Ball Burnisher(球形磨光器)"],"a":1,"e":["T-Ball Burnisher(T 球形磨光器)：填壓後把銀粉磨平","正確。Football Burnisher(橄欖球形磨光器)：填壓後把銀粉磨平","Beavertail Burnisher(海狸尾形磨光器)：填壓後把銀粉磨平","Ball Burnisher(球形磨光器)：填壓後把銀粉磨平"],"self":true,"q":"看圖：這是什麼器械？","img":"p08_2"},{"s":"自編｜依講義 p.9（印 13）","o":["Ball Burnisher(球形磨光器)","Football Burnisher(橄欖球形磨光器)","T-Ball Burnisher(T 球形磨光器)","Serrated Condenser(鋸齒面填壓器)"],"a":0,"e":["正確。Ball Burnisher(球形磨光器)：填壓後把銀粉磨平","Football Burnisher(橄欖球形磨光器)：填壓後把銀粉磨平","T-Ball Burnisher(T 球形磨光器)：填壓後把銀粉磨平","Serrated Condenser(鋸齒面填壓器)：把銀粉填壓進窩洞"],"self":true,"q":"看圖：這是什麼器械？","img":"p09_0"},{"s":"自編｜依講義 p.8（印 12）","o":["Acorn Burnisher(橡實形磨光器)","Beavertail Burnisher(海狸尾形磨光器)","Interproximal Condenser(鄰接面填壓器)","Football Burnisher(橄欖球形磨光器)"],"a":2,"e":["Acorn Burnisher(橡實形磨光器)：填壓後把銀粉磨平","Beavertail Burnisher(海狸尾形磨光器)：填壓後把銀粉磨平","正確。Interproximal Condenser(鄰接面填壓器)：把銀粉填壓進窩洞的 interproximal(鄰接面)區域","Football Burnisher(橄欖球形磨光器)：填壓後把銀粉磨平"],"self":true,"q":"看圖：這是什麼器械？","img":"p08_1"},{"s":"自編｜依講義 p.8（印 12）","o":["Beavertail Burnisher(海狸尾形磨光器)","Ball Burnisher(球形磨光器)","Interproximal Condenser(鄰接面填壓器)","T-Ball Burnisher(T 球形磨光器)"],"a":3,"e":["Beavertail Burnisher(海狸尾形磨光器)：填壓後把銀粉磨平","Ball Burnisher(球形磨光器)：填壓後把銀粉磨平","Interproximal Condenser(鄰接面填壓器)：把銀粉填壓進窩洞的 interproximal(鄰接面)區域","正確。T-Ball Burnisher(T 球形磨光器)：填壓後把銀粉磨平"],"self":true,"q":"看圖：這是什麼器械？","img":"p08_5"}],"c4":[{"s":"自編｜依講義 p.9（印 13）","o":["Discoid-Cleoid Carver(盤狀-爪狀雕刻器)","Woodson(Woodson 器械)","Interproximal Knife(鄰接面刀)","Tanner Carver(Tanner 雕刻器)"],"a":0,"e":["正確。Discoid-Cleoid Carver(盤狀-爪狀雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)","Woodson(Woodson 器械)：同時當作 burnisher(磨光器)與 condenser(填壓器)","Interproximal Knife(鄰接面刀)：雕刻銀粉的 interproximal walls(鄰接面壁)","Tanner Carver(Tanner 雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)"],"self":true,"q":"看圖：這是什麼器械？","img":"p09_2"},{"s":"自編｜依講義 p.9（印 13）","o":["Interproximal Knife(鄰接面刀)","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)","Half-Hollenback Carver(半 Hollenback 雕刻器)","Woodson(Woodson 器械)"],"a":3,"e":["Interproximal Knife(鄰接面刀)：雕刻銀粉的 interproximal walls(鄰接面壁)","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)","Half-Hollenback Carver(半 Hollenback 雕刻器)：修整並雕刻銀粉復形體的咬合面與鄰接面形態","正確。Woodson(Woodson 器械)：同時當作 burnisher(磨光器)與 condenser(填壓器)"],"self":true,"q":"依講義的敘述，這是哪一個器械？功能：同時當作 burnisher(磨光器)與 condenser(填壓器)。特徵：雙頭；一端是 condenser(填壓器)，另一端是 paddle shaped(槳狀)。"},{"s":"自編｜依講義 p.9（印 13）","o":["Half-Hollenback Carver(半 Hollenback 雕刻器)","Tanner Carver(Tanner 雕刻器)","Interproximal Knife(鄰接面刀)","Hollenback Carver(Hollenback 雕刻器)"],"a":1,"e":["Half-Hollenback Carver(半 Hollenback 雕刻器)：修整並雕刻銀粉復形體的咬合面與鄰接面形態","正確。Tanner Carver(Tanner 雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)","Interproximal Knife(鄰接面刀)：雕刻銀粉的 interproximal walls(鄰接面壁)","Hollenback Carver(Hollenback 雕刻器)：修整並雕刻銀粉復形體的 occlusal(咬合面)與 interproximal(鄰接面)形態"],"self":true,"q":"看圖：這是什麼器械？","img":"p09_1"},{"s":"自編｜依講義 p.10（印 14）","o":["Tanner Carver(Tanner 雕刻器)","Woodson(Woodson 器械)","Interproximal Knife(鄰接面刀)","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)"],"a":2,"e":["Tanner Carver(Tanner 雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)","Woodson(Woodson 器械)：同時當作 burnisher(磨光器)與 condenser(填壓器)","正確。Interproximal Knife(鄰接面刀)：雕刻銀粉的 interproximal walls(鄰接面壁)","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)"],"self":true,"q":"看圖：這是什麼器械？","img":"p10_4"},{"s":"自編｜依講義 p.9（印 13）","o":["Tanner Carver(Tanner 雕刻器)","Hollenback Carver(Hollenback 雕刻器)","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)","Interproximal Knife(鄰接面刀)"],"a":1,"e":["Tanner Carver(Tanner 雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)","正確。Hollenback Carver(Hollenback 雕刻器)：修整並雕刻銀粉復形體的 occlusal(咬合面)與 interproximal(鄰接面)形態","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)：在銀粉復形體上雕出 occlusal anatomy(咬合面形態)","Interproximal Knife(鄰接面刀)：雕刻銀粉的 interproximal walls(鄰接面壁)"],"self":true,"q":"看圖：這是什麼器械？","img":"p09_4"}],"c5":[{"s":"自編｜依講義 p.10（印 14）","o":["Articulating Paper Holder(咬合紙夾)","Matrix Band(成形片)","Wood Wedges(木楔)","Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)"],"a":1,"e":["Articulating Paper Holder(咬合紙夾)：夾住 articulating paper(咬合紙)來檢查病人的咬合","正確。Matrix Band(成形片)：取代缺失的 proximal walls(鄰接面壁)，讓復形材料可以填壓","Wood Wedges(木楔)：在 class II(第二類窩洞)的 gingival margin(齒齦邊緣)把 matrix band(成形片)固定住","Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)：放置 Calcium Hydroxide(氫氧化鈣)或 Glass Ionomer(玻璃離子體)"],"self":true,"q":"看圖：這是什麼器械？","img":"p10_3"},{"s":"自編｜依講義 p.10（印 14）","o":["Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)","Matrix Band(成形片)","Tofflemire/Matrix Band Retainer(成形片固定器)","Articulating Paper Holder(咬合紙夾)"],"a":2,"e":["Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)：放置 Calcium Hydroxide(氫氧化鈣)或 Glass Ionomer(玻璃離子體)","Matrix Band(成形片)：取代缺失的 proximal walls(鄰接面壁)，讓復形材料可以填壓","正確。Tofflemire/Matrix Band Retainer(成形片固定器)：在填壓復形材料時，維持 matrix band(成形片)的穩定","Articulating Paper Holder(咬合紙夾)：夾住 articulating paper(咬合紙)來檢查病人的咬合"],"self":true,"q":"看圖：這是什麼器械？","img":"p10_2"},{"s":"自編｜依講義 p.14（印 18）","o":["Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)","Wood Wedges(木楔)","Tofflemire/Matrix Band Retainer(成形片固定器)","Articulating Paper Holder(咬合紙夾)"],"a":1,"e":["Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)：放置 Calcium Hydroxide(氫氧化鈣)或 Glass Ionomer(玻璃離子體)","正確。Wood Wedges(木楔)：在 class II(第二類窩洞)的 gingival margin(齒齦邊緣)把 matrix band(成形片)固定住","Tofflemire/Matrix Band Retainer(成形片固定器)：在填壓復形材料時，維持 matrix band(成形片)的穩定","Articulating Paper Holder(咬合紙夾)：夾住 articulating paper(咬合紙)來檢查病人的咬合"],"self":true,"q":"看圖：這是什麼器械？","img":"p14_1"},{"s":"自編｜依講義 p.10（印 14）","o":["Wood Wedges(木楔)","Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)","Tofflemire/Matrix Band Retainer(成形片固定器)","Articulating Paper Holder(咬合紙夾)"],"a":3,"e":["Wood Wedges(木楔)：在 class II(第二類窩洞)的 gingival margin(齒齦邊緣)把 matrix band(成形片)固定住","Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)：放置 Calcium Hydroxide(氫氧化鈣)或 Glass Ionomer(玻璃離子體)","Tofflemire/Matrix Band Retainer(成形片固定器)：在填壓復形材料時，維持 matrix band(成形片)的穩定","正確。Articulating Paper Holder(咬合紙夾)：夾住 articulating paper(咬合紙)來檢查病人的咬合"],"self":true,"q":"看圖：這是什麼器械？","img":"p10_1"},{"s":"自編｜依講義 p.10（印 14）","o":["Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)","Tofflemire/Matrix Band Retainer(成形片固定器)","Matrix Band(成形片)","Articulating Paper Holder(咬合紙夾)"],"a":0,"e":["正確。Dycal/Liner Applicator(氫氧化鈣／墊底材塗佈器)：放置 Calcium Hydroxide(氫氧化鈣)或 Glass Ionomer(玻璃離子體)","Tofflemire/Matrix Band Retainer(成形片固定器)：在填壓復形材料時，維持 matrix band(成形片)的穩定","Matrix Band(成形片)：取代缺失的 proximal walls(鄰接面壁)，讓復形材料可以填壓","Articulating Paper Holder(咬合紙夾)：夾住 articulating paper(咬合紙)來檢查病人的咬合"],"self":true,"q":"看圖：這是什麼器械？","img":"p10_0"}],"c6":[{"s":"自編｜依講義 p.14（印 18）","o":["Plastic Instrument(樹脂充填器)","Micro Brush(微型刷)","Mylar Strip(透明成形片)","Composite Well(樹脂調和皿)"],"a":0,"e":["正確。Plastic Instrument(樹脂充填器)：把 composite(複合樹脂)帶進窩洞並塑形","Micro Brush(微型刷)：塗 primer(底劑)、dentin bond(牙本質黏著劑)、enamel bond(牙釉質黏著劑)、sealants(溝隙封填劑)","Mylar Strip(透明成形片)：薄而透明的條片，用來隔離窩洞","Composite Well(樹脂調和皿)：塑膠小皿，用來盛裝 composite(複合樹脂)、etch(酸蝕劑)、bond(黏著劑)、cavity conditioner(窩洞調理劑)"],"self":true,"q":"看圖：這是什麼器械？","img":"p14_2"},{"s":"自編｜依講義 p.14（印 18）","o":["Composite Well(樹脂調和皿)","Micro Brush(微型刷)","Plastic Instrument(樹脂充填器)","Mylar Strip(透明成形片)"],"a":1,"e":["Composite Well(樹脂調和皿)：塑膠小皿，用來盛裝 composite(複合樹脂)、etch(酸蝕劑)、bond(黏著劑)、cavity conditioner(窩洞調理劑)","正確。Micro Brush(微型刷)：塗 primer(底劑)、dentin bond(牙本質黏著劑)、enamel bond(牙釉質黏著劑)、sealants(溝隙封填劑)","Plastic Instrument(樹脂充填器)：把 composite(複合樹脂)帶進窩洞並塑形","Mylar Strip(透明成形片)：薄而透明的條片，用來隔離窩洞"],"self":true,"q":"依講義的敘述，這是哪一個器械？功能：塗 primer(底劑)、dentin bond(牙本質黏著劑)、enamel bond(牙釉質黏著劑)、sealants(溝隙封填劑)。特徵：小型塑膠器械，前端是小小的纖維刷毛頭。"},{"s":"自編｜依講義 p.14（印 18）","o":["Composite Well(樹脂調和皿)","Mylar Strip(透明成形片)","Micro Brush(微型刷)","Plastic Instrument(樹脂充填器)"],"a":1,"e":["Composite Well(樹脂調和皿)：塑膠小皿，用來盛裝 composite(複合樹脂)、etch(酸蝕劑)、bond(黏著劑)、cavity conditioner(窩洞調理劑)","正確。Mylar Strip(透明成形片)：薄而透明的條片，用來隔離窩洞","Micro Brush(微型刷)：塗 primer(底劑)、dentin bond(牙本質黏著劑)、enamel bond(牙釉質黏著劑)、sealants(溝隙封填劑)","Plastic Instrument(樹脂充填器)：把 composite(複合樹脂)帶進窩洞並塑形"],"self":true,"q":"看圖：這是什麼器械？","img":"p14_4"},{"s":"自編｜依講義 p.14（印 18）","o":["Mylar Strip(透明成形片)","Micro Brush(微型刷)","Plastic Instrument(樹脂充填器)","Composite Well(樹脂調和皿)"],"a":3,"e":["Mylar Strip(透明成形片)：薄而透明的條片，用來隔離窩洞","Micro Brush(微型刷)：塗 primer(底劑)、dentin bond(牙本質黏著劑)、enamel bond(牙釉質黏著劑)、sealants(溝隙封填劑)","Plastic Instrument(樹脂充填器)：把 composite(複合樹脂)帶進窩洞並塑形","正確。Composite Well(樹脂調和皿)：塑膠小皿，用來盛裝 composite(複合樹脂)、etch(酸蝕劑)、bond(黏著劑)、cavity conditioner(窩洞調理劑)"],"self":true,"q":"看圖：這是什麼器械？","img":"p14_5"}],"c7":[{"s":"自編｜依講義 p.17（印 34）","o":["Magnetic Bur Block with Burs(磁性車針座)","Polishing Discs(拋光片)","Diamond Flat-End Cylinder(平頭圓柱形鑽石車針)","Rubber Points(橡皮磨頭)"],"a":0,"e":["正確。Magnetic Bur Block with Burs(磁性車針座)：（講義原文）插入 dental handpiece(牙科手機)使用；把 discs(磨片)裝到 mandrel(心軸)上，在口內或口外做修形與拋光","Polishing Discs(拋光片)：coarse grit(粗粒)：contour(修整外形)","Diamond Flat-End Cylinder(平頭圓柱形鑽石車針)：為牙冠修形修磨牙齒，需要 parallel walls(平行壁)與 flat floors(平坦底部)時使用","Rubber Points(橡皮磨頭)：（講義原文）To remove amalgam restorations，移除銀粉復形體"],"self":true,"q":"看圖：這是什麼器械？","img":"p17_0"},{"s":"自編｜依講義 p.17（印 34）","o":["Diamond Football(橄欖球形鑽石車針)","Magnetic Bur Block with Burs(磁性車針座)","Bur(車針)","Straight Fissure - Crosscut(直裂溝車針（橫切）)"],"a":2,"e":["Diamond Football(橄欖球形鑽石車針)：為 crown preparation(牙冠修形)修磨牙齒，用於 subgingival margins(齦下邊緣)","Magnetic Bur Block with Burs(磁性車針座)：（講義原文）插入 dental handpiece(牙科手機)使用；把 discs(磨片)裝到 mandrel(心軸)上，在口內或口外做修形與拋光","正確。Bur(車針)：裝在高速或低速手機上使用","Straight Fissure - Crosscut(直裂溝車針（橫切）)：切削窩洞"],"self":true,"q":"看圖：這是什麼器械？","img":"p17_1"},{"s":"自編｜依講義 p.17（印 34）","o":["Taper Fissure – Plain Cut(錐形裂溝車針（平切）)","Round Bur(圓形車針)","Diamond Flat-End Taper(平頭錐形鑽石車針)","White Stone(白石磨頭)"],"a":1,"e":["Taper Fissure – Plain Cut(錐形裂溝車針（平切）)：切削窩洞","正確。Round Bur(圓形車針)：移除牙齒上的 caries(齲齒)","Diamond Flat-End Taper(平頭錐形鑽石車針)：為牙冠修形修磨牙齒，需要 square shoulder(直角肩台)時使用","White Stone(白石磨頭)：拋光復形材料"],"self":true,"q":"看圖：這是什麼器械？","img":"p17_3"},{"s":"自編｜依講義 p.18（印 35）","o":["Round Bur(圓形車針)","Carbide Football Finishing Bur(碳化鎢橄欖球形修形車針)","Straight Fissure – Plain Cut(直裂溝車針（平切）)","Taper Fissure – Plain Cut(錐形裂溝車針（平切）)"],"a":3,"e":["Round Bur(圓形車針)：移除牙齒上的 caries(齲齒)","Carbide Football Finishing Bur(碳化鎢橄欖球形修形車針)：修整 composite(複合樹脂)復形體，恢復牙齒的形態","Straight Fissure – Plain Cut(直裂溝車針（平切）)：切削窩洞","正確。Taper Fissure – Plain Cut(錐形裂溝車針（平切）)：切削窩洞"],"self":true,"q":"看圖：這是什麼器械？","img":"p18_4"},{"s":"自編｜依講義 p.18（印 35）","o":["Straight Fissure – Plain Cut(直裂溝車針（平切）)","Taper Fissure - Crosscut(錐形裂溝車針（橫切）)","White Stone(白石磨頭)","Diamond Flat-End Cylinder(平頭圓柱形鑽石車針)"],"a":1,"e":["Straight Fissure – Plain Cut(直裂溝車針（平切）)：切削窩洞","正確。Taper Fissure - Crosscut(錐形裂溝車針（橫切）)：切削窩洞","White Stone(白石磨頭)：拋光復形材料","Diamond Flat-End Cylinder(平頭圓柱形鑽石車針)：為牙冠修形修磨牙齒，需要 parallel walls(平行壁)與 flat floors(平坦底部)時使用"],"self":true,"q":"看圖：這是什麼器械？","img":"p18_3"}],"c8":[{"s":"自編｜依講義 p.13（印 17）","q":"Rubber Dam Tray Set-Up(橡皮障托盤)照片中的 2 號是什麼？","img":"t_rubber","o":["Rubber Dam Holder(橡皮障架)","Clamp(橡皮障夾)","Clamp holder(橡皮障夾鉗)","Rubber Dam Hole Puncher(橡皮障打洞器)"],"a":2,"e":["Rubber Dam Holder(橡皮障架) 是清單 3 號，講義手寫「frame」。","Clamp(橡皮障夾) 是清單 5 號，講義手寫「clamp」。","正確。Clamp holder(橡皮障夾鉗) 是清單 2 號，講義手寫「forceps」。","Rubber Dam Hole Puncher(橡皮障打洞器) 是清單 4 號，講義手寫「hole puncher」。"],"self":true},{"s":"自編｜依講義 p.13（印 17）","q":"Rubber Dam Tray Set-Up(橡皮障托盤)照片中的 3 號是什麼？","img":"t_rubber","o":["Rubber Dam Holder(橡皮障架)","Rubber Dam Hole Puncher(橡皮障打洞器)","Clamp(橡皮障夾)","Rubber Dam(橡皮障)"],"a":0,"e":["正確。Rubber Dam Holder(橡皮障架) 是清單 3 號，講義手寫「frame」。","Rubber Dam Hole Puncher(橡皮障打洞器) 是清單 4 號，講義手寫「hole puncher」。","Clamp(橡皮障夾) 是清單 5 號，講義手寫「clamp」。","Rubber Dam(橡皮障) 是清單 1 號，講義手寫「rubber dam」。"],"self":true},{"s":"自編｜依講義 p.12（印 16）","q":"Amalgam Tray Set-Up(銀粉充填托盤)照片中的 20 號是什麼？","img":"t_amalgam","o":["Needle(針頭)","Low Speed Handpiece(低速手機)","Discoid-Cleoid Carver(盤狀-爪狀雕刻器)","Amalgam Carrier(銀粉輸送器)"],"a":3,"e":["Needle(針頭) 是清單 4 號。","Low Speed Handpiece(低速手機) 是清單 26 號。","Discoid-Cleoid Carver(盤狀-爪狀雕刻器) 是清單 16 號。","正確。Amalgam Carrier(銀粉輸送器) 是清單 20 號。"],"self":true},{"s":"自編｜依講義 p.5（印 8）","q":"Prophylaxis Tray Set-Up(洗牙拋光托盤)照片中的 3 號是什麼？","img":"t_prophy","o":["Straight Nose(直式機頭)","Perioprobe(牙周探針)","Scalers(洗牙刮刀)","Floss(牙線)"],"a":1,"e":["Straight Nose(直式機頭) 是清單 5 號。","正確。Perioprobe(牙周探針) 是清單 3 號，講義手寫「Perioprobe」。","Scalers(洗牙刮刀) 是清單 4 號。","Floss(牙線) 是清單 10 號。"],"self":true},{"s":"自編｜依講義 p.6（印 9）","q":"SRP (Scaling & Root Planing) Tray Set-Up(牙結石刮除與牙根整平托盤)照片中的 13 號是什麼？","img":"t_srp","o":["Long Needle(長針頭)","Mouth Mirror(口鏡)","Cavitron Tip(超音波洗牙機工作尖)","Scalers(洗牙刮刀)"],"a":2,"e":["Long Needle(長針頭) 是清單 4 號。","Mouth Mirror(口鏡) 是清單 10 號，講義手寫「mouth mirror」。","正確。Cavitron Tip(超音波洗牙機工作尖) 是清單 13 號。","Scalers(洗牙刮刀) 是清單 12 號。"],"self":true}],"c9":[{"s":"自編｜依 L02 投影片 p.29 與 n02 共筆","o":["Gingival Margin Trimmer(齒齦邊緣修整器)","Enamel Hatchet(牙釉質斧形器)","Hoe(鋤形器)","Angle Former(成角器)"],"a":0,"e":["正確。GMT 用來移除 gingival wall 或 proximal wall 的 free enamel，Class II 最常用，刀刃是彎的。","Enamel hatchet 的刀刃是直的，比一般 hatchet 更大更重、只有單刃。","Hoe 的刀刃垂直握柄長軸，用來刨平窩洞壁。","Angle former 是單彎、刀刃與刀身成角，用來銳化線角。"],"q":"哪一支的刀刃是彎的，專門移除 Class II 齦壁的無支持牙釉質？"},{"s":"自編｜依 L02 投影片 p.17 與 n02 共筆【國考必考】","o":["刀刃寬度，以 0.1 mm 為單位","刀刃長度，以 1 mm 為單位","切端角度的百分比","刀刃角度的百分比"],"a":0,"e":["正確。公式第一個數字是 blade width(刀刃寬度)，以 0.1 mm 為單位，寫 10 就是 1 mm。","刀刃長度是第三個數字，以 1 mm 為單位。","切端角度是第二個數字。","刀刃角度是第四個數字。"],"q":"器械命名公式(formula)的第一個數字代表什麼？"},{"s":"自編｜依 L02 投影片 p.29","o":["90–100","75–85","50–60","110–120"],"a":0,"e":["正確。GMT 公式第二個數字 90–100 用於 distal wall(遠心壁)。","75–85 是 mesial wall(近心壁)。","50–60 不是講義列出的範圍。","110–120 不是講義列出的範圍。"],"q":"GMT 的 formula 第二個數字落在哪個範圍時，是用在 distal wall(遠心壁)？"},{"s":"自編｜依 L02 投影片 p.40 與 n02 共筆","o":["> 200,000 rpm","> 20,000 rpm","> 12,000 rpm","> 2,000 rpm"],"a":0,"e":["正確。講義分級：low \u003c 12,000、medium 12,000–200,000、high > 200,000 rpm。","20,000 rpm 是去年考古原卷寫的數字，和今年講義不同，作答以講義為準。","12,000 rpm 是 low speed 的上限。","2,000 rpm 遠低於高速手機。"],"q":"依 L02 講義，high speed handpiece 的轉速是多少？"},{"s":"自編｜依 L02 投影片 p.43","o":["電動手機較安靜、扭力大、可精準控制轉速","電動手機成本較低","氣動手機震動較少","氣動手機可以精準控制轉速"],"a":0,"e":["正確。講義列 electric motor driven 的優點是 quieter、high torque、absolute control of rpm。","成本低是氣動手機的優點。","震動與 bur chatter 較多是氣動手機的缺點。","精準控制 rpm 是電動手機的優點。"],"q":"比較氣動與電動高速手機，下列何者正確？"}]},"dims":{"p03_0":[408,259],"p03_1":[734,153],"p03_2":[735,137],"p03_3":[484,264],"p03_4":[627,259],"p03_5":[435,259],"p04_0":[741,167],"p04_1":[336,259],"p04_2":[270,259],"p04_3":[274,260],"p07_0":[544,259],"p07_1":[269,268],"p07_2":[226,259],"p07_3":[725,205],"p07_4":[732,193],"p07_5":[749,200],"p08_0":[744,266],"p08_1":[766,156],"p08_2":[734,151],"p08_3":[703,193],"p08_4":[757,169],"p08_5":[469,181],"p09_0":[734,191],"p09_1":[757,178],"p09_2":[735,247],"p09_3":[742,191],"p09_4":[757,205],"p09_5":[522,237],"p10_0":[735,124],"p10_1":[735,146],"p10_2":[735,210],"p10_3":[317,259],"p10_4":[686,163],"p14_0":[757,201],"p14_1":[550,259],"p14_2":[757,228],"p14_3":[695,122],"p14_4":[317,305],"p14_5":[283,293],"p17_0":[569,523],"p17_1":[756,209],"p17_2":[566,259],"p17_3":[320,259],"p18_0":[734,202],"p18_1":[654,70],"p18_2":[745,160],"p18_3":[706,109],"p18_4":[734,119],"p18_5":[621,74],"p19_0":[673,133],"p19_1":[676,58],"p19_2":[691,142],"p19_3":[693,72],"p19_4":[757,159],"t_amalgam":[1300,954],"t_basic":[664,455],"t_burblock":[705,659],"t_composite":[1300,958],"t_prophy":[1300,950],"t_rubber":[1300,963],"t_srp":[1300,939],"l_enamelhatchet":[974,1323],"l_hoe":[610,997],"l_angleformer":[543,903],"l_chisel":[797,89],"l_chisel_o":[797,848],"l_gmt":[768,805],"l_pengrasp":[832,714],"l_invpen":[1064,685],"l_thumbgrasp":[991,403],"l_formula":[748,1066],"l_burblade":[1234,876],"l_hp":[613,453]},"diagrams":{"shank":{"after":"bur","cmp":true,"html":"\u003cfigure class=\"card diag\" id=\"dg-shank\">\u003csvg viewBox=\"0 0 560 210\" role=\"img\" aria-label=\"三種車針柄的示意圖\">\n  \u003cg font-family=\"ui-monospace,Menlo,monospace\" font-weight=\"800\" font-size=\"18\" fill=\"var(--red)\">\u003ctext x=\"14\" y=\"46\">A\u003c/text>\u003ctext x=\"14\" y=\"112\">B\u003c/text>\u003ctext x=\"14\" y=\"178\">C\u003c/text>\u003c/g>\n  \u003cg stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"var(--surface2)\">\n   \u003crect x=\"110\" y=\"30\" width=\"420\" height=\"20\" rx=\"3\"/>\u003cpath d=\"M110 34 L84 36 L84 44 L110 46 Z\"/>\u003ccircle cx=\"68\" cy=\"40\" r=\"16\" fill=\"var(--mask)\"/>\n   \u003crect x=\"110\" y=\"96\" width=\"210\" height=\"20\" rx=\"3\"/>\u003cpath d=\"M110 100 L84 102 L84 110 L110 112 Z\"/>\u003ccircle cx=\"68\" cy=\"106\" r=\"16\" fill=\"var(--mask)\"/>\n   \u003crect x=\"290\" y=\"96\" width=\"10\" height=\"20\" fill=\"var(--ink)\" stroke=\"none\"/>\u003cpath d=\"M306 96 h14 v9 h-14 Z\" fill=\"var(--paper)\"/>\n   \u003crect x=\"110\" y=\"165\" width=\"190\" height=\"14\" rx=\"3\"/>\u003cpath d=\"M110 168 L84 169 L84 175 L110 176 Z\"/>\u003ccircle cx=\"68\" cy=\"172\" r=\"16\" fill=\"var(--mask)\"/>\n  \u003c/g>\n  \u003cg font-size=\"13\" fill=\"var(--muted)\" font-family=\"system-ui,sans-serif\">\u003ctext x=\"340\" y=\"111\">柄尾有凹槽與缺口\u003c/text>\u003ctext x=\"318\" y=\"177\">短、細、表面光滑\u003c/text>\u003ctext x=\"110\" y=\"24\">長而直\u003c/text>\u003c/g>\n \u003c/svg>\u003col type=\"A\">\u003cli>\u003cspan class=\"k\">Long shank(長柄)\u003c/span> → \u003cspan class=\"k\">straight slow-speed handpiece(直式低速手機)\u003c/span>\u003c/li>\u003cli>\u003cspan class=\"k\">Latch-type shank(栓鎖式柄)\u003c/span> → \u003cspan class=\"k\">contra-angle slow-speed handpiece(彎角低速手機)\u003c/span>\u003c/li>\u003cli>\u003cspan class=\"k\">Friction grip(摩擦固定式)\u003c/span> → \u003cspan class=\"k\">high speed handpiece(高速手機)\u003c/span>\u003c/li>\u003c/ol>\n \u003cfigcaption>自繪示意圖，非實際比例。依講義 p.17（印 34）文字整理。\u003c/figcaption>\u003c/figure>"},"fissure":{"after":"tfp","cmp":true,"html":"\u003cfigure class=\"card diag\" id=\"dg-fissure\">\u003csvg viewBox=\"0 0 560 250\" role=\"img\" aria-label=\"四種裂溝車針切削頭的示意圖\">\n  \u003cg font-family=\"ui-monospace,Menlo,monospace\" font-weight=\"800\" font-size=\"18\" fill=\"var(--red)\">\u003ctext x=\"60\" y=\"26\">A\u003c/text>\u003ctext x=\"200\" y=\"26\">B\u003c/text>\u003ctext x=\"340\" y=\"26\">C\u003c/text>\u003ctext x=\"480\" y=\"26\">D\u003c/text>\u003c/g>\n  \u003cg stroke=\"var(--ink)\" stroke-width=\"2\" fill=\"var(--surface2)\">\n   \u003crect x=\"52\" y=\"40\" width=\"30\" height=\"110\"/>\u003crect x=\"60\" y=\"150\" width=\"14\" height=\"80\" fill=\"var(--mask)\"/>\n   \u003crect x=\"192\" y=\"40\" width=\"30\" height=\"110\"/>\u003crect x=\"200\" y=\"150\" width=\"14\" height=\"80\" fill=\"var(--mask)\"/>\n   \u003cpath d=\"M342 40 h16 l7 110 h-30 Z\"/>\u003crect x=\"343\" y=\"150\" width=\"14\" height=\"80\" fill=\"var(--mask)\"/>\n   \u003cpath d=\"M482 40 h16 l7 110 h-30 Z\"/>\u003crect x=\"483\" y=\"150\" width=\"14\" height=\"80\" fill=\"var(--mask)\"/>\n  \u003c/g>\n  \u003cg stroke=\"var(--ink)\" stroke-width=\"2\">\u003cpath d=\"M192 62 h30 M192 84 h30 M192 106 h30 M192 128 h30\"/>\u003cpath d=\"M481 62 h18 M479 84 h22 M478 106 h24 M476 128 h28\"/>\u003c/g>\n \u003c/svg>\u003col type=\"A\">\u003cli>\u003cspan class=\"k\">Straight Fissure – Plain Cut(直裂溝，平切)\u003c/span>：兩側平行\u003c/li>\u003cli>\u003cspan class=\"k\">Straight Fissure – Crosscut(直裂溝，橫切)\u003c/span>：兩側平行＋水平切刃\u003c/li>\u003cli>\u003cspan class=\"k\">Taper Fissure – Plain Cut(錐形裂溝，平切)\u003c/span>：兩側漸細\u003c/li>\u003cli>\u003cspan class=\"k\">Taper Fissure – Crosscut(錐形裂溝，橫切)\u003c/span>：兩側漸細＋水平切刃\u003c/li>\u003c/ol>\n \u003cfigcaption>自繪示意圖，非實際比例，只畫切削頭的輪廓。依講義 p.18（印 35）文字整理。\u003c/figcaption>\u003c/figure>"}}}</script>
+<script id="app-code">
+(function(){
+"use strict";
+const SD=JSON.parse(document.getElementById("site-data").textContent);
+const I=SD.items,T=SD.groups||{},CH=SD.chapters,MN=SD.mnemonics||[],CMP=SD.cmp||[],DOUBT=SD.doubt||[],QZ=SD.quiz||{},DIM=SD.dims||{},EXAM=SD.site.examDefault;
+const PROMPT=/*PROMPT*/"請用我附上的 template.html（認圖片網站「網頁提示詞」裡按「下載網站模板」取得）和我的教材（講義、圖譜、上課拍的圖），做一個可以分享連結的「認圖片網站」：看圖認名稱，適合實驗課跑考（認玻片、認器械、認標本）。全站用台灣繁體中文，英文專有名詞寫成「英文(中文)」。\n（請在可以執行程式、上傳檔案的環境使用：抽圖、遮標註、組裝網站都需要執行程式。）\n\n**做法：模板已經包含全部功能與版面，不要重寫或修改模板程式。** 只要準備 data.json（內容與設定，格式照最下方規範）、theme.css（配色）和 fig/ 資料夾（圖片），再用程式填進模板。沒有 template.html 或沒有教材時，先跟我要，不要自己編內容。\n\n【請先填這裡】\n- 網站名稱：（例如 學校_科目期中跑考_學期_作者_v1.0）\n- 學校、系級、學期、作者署名：（顯示在網站標題區；不想寫可留空，就不顯示那一項）\n- 科目與考試：（例如 病理學實驗期中跑考）\n- 考試日期：（例如 2026/11/18；不確定就寫未定）\n- 收錄範圍：（例如 講義第 2、4–6 講）\n- 要做哪些：圖譜（只看）／練習（作答）／兩者都要\n- 作答模式：選擇題／單字卡／兩者都要\n- 要不要 A4 列印 PDF：要／不要\n- 必考圖：（老師說會考、講義標起來或螢光筆畫的、我在對話裡直接指定的，寫出是哪幾張；沒有就寫無）\n- 網站風格：（例如 簡潔清爽、活潑可愛、沉穩專業，也可以寫喜歡的顏色或附參考網站）\n\n上面的「要做哪些」「作答模式」「網站風格」沒填的話，開始製作前先問我，不要自行決定；風格先整理成配色摘要給我確認。上課圖片如果會一張張傳，等我說「開始整理」再動工。\n\n【內容】\n1. 一張圖一題，答案是名稱；器械、標本附功能與特徵，玻片附看片重點，每張都標講義頁碼。\n2. 正常對照圖、答不出名稱的圖不出題，並告訴我為什麼沒收。\n3. 必考只收資料或我明寫、明說的：我附的每一份資料都可以有標記（講義或共筆的文字標記、講義上的螢光筆與手寫註記、老師上課說的、我在對話裡口述指定的），引用原文並註明是哪一份資料的第幾頁，我口述的寫「使用者指定」（寫進 must）；不要把你自己判斷的重點標成必考，也要提醒沒標到的一樣可能考。圖片優先用今年講義的，講義沒有才用其他資料。\n4. 講義原圖上的文字標註與箭頭會洩答案：練習用的圖要遮掉（img），原圖另存（orig），答完與圖譜顯示原圖。抽幾張檢查沒有遮到組織。\n5. 選擇題 4 選 1，干擾選項取同章節、外觀或名稱相近者，正解位置分散；每個選項都寫詳解（正解寫「正確：」加圖上看得到的特徵與頁碼，其他寫和這張圖的差別）。老師洩題的題目選項文字與順序照原樣。\n6. 自編的題目、干擾選項與翻譯要標明沒有老師審閱；超出教材的說明列出來讓我對照課本。\n\n【組裝】\nsite.storageKey 與 site.dbDoc 取這個網站專用的名字，發布後永遠不要改。features 照我選的「要做哪些」與「作答模式」設定。寫好後用這段程式組成網站：\n\n```python\nimport json,re\nt=open('template.html',encoding='utf-8').read()\nD=json.load(open('data.json',encoding='utf-8'))\ndata=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('<\/','<\\\\/').replace('\u003c!--','\\\\u003c!--').replace('\u003cscript','\\\\u003cscript')\ntheme=open('theme.css',encoding='utf-8').read()\ndef put(pat,new):\n    global t; t,n=re.subn(pat,lambda m:new,t,count=1,flags=re.S); assert n==1,pat\nput(r'(?<=\u003cscript id=\"site-data\" type=\"application/json\">).*?(?=<\/script>)',data)\nput(r'(?<=<style id=\"theme\">).*?(?=<\/style>)','\\n'+theme+'\\n')\nput(r'(?<=<title>).*?(?=<\/title>)',D['site']['pageTitle'])\nopen('index.html','w',encoding='utf-8').write(t)\n```\n\n發布時把 index.html 和 fig/ 一起放上去（在 Claude 發布時，要開啟儲存進度的 db、user，以及「下載網站模板」用的 downloads 權限）。要 A4 PDF 時另外做一份列印版：每個編號盡量同一頁、圖多的一排三張、沒有跨頁與空白頁。\n\n【完成前檢查】用程式檢查 data.json（代號不重複、每個項目都在某一章、選擇題答案在選項內且詳解數等於選項數、所有圖片都有寬高）。用手機與電腦尺寸實際點過圖譜、每一種作答模式、錯題本、收藏本、輸出與倒數，確認都有反應、圖片載得出來、沒有錯誤訊息、沒有左右捲動。完成後告訴我：總圖數、題數、必考數、沒收的圖與原因、哪些是自編內容，以及測試過與沒測到的部分。之後要修改時只改 data.json、theme.css 或圖片再重新組裝，並先問我新的版本號。\n\n## data.json 規範（image-id-drill-site/1）\n\n網站＝模板（固定程式與版面）＋ data.json（這一科的內容與設定）＋ theme.css（風格）＋ fig/ 資料夾（圖片，檔名＝圖片代號.jpg）。只寫 data.json、theme.css 與圖片，不改模板。全站台灣繁體中文，英文專有名詞寫成「英文(中文)」。\n\n文字裡用 `==關鍵字==` 標出遮重點時要蓋住的字（功能、特徵、口訣解開、選擇題詳解都可以用）；`info`、`howto`、`heroLine`、`keyNote` 可放簡單 HTML，其餘欄位一律純文字。\n\n### 最上層\n```json\n{\"schema\":\"image-id-drill-site/1\",\"site\":{},\"features\":{},\"labels\":{},\"info\":[],\"howto\":[],\"keyNote\":\"\",\n \"items\":{},\"groups\":{},\"chapters\":[],\"mnemonics\":[],\"cmp\":[],\"doubt\":[],\"quiz\":{},\"dims\":{},\"diagrams\":{}}\n```\n\n### site（網站設定）\n| 欄位 | 說明 |\n|---|---|\n| pageTitle | 網頁名稱，例 `學校_病理實驗期中跑考_學期_作者_v1.0`，空著的項目省略 |\n| h1 / topTitle | 首頁大標、頂列短標題 |\n| version | 例 `v1.0`，改版時和 pageTitle 一起改 |\n| band | 標籤帶左右兩段：`[\"學校・科目・系級・學期・by 作者\",\"範圍\"]`，空著的項目省略 |\n| heroLine | 大標下一行說明，可用 `{items}`、`{groups}`、`{mn}`、`{diag}`、`{cmp}`、`{chapters}` |\n| examDefault | 預設考試日 `YYYY-MM-DD` |\n| storageKey / dbDoc | 存檔名稱（英數小寫加連字號，例 `school-patho-lab-mid-v1`、`progress`）。**發布後永遠不可改** |\n\n### features（開工前問答的結果）\n`{\"atlas\":true,\"drill\":true,\"modes\":[\"choice\",\"flash\"]}`\n- `atlas`：圖譜（各章卡片、只看圖、目錄、放大）。\n- `drill`：跑考練習（含錯題本、收藏本、記憶曲線）。\n- `modes`：作答模式，`choice` 選擇題、`flash` 單字卡；兩個都放時設定頁最上方出現切換，第一個是預設。兩種模式的作答紀錄、排程、錯題本分開（選擇題的紀錄 key 是 `C:`＋項目代號），收藏共用。\n\n### labels（用詞）\n| 欄位 | 器械例 | 玻片例 |\n|---|---|---|\n| item | 器械 | 玻片 |\n| f / c | 功能／特徵 | 看片重點／鑑別 |\n| nameOrder | `en`（英文在前） | `zh`（中文在前） |\n| question | 這是什麼器械？功能是什麼？ | 這張玻片的診斷是什麼？ |\n| source | 器械講義 | 講義 |\n| group / groupsTitle / groupsEn | 托盤／托盤擺設／Tray Set-Ups | （沒有組合圖可省略） |\n| searchHint | 搜尋框提示 | |\n\n### 首頁文字\n- `info`：「網頁說明」每一條（可用上面的代換）。要寫範圍與依據、譯名說明、原圖數量、必考標記來源、哪些是自編與沒有老師審閱、遮標註的方式、進度存在哪裡。\n- `howto`：「怎麼用」每一條。\n- `keyNote`：必考頁上方的提醒（例如標記來源、沒標到的一樣可能考）。\n\n### items（每一張圖＝一題）\n```json\n\"appy\":{\"n\":\"Acute appendicitis\",\"z\":\"急性闌尾炎\",\"img\":\"s2_1m\",\"orig\":\"s2_1\",\"p\":3,\"pp\":5,\n \"f\":[\"看片重點或功能，可用 ==關鍵字==\"],\"c\":[\"特徵或鑑別\"],\"ef\":\"英文原文（可省略）\",\"ec\":\"\",\n \"hw\":\"講義手寫（可省略）\",\"warn\":\"留意（可省略）\",\"must\":\"考肌層浸潤\",\n \"mc\":{\"o\":[\"選項A\",\"選項B\",\"選項C\",\"選項D\"],\"a\":0,\"e\":[\"正確：…（頁碼）\",\"…和這張圖的差別\",…],\"leak\":false,\"q\":\"題幹（洩題原題才需要）\"}}\n```\n- 代號是作答紀錄的 key，發布後不可改。\n- `img`：練習用的圖（玻片要遮掉標註）；`orig`：有標註的原圖（圖譜與答完後顯示）。沒有兩版時只寫 `img`。\n- `p`：講義 PDF 頁碼；`pp`：印刷頁碼（可省略）。\n- `must`：教材明寫的必考標記，`true` 或一段說明（例如「考白色箭頭」）。\n- `mc`：選擇題模式才需要。4 選 1，正解位置分散；洩題題 `leak:true`，選項文字與順序照原樣。\n\n### chapters\n`[{\"id\":\"s2\",\"t\":\"發炎\",\"en\":\"Inflammation\",\"pg\":\"p.3–5\",\"plain\":\"白話說\",\"items\":[\"appy\",\"gran\"],\"trays\":[]}]`\n每個項目只能屬於一章。只有組合圖、沒有單項的章（例如托盤擺設）會成為獨立分頁。\n\n### groups（組合圖，可省略）\n`{\"t_basic\":{\"n\":\"Basic Tray Set-Up\",\"z\":\"基本托盤\",\"img\":\"t_basic\",\"p\":19,\"pp\":36,\"lp\":19,\"lpp\":36,\"note\":\"\",\n \"list\":[[1,\"英文名\",\"中文名\",0或1(螢光筆),\"手寫字\",\"對應的項目代號\",\"通用拼法\"],…]}}`\n\n### 其他\n- `mnemonics`：`[{\"id\":\"mn1\",\"ch\":\"s2\",\"after\":\"項目代號\",\"topic\":\"考點\",\"mn\":\"口訣\",\"ans\":\"解開（==關鍵字==）\"}]`\n- `cmp`：`[{\"id\":\"cmp1\",\"t\":\"標題\",\"head\":[\"項目\",\"…\"],\"rows\":[[\"項目代號\",\"格\",…]]}]`\n- `doubt`：講義疑誤 `[[\"位置\",\"講義原文\",\"說明\",\"依據\"]]`\n- `quiz`：每章測驗（可省略）`{\"s2\":[{\"s\":\"出處\",\"q\":\"題幹\",\"o\":[…],\"a\":0,\"e\":[…],\"img\":\"可省略\"}]}`（每章測驗在網頁上整章標「自編」，不必逐題標記）\n- `dims`：每張圖的寬高 `{\"s2_1\":[寬,高]}`，所有用到的圖都要有\n- `diagrams`：自繪示意圖 `{\"d1\":{\"after\":\"項目代號\",\"cmp\":false,\"html\":\"<figure class=\\\"card diag\\\">…<\/figure>\"}}`；`cmp:true` 也放進對照頁\n\n### theme.css（風格）\n只放 CSS 變數；淺色寫在 `:root{}`，深色寫兩次：`@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){…}}` 與 `:root[data-theme=\"dark\"]{…}`。\n| 變數 | 用途 |\n|---|---|\n| --paper、--grid | 頁面底色、背景格線 |\n| --surface、--surface2、--line | 卡片底、次要底、框線 |\n| --ink、--muted | 主文字、次要文字 |\n| --blue、--blue-soft、--on-blue | 連結、進度、選取色與其上的字色 |\n| --main、--on-main | 主要按鈕與其上的字色 |\n| --red/-soft、--green/-soft | 答錯與必考框、答對 |\n| --hi、--hi-soft、--hi-ink、--on-hi | 螢光筆強調、標記、遮重點按鈕 |\n| --tape、--mask、--photo | 紙膠帶、遮重點色塊、圖片底色 |\n| --good、--bad | 答對、答錯文字 |\n| --sans、--hand、--mono | 內文、標題、數字字型 |\n"/*/PROMPT*/;
+const F=Object.assign({atlas:true,drill:true,modes:["flash"]},SD.features||{});
+const LBL=Object.assign({item:"器械",f:"功能",c:"特徵",group:"組合",groupsTitle:"",groupsEn:"",source:"講義",nameOrder:"en",question:"",searchHint:""},SD.labels||{});
+CH.forEach(c=>{c.items=c.items||[];c.trays=c.trays||[];});
+const GCH=CH.find(c=>c.trays.length&&!c.items.length)||null;
+const NM=it=>LBL.nameOrder==="zh"?`${esc(it.z)}(${esc(it.n)})`:`${esc(it.n)}(${esc(it.z)})`;
+const NMp=it=>LBL.nameOrder==="zh"?`${it.z}(${it.n})`:`${it.n}(${it.z})`;
+const fillN=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>{const v={items:Object.keys(I).length,groups:Object.keys(T).length,mn:MN.length,diag:Object.keys(DG).length,cmp:CMP.length,chapters:CH.length}[k];return v==null?m:v;});
+function choiceHTML(it,cur,done){const mc=it.mc||{o:[],a:0,e:[]};const AB="ABCDE";
+  if(!done)return `<div class="copts">${mc.o.map((o,k)=>`<button class="copt" data-act="dopt" data-v="${k}"><span class="cl">${AB[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  return `<div class="copts">${mc.o.map((o,k)=>`<div class="copt${k===mc.a?' ok':k===cur.pick?' no':''}"><span class="cl">${AB[k]}</span><span>${esc(o)}${k===mc.a?' <span class="tag gn">正解</span>':k===cur.pick?' <span class="tag rd">你選的</span>':''}${mc.e&&mc.e[k]?`<span class="cexp">${fmt(mc.e[k])}</span>`:''}</span></div>`).join("")}</div>${mc.leak?'<div class="muted" style="font-size:.82rem;margin-top:6px">老師洩題原題，選項照原樣。</div>':''}`;}
+function templateHTML(){const g=id=>document.getElementById(id).textContent;const E="</"+"script>";
+  return '<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>__TITLE__</title>\n<style id="theme">'+g("theme")+'</style>\n<style id="base">'+g("base")+'</style>\n</head><body>\n<script id="site-data" type="application/json">__DATA__'+E+'\n<script id="app-code">'+g("app-code")+E+'\n</body></html>\n';}
+const KEY=SD.site.storageKey;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/==(.+?)==/g,'<span class="k">$1</span>');
+const plainTxt=s=>String(s).replace(/==/g,"");
+const $=s=>document.querySelector(s);
+let S={done:{},star:{},quiz:{},known:{},rec:{},tavg:{n:0,s:0},exam:"",mask:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(S,r);}catch(e){}
+if(!S.rec||typeof S.rec!=="object")S.rec={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}cloudSave();}
+let DB=null,UID=null,cT=null;
+function cloudSave(){if(!DB||!UID||!SD.site.dbDoc)return;clearTimeout(cT);cT=setTimeout(()=>{try{DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).set({s:JSON.parse(JSON.stringify(S)),at:Date.now()});}catch(e){}},700);}
+async function cloudInit(){try{if(!SD.site.dbDoc||!window.claude||!window.claude.use)return;const u=await window.claude.use("user");if(!u)return;UID=await u.id();if(!UID)return;DB=await window.claude.use("db");if(!DB)return;
+  const snap=await DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).get();if(!snap||!snap.exists)return;const r=(JSON.parse(JSON.stringify(snap.data()||{}))||{}).s||{};
+  ["done","star","quiz","known","rec"].forEach(k=>{S[k]=Object.assign({},r[k]||{},S[k]||{});});
+  if(r.tavg&&(!S.tavg||(r.tavg.n||0)>(S.tavg.n||0)))S.tavg=r.tavg;if(!S.exam&&r.exam)S.exam=r.exam;
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(!(route==="drill"&&D.run))render();}catch(e){}}
+
+/* ---------- 路由 ---------- */
+const TABS=[["home","首頁"],["key","必考"]].concat(F.drill?[["drill","跑考"]]:[],GCH?[["trays",LBL.group]]:[],CMP.length?[["cmp","對照"]]:[],MN.length?[["mn","口訣"]]:[]);
+let imgOnly=false;
+let route="home", chFilter="all", keyFilter="all", mnFilter="all", pendingScroll=null;
+function parseHash(){const h=(location.hash||"").replace(/^#/,"");
+  if((F.drill&&(h==="wrongbook"||h==="starbook"))||TABS.some(t=>t[0]===h)||((F.atlas||(GCH&&h===GCH.id))&&CH.some(c=>c.id===h)))return h;return "home";}
+function go(r,scrollTo){pendingScroll=scrollTo||null;if(route===r&&("#"+r)===location.hash){render();return;}
+  route=r;try{location.hash=r;}catch(e){}render();}
+window.addEventListener("hashchange",()=>{const r=parseHash();if(r!==route){route=r;render();}});
+
+/* ---------- 日期 ---------- */
+function examDate(){return S.exam||EXAM;}
+function twToday(){const n=new Date(Date.now()+8*3600e3);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())/864e5;}
+function daysLeft(){const [y,m,d]=examDate().split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)-twToday();}
+function cdText(){const n=daysLeft();return n>0?String(n):n===0?"今天":"已結束";}
+function cdUnit(){return daysLeft()>0?"天":"";}
+
+/* ---------- 小元件 ---------- */
+function img(name,eager){const d=DIM[name]||[400,300];
+  return `<img src="fig/${name}.jpg" width="${d[0]}" height="${d[1]}" loading="${eager?"eager":"lazy"}" alt="">`;}
+function nameK(n,z){return LBL.nameOrder==="zh"?`<span class="k">${esc(z)}<span class="zh">(${esc(n)})</span></span>`:`<span class="k">${esc(n)}<span class="zh">(${esc(z)})</span></span>`;}
+function chOf(id){return CH.find(c=>c.items.includes(id));}
+function isHL(id){return !!(I[id]&&I[id].must)||Object.values(T).some(t=>t.list.some(r=>r[5]===id&&r[3]));}
+function instCard(id){const it=I[id];if(!it)return "";
+  const hl=isHL(id);
+  return `<article class="card inst${hl?' must':''}" id="i-${id}">
+    <button class="photo" data-act="zoom" data-img="${it.orig||it.img}" data-cap="${NM(it)}" aria-label="放大圖片">${img(it.orig||it.img)}</button>
+    <div>
+      <h3>${hl?'<span class="st" title="講義有標記">★</span> ':''}${nameK(it.n,it.z)}</h3>
+      <div class="row">${it.must?`<span class="tag hl">必考${it.must===true?"":"・"+esc(it.must)}</span>`:''}${hl&&!it.must?'<span class="tag hl">講義清單有螢光筆</span>':''}${it.hw?'<span class="tag hw">有手寫註記</span>':''}<span class="tag pg">p.${it.p}${it.pp?`（印 ${it.pp}）`:""}</span></div>
+      <dl><dt>${LBL.f}</dt><dd><ul>${it.f.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></dd>
+      <dt>${LBL.c}</dt><dd><ul>${it.c.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></dd></dl>
+      ${it.hw?`<div class="note b"><b>講義手寫：</b>${esc(it.hw)}</div>`:''}
+      ${it.warn?`<div class="note"><b>留意：</b>${esc(it.warn)}</div>`:''}
+      ${it.ef||it.ec?`<details><summary>看講義英文原文</summary>${it.ef?`<p><b>Function:</b> ${esc(it.ef)}</p>`:""}${it.ec?`<p><b>Characteristics:</b> ${esc(it.ec)}</p>`:""}</details>`:""}
+      <button class="star${S.star[id]?' on':''}" data-act="star" data-id="${id}">${S.star[id]?'★ 已收藏':'☆ 收藏'}</button>
+    </div></article>`;}
+function mnCard(m){return `<div class="mn" id="${m.id}"><div class="h"><span>口訣｜${fmt(m.topic).replace(/<span class="k">|<\/span>/g,"")}</span><span>自編</span></div>
+  <div class="m">${esc(m.mn)}</div><div class="a">${fmt(m.ans)}</div></div>`;}
+function trayCard(id){const t=T[id];const two=t.list.length>12;
+  return `<article class="card tray" id="${id}">
+   <h3>${nameK(t.n,t.z)}</h3>
+   <div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px"><span class="tag pg">照片 p.${t.p}${t.pp?`（印 ${t.pp}）`:""}</span>${t.lp?`<span class="tag pg">清單 p.${t.lp}${t.lpp?`（印 ${t.lpp}）`:""}</span>`:''}</div>
+   <button class="photo" data-act="zoom" data-img="${t.img}" data-cap="${NM(t)}" aria-label="放大${LBL.group}照片">${img(t.img)}</button>
+   <figcaption>講義原圖。紅色號碼對應下方清單，點圖可放大。</figcaption>
+   ${t.note?`<div class="note"><b>留意：</b>${esc(t.note)}</div>`:''}
+   <ol class="tlist${two?' two':''}">${t.list.map(r=>`<li class="${r[3]?'hl':''}"><span class="n">${r[0]}</span><span class="b"><span class="k"><span class="nm">${esc(r[1])}</span><span class="zh">(${esc(r[2])})</span></span>
+     <span class="x">${r[3]?'<span class="tag hl">螢光筆</span>':''}${r[4]?`<span class="tag hw">手寫：${esc(r[4])}</span>`:''}${r[6]?`<span class="tag rd">通用拼法 ${esc(r[6])}</span>`:''}${r[5]&&I[r[5]]?`<button class="jump" data-act="jump" data-id="${r[5]}">看${LBL.item}卡</button>`:''}</span></span></li>`).join("")}</ol>
+  </article>`;}
+
+/* ---------- 自繪示意圖（內容在 data.json 的 diagrams） ---------- */
+const DG={},DGAFTER={};Object.entries(SD.diagrams||{}).forEach(([k,v])=>{DG[k]=v.html;if(v.after)DGAFTER[v.after]=k;});
+
+/* ---------- 各頁 ---------- */
+function chProgress(c){const tot=c.items.length||c.trays.length;const kn=c.items.filter(i=>S.known[i]).length;return {tot,kn};}
+function doneCount(){return CH.filter(c=>S.done[c.id]).length;}
+function home(){
+  const custom=!!S.exam&&S.exam!==EXAM;
+  return `<div class="stack">
+  <section class="card tape hero">
+    <div class="eyebrow"><span>${esc((SD.site.band||[])[0]||"")}</span><span>${esc((SD.site.band||[])[1]||"")}</span></div>
+    <h1><span class="mk">${esc(SD.site.h1)}</span><span class="ver">${esc(SD.site.version)}</span></h1>
+    ${SD.site.heroLine?`<p>${fillN(SD.site.heroLine)}</p>`:""}
+    <div class="folds">
+      <details><summary>網頁提示詞</summary><div class="body">通用版，任何要認圖的科目都能用：複製提示詞並下載網站模板，連同你的講義交給 Claude。下載沒反應時改按「複製模板」，貼到文字檔存成 template.html。
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px"><button class="pill primary" data-act="copy">複製提示詞</button><button class="pill" data-act="dltpl" id="dltpl">下載網站模板</button><button class="pill" data-act="copytpl" id="copytpl">複製模板</button></div><pre class="prompt" id="prompt">${esc(PROMPT)}</pre></div></details>
+      <details><summary>網頁說明</summary><div class="body"><ul>${(SD.info||[]).map(x=>`<li>${fillN(x)}</li>`).join("")}</ul></div></details>
+      <details><summary>怎麼用</summary><div class="body"><ul>${(SD.howto||[]).map(x=>`<li>${fillN(x)}</li>`).join("")}</ul></div></details>
+    </div>
+  </section>
+  <section class="duo">
+    <div class="card stat"><div class="lab">距離跑考${custom?"（自訂日期）":""}</div><div class="num"><span id="cdnum">${cdText()}</span><span style="font-size:1rem"> ${cdUnit()}</span></div>
+      <div class="sub mono">${esc(examDate().replace(/-/g,"/"))}</div>
+      <button class="linkbtn" data-act="editdate">修改日期</button>
+      <div class="daterow" id="daterow" hidden><input type="date" id="examdate" value="${esc(examDate())}" aria-label="跑考日期"><button class="pill" data-act="savedate">儲存</button><button class="pill" data-act="resetdate">恢復預設</button></div></div>
+    <div class="card stat"><div class="lab">複習進度</div><div class="num b">${doneCount()}<span style="font-size:1rem"> / ${CH.length} 章</span></div>
+      <div class="sub">單字卡記住 ${Object.keys(S.known).filter(k=>S.known[k]).length} / ${Object.keys(I).length}　收藏 ${Object.keys(S.star).filter(k=>S.star[k]).length}</div></div>
+  </section>
+  ${F.drill?practiceBox():""}
+  ${F.atlas?`<section class="chlist">${CH.map((c,i)=>{const p=chProgress(c);const n=c.items.length;
+    return `<button class="chcard" data-act="go" data-r="${c.id}"><span class="no">第 ${i+1} 章</span><span class="t">${esc(c.t)}</span><span class="en">${esc(c.en)}</span>
+     <span class="meta"><span class="tag pg">${esc(c.pg)}</span>${n?`<span class="tag gn">${n} 種${LBL.item}</span>`:`<span class="tag gn">${c.trays.length} 個${LBL.group}</span>`}${(QZ[c.id]||[]).length?`<span class="tag hw">測驗 ${QZ[c.id].length} 題</span>`:""}${S.done[c.id]?'<span class="tag hl">已完成</span>':''}</span>
+     <span class="bar"><i style="width:${S.done[c.id]?100:(n?Math.round(p.kn/n*60):0)}%"></i></span></button>`;}).join("")}</section>`:""}
+  </div>`;}
+
+function quizBlock(c){const qs=QZ[c.id]||[];if(!qs.length)return `<section class="card"><button class="pill ${S.done[c.id]?'on':'primary'}" data-act="done" data-c="${c.id}">${S.done[c.id]?'✓ 已標記完成（再按取消）':'標記完成'}</button></section>`;const ans=qs.map((_,i)=>S.quiz[c.id+"#"+i]);
+  const nA=ans.filter(a=>a!=null).length, nOK=qs.filter((q,i)=>ans[i]===q.a).length;
+  const all=nA===qs.length;
+  return `<section class="card"><details class="quiz" id="quiz-${c.id}" ${nA&&!all?'open':''}><summary>本章測驗 ${qs.length} 題<span class="tag hw">已答 ${nA}／答對 ${nOK}</span><span class="tag rd">自編</span></summary>
+   ${qs.map((q,i)=>{const a=ans[i];const lock=a!=null;
+     return `<div class="q"><div class="src">${esc(q.s)}</div><div class="stem">${i+1}. ${esc(q.q)}</div>
+      ${q.img?`<button class="photo" data-act="zoom" data-img="${q.img}" data-cap="測驗第 ${i+1} 題" aria-label="放大題目圖片">${img(q.img)}</button>`:''}
+      <div class="opts">${q.o.map((o,j)=>`<button class="opt${lock?' lock':''}${lock&&j===q.a?' ok':''}${lock&&j===a&&j!==q.a?' no':''}" data-act="ans" data-c="${c.id}" data-i="${i}" data-j="${j}">${"ABCD"[j]}. ${esc(o)}${lock?`<span class="ex">${esc(q.e[j])}</span>`:''}</button>`).join("")}</div>
+      ${lock?`<div class="verdict ${a===q.a?'ok':'no'}">${a===q.a?'答對了':'答錯了，正解是 '+"ABCD"[q.a]}</div>`:''}</div>`;}).join("")}
+   <div class="rowc" style="justify-content:flex-start"><button class="pill" data-act="requiz" data-c="${c.id}">重新作答</button></div></details>
+   <div style="margin-top:12px"><button class="pill ${all?(S.done[c.id]?'on':'primary'):'off'}" data-act="done" data-c="${c.id}" aria-disabled="${all?'false':'true'}">${S.done[c.id]?'✓ 已標記完成（再按取消）':all?'標記完成':`作答完才能標記完成（${nA}/${qs.length}）`}</button></div></section>`;}
+
+function chapter(c){const idx=CH.indexOf(c);
+  let items=c.items;
+  if(chFilter==="hl")items=items.filter(i=>isHL(i)||I[i].hw);
+  if(chFilter==="star")items=items.filter(i=>S.star[i]);
+  const mns=id=>MN.filter(m=>m.ch===c.id&&m.after===id).map(mnCard).join("");
+  const body=items.map(id=>instCard(id)+mns(id)+(DGAFTER[id]?DG[DGAFTER[id]]:"")).join("");
+  const trays=c.trays.map(id=>trayCard(id)+mns(id)).join("");
+  return `<div class="stack">
+   <header class="pagehead"><div class="eyebrow"><span>第 ${idx+1} 章</span><span>${esc(c.pg)}</span></div><h2>${esc(c.t)}</h2><div class="en">${esc(c.en)}</div></header>
+   <div class="plain"><b>白話說</b>　${esc(c.plain)}</div>
+   ${c.items.length?`<div class="chips" role="group" aria-label="篩選">${[["all","全部"],["hl","講義有標記"],["star","收藏"]].map(f=>`<button class="pill${chFilter===f[0]?' on':''}" data-act="chf" data-f="${f[0]}">${f[1]}</button>`).join("")}<button class="pill${imgOnly?' on':''}" data-act="imgonly" aria-pressed="${imgOnly}">${imgOnly?'只看圖：開':'只看圖'}</button></div>`:''}
+   ${body||(c.items.length?'<div class="card muted">這個篩選下沒有'+LBL.item+'。</div>':'')}
+   ${trays}
+   ${quizBlock(c)}
+   <div class="rowc" style="justify-content:space-between">${idx>0?`<button class="pill" data-act="go" data-r="${CH[idx-1].id}">← 上一章</button>`:'<span></span>'}${idx<CH.length-1?`<button class="pill" data-act="go" data-r="${CH[idx+1].id}">下一章 →</button>`:''}</div>
+  </div>`;}
+
+function keyPage(){
+  const map={};
+  Object.entries(T).forEach(([tid,t])=>t.list.forEach(r=>{if(!r[3]&&!r[4])return;const k=(r[6]||r[1]).toLowerCase();
+    (map[k]=map[k]||{n:r[6]||r[1],z:r[2],ref:r[5],hl:[],hw:[]});if(r[3])map[k].hl.push([t,r[0]]);if(r[4])map[k].hw.push([t,r[0],r[4]]);if(r[5]&&!map[k].ref)map[k].ref=r[5];}));
+  Object.entries(I).forEach(([id,it])=>{if(it.hw){const k=it.n.toLowerCase();(map[k]=map[k]||{n:it.n,z:it.z,ref:id,hl:[],hw:[]});map[k].card=it.hw;map[k].ref=id;}});
+  Object.entries(I).forEach(([id,it])=>{if(it.must){const k=it.n.toLowerCase();(map[k]=map[k]||{n:it.n,z:it.z,ref:id,hl:[],hw:[]});map[k].must=it.must===true?"":it.must;map[k].ref=id;}});
+  let rows=Object.values(map);
+  if(keyFilter==="must")rows=rows.filter(r=>r.must!=null);
+  if(keyFilter==="hl")rows=rows.filter(r=>r.hl.length);
+  if(keyFilter==="hw")rows=rows.filter(r=>r.hw.length||r.card);
+  rows.sort((a,b)=>b.hl.length-a.hl.length||a.n.localeCompare(b.n));
+  return `<div class="stack">
+   <header class="pagehead"><h2>講義上的標記</h2><div class="en">只收講義看得到的螢光筆與手寫字，附出處</div></header>
+   ${SD.keyNote?`<div class="note b">${SD.keyNote}</div>`:""}
+   <div class="chips">${[["all","全部"]].concat(Object.values(I).some(x=>x.must)?[["must","必考"]]:[],Object.values(T).length?[["hl","螢光筆"],["hw","手寫註記"]]:[]).map(f=>`<button class="pill${keyFilter===f[0]?' on':''}" data-act="keyf" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
+   ${rows.map(r=>`<div class="card"><h3 style="font-size:1.05rem">${nameK(r.n,r.z)}</h3>
+     <div class="chips" style="margin-top:8px">${r.hl.map(h=>`<span class="tag hl">螢光筆｜${esc(h[0].z)} ${h[1]} 號（p.${h[0].lp||h[0].p}）</span>`).join("")}${r.hw.map(h=>`<span class="tag hw">手寫「${esc(h[2])}」｜${esc(h[0].z)} ${h[1]} 號（p.${h[0].p}）</span>`).join("")}${r.must!=null?`<span class="tag hl">必考${r.must?"・"+esc(r.must):""}</span>`:''}${r.card?`<span class="tag hw">手寫｜${esc(r.card)}</span>`:''}</div>
+     ${r.ref&&I[r.ref]?`<button class="jump" data-act="jump" data-id="${r.ref}" style="min-height:44px">看${LBL.item}卡</button>`:'<div class="muted" style="font-size:.82rem;margin-top:6px">講義沒有這項的單獨'+LBL.item+'卡，只出現在'+LBL.group+'清單。</div>'}</div>`).join("")}
+   <section class="card" id="doubt"><h3>講義疑誤與前後不一致</h3><p class="muted" style="font-size:.88rem;margin:6px 0 10px">網站內容保留講義原文。標「推論」的是我自己的判斷，講義沒有更正，請向老師確認。</p>
+    <div class="tblwrap"><table><thead><tr><th>位置</th><th>講義原文</th><th>說明</th><th>依據</th></tr></thead><tbody>${DOUBT.map(d=>`<tr>${d.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+  </div>`;}
+
+function traysPage(){const c=GCH;if(!c)return home();
+  return `<div class="stack"><header class="pagehead"><div class="eyebrow"><span>第 ${CH.indexOf(c)+1} 章</span><span>${esc(c.pg)}</span></div><h2>${esc(LBL.groupsTitle||LBL.group)}</h2>${LBL.groupsEn?`<div class="en">${esc(LBL.groupsEn)}</div>`:""}</header>
+   <div class="plain"><b>白話說</b>　${esc(c.plain)}</div>
+   <div class="chips">${c.trays.map(id=>`<button class="pill" data-act="scroll" data-id="${id}">${esc(T[id].z)}</button>`).join("")}</div>
+   ${c.trays.map(id=>trayCard(id)+MN.filter(m=>m.after===id).map(mnCard).join("")).join("")}
+   ${quizBlock(c)}</div>`;}
+
+function cmpPage(){return `<div class="stack"><header class="pagehead"><h2>易混淆對照</h2><div class="en">長得像、名字像的放在一起比</div></header>
+  ${CMP.map(x=>`<section class="card" id="${x.id}"><h3>${esc(x.t)}</h3><div class="tblwrap" style="margin-top:10px"><table><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>
+   ${x.rows.map(r=>`<tr><td><button class="jump" data-act="jump" data-id="${r[0]}">${NM(I[r[0]])}</button></td>${r.slice(1).map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")}
+  ${Object.keys(DG).filter(k=>SD.diagrams[k].cmp).map(k=>DG[k]).join("")}</div>`;}
+
+function mnPage(){const list=MN.filter(m=>mnFilter==="all"||m.ch===mnFilter);const chs=[...new Set(MN.map(m=>m.ch))];
+  return `<div class="stack"><header class="pagehead"><h2>口訣總表</h2><div class="en">共 ${MN.length} 則，全部自編，不是講義或老師提供</div></header>
+  <div class="chips"><button class="pill${mnFilter==="all"?' on':''}" data-act="mnf" data-f="all">全部</button>${chs.map(id=>{const c=CH.find(x=>x.id===id);return `<button class="pill${mnFilter===id?' on':''}" data-act="mnf" data-f="${id}">${esc(c.t)}</button>`;}).join("")}</div>
+  ${list.map(mnCard).join("")}</div>`;}
+
+/* ---------- 記憶曲線 ---------- */
+const LADDER=[1,2,4,7,14,30], WD="日一二三四五六";
+function examDay(){const [y,m,d]=examDate().split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5);}
+function nextIv(iv,slow){const f=LADDER.find(x=>x>iv)||30;return slow?Math.min(f,Math.max(iv+1,Math.ceil(iv*1.25))):f;}
+function capDue(iv){const T=twToday(),ed=examDay(),E=ed-T;
+  if(E>=2)return Math.min(T+Math.min(iv,Math.max(1,Math.floor(E/2))),ed-1);
+  if(E===1)return T+Math.min(iv,1);
+  return T+iv;}
+function effDue(id){const p=S.rec[RK(id)];if(!p)return null;const T=twToday(),ed=examDay();let due=p.due;
+  if(ed>T&&due>ed)due=Math.max(ed-1,T);return due;}
+function isDue(id){const d=effDue(id);return d!=null&&d<=twToday();}
+function dueLabel(d){const n=d-twToday();const x=new Date(d*864e5);
+  return (n<=0?"今天":n===1?"明天":n+" 天後")+`（${x.getUTCMonth()+1}/${x.getUTCDate()} ${WD[x.getUTCDay()]}）`;}
+function fmtMs(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function record(id,ok,ms){const T=twToday();const p=Object.assign({c:0,w:0,iv:0},S.rec[RK(id)]||{});
+  const valid=ms>0&&ms<=120000;let slow=false;const a=Object.assign({n:0,s:0},S.tavg||{});
+  if(ok&&valid&&a.n>=5){slow=ms>a.s/a.n*1.8&&ms>12000;}
+  if(valid){a.n++;a.s+=ms;S.tavg=a;}
+  if(ok){p.c++;p.l=1;p.iv=nextIv(p.iv||0,slow);p.due=capDue(p.iv);p.sl=slow?1:0;if(D.mode!=="choice")S.known[id]=1;}
+  else{p.w++;p.l=0;p.iv=0;p.due=T+1;p.sl=0;if(D.mode!=="choice")delete S.known[id];}
+  p.g=0;p.t=Date.now();p.ms=Math.round(ms);S.rec[RK(id)]=p;save();return p;}
+const allIds=()=>Object.keys(I).filter(i=>D.mode!=="choice"||I[i].mc);
+const RK=id=>D.mode==="choice"?"C:"+id:id;
+const modeKeys=()=>Object.keys(S.rec).filter(k=>k.startsWith("C:")===(D.mode==="choice"));
+const wrongSet=()=>allIds().filter(i=>S.rec[RK(i)]&&S.rec[RK(i)].w>0);
+const nowWrong=()=>allIds().filter(i=>S.rec[RK(i)]&&S.rec[RK(i)].l===0);
+const dueSet=()=>allIds().filter(isDue);
+const starSet=()=>allIds().filter(i=>S.star[i]);
+const chNo=id=>CH.indexOf(chOf(id))+1;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function copyText(t){const ok=()=>toast("已複製",500,"copied"),no=()=>toast("已展開文字，請自行選取複製");
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(no);else no();}
+function outText(ids){return ids.map(id=>{const it=I[id],p=S.rec[RK(id)],c=chOf(id);
+  return `===\n【章節】第 ${chNo(id)} 章 ${c.t}\n【${LBL.item}】${NMp(it)}\n【${LBL.f}】${plainTxt(it.f.join("；"))}\n【${LBL.c}】${plainTxt(it.c.join("；"))}\n【紀錄】${p?`錯 ${p.w} 次，最近一次${p.l===1?"答對":"答錯"}`:"還沒練過"}\n===`;}).join("\n");}
+function xbox(t,id){return t?`<pre class="prompt xbox" id="${id}">${esc(t)}</pre>`:"";}
+function ringSVG(a,b,tot,inner,big){const R=34,C=2*Math.PI*R,arc=(v,col)=>`<circle cx="42" cy="42" r="${R}" fill="none" stroke="var(${col})" stroke-width="9" stroke-linecap="${v?'round':'butt'}" stroke-dasharray="${tot?C*v/tot:0} ${C}" transform="rotate(-90 42 42)"/>`;
+  return `<div class="ring${big?' big':''}"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="9"/>${arc(a,"--blue")}${b!=null?arc(b,"--green"):""}</svg><div class="rc">${inner}</div></div>`;}
+
+/* ---------- 跑考練習：設定 ---------- */
+const DCH=CH.filter(c=>c.items.length);
+let D={mode:F.modes[0]||"flash",units:new Set(DCH.map(c=>c.id)),count:20,order:"new",sec:0,run:null,rf:"all",confirm:false,undo:null};
+function weak(id){const p=S.rec[RK(id)];if(!p)return 2;if(p.l===0)return 5;if(p.g)return 4;if(p.sl)return 3;if((p.c||0)<=1)return 1;return 0;}
+function selIds(){return allIds().filter(i=>D.units.has(chOf(i).id));}
+function buildList(){let ids=shuffle(selIds());const o=D.order,rank=f=>ids.sort((a,b)=>f(a)-f(b));
+  if(o==="due")ids=ids.filter(isDue);
+  else if(o==="only")ids=ids.filter(i=>!S.rec[RK(i)]);
+  else if(o==="cram")rank(i=>-weak(i));
+  else if(o==="new")rank(i=>!S.rec[RK(i)]?0:S.rec[RK(i)].l===0?1:2);
+  else if(o==="wrong")rank(i=>S.rec[RK(i)]&&S.rec[RK(i)].l===0?0:!S.rec[RK(i)]?1:2);
+  return D.count==="all"?ids:ids.slice(0,D.count);}
+function startRun(ids,label){if(!ids.length){toast("這個範圍目前沒有"+LBL.item+"");return;}
+  D.run={q:ids.map(id=>({id,flip:false,ok:null,ms:0,g:false})),i:0,done:false,label:label||"",x:{}};D.rf="all";
+  route="drill";try{location.hash="drill";}catch(e){}render();window.scrollTo(0,0);}
+let tick=null,lastTick=0;
+function curQ(){const r=D.run;return r&&!r.done?r.q[r.i]:null;}
+function isOpen(cur){return !cur.flip;}
+function stopTimer(){if(tick){clearInterval(tick);tick=null;}}
+function startTimer(){stopTimer();lastTick=Date.now();
+  tick=setInterval(()=>{const cur=curQ();if(!cur||!isOpen(cur)||route!=="drill"){stopTimer();return;}
+    const now=Date.now(),dt=Math.min(now-lastTick,1000);lastTick=now;if(document.hidden)return;
+    cur.ms+=dt;const el=$("#elapsed");if(el)el.textContent="⏱ 作答中 "+fmtMs(cur.ms);
+    if(D.sec){const left=D.sec*1000-cur.ms,bar=$("#tbar"),lab=$("#tleft");
+      if(bar)bar.style.width=Math.max(0,left/(D.sec*10))+"%";if(lab)lab.textContent="剩 "+Math.max(0,Math.ceil(left/1000))+" 秒";
+      if(left<=0){stopTimer();cur.flip=true;cur.late=true;if(D.mode==="choice"&&cur.ok==null){cur.ok=false;cur.pick=-1;record(cur.id,false,cur.ms);}render();}}},100);}
+function bookEntry(){const nW=wrongSet().length,nS=starSet().length;
+  return `<section class="card tape" id="books">
+    <div class="wb-entry"><div><h3>錯題本</h3><small class="muted">列出答錯過的${LBL.item}，可勾選輸出或練習</small></div><b>${nW}</b></div>
+    <div class="two"><button class="pill" data-act="go" data-r="wrongbook">查看錯題本</button><button class="pill" data-act="go" data-r="starbook">⭐ 收藏本 ${nS}</button></div>
+    <details class="info"><summary>使用說明：輸出錯題</summary><ol class="howto">
+      <li><b>單題輸出</b>：看完答案並按下答對或答錯後，按「輸出這題」；總檢討每一題下方也有。</li>
+      <li><b>整輪輸出</b>：一輪結束後，在總檢討按「輸出這輪錯題」。</li>
+      <li><b>挑題輸出</b>：按「查看錯題本」，勾選後按「輸出勾選的錯題」。</li>
+      <li><b>收藏本輸出</b>：按「⭐ 收藏本」，勾選後按「輸出勾選的收藏」；按錯取消收藏可以按「↩ 復原」。</li></ol>
+      <p class="muted" style="margin:6px 0 0;font-size:.88rem">按下後文字會自動複製並跳出「已複製」，下方也會展開文字。每題包含章節、${LBL.item}名稱、${LBL.f}、${LBL.c}與作答紀錄，前後用一行 === 隔開，可以直接貼到筆記或問 AI。</p></details></section>`;}
+function drillSetup(){
+  const sel=selIds(),selNew=sel.filter(i=>!S.rec[RK(i)]).length,selDue=sel.filter(isDue).length,nS=starSet().length,nNW=nowWrong().length,nRec=modeKeys().length;
+  const E=examDay()-twToday(),near=E>=0&&E<=3;
+  const units=DCH.map(c=>{const on=D.units.has(c.id),tot=c.items.length,seen=c.items.filter(i=>S.rec[RK(i)]).length,wr=c.items.filter(i=>S.rec[RK(i)]&&S.rec[RK(i)].l===0).length;
+    return `<label class="unit${on?' on':''}"><input type="checkbox" id="du-${c.id}" data-act="dunit" data-id="${c.id}" ${on?'checked':''}>
+      <span class="date">第 ${CH.indexOf(c)+1} 章</span><b>${esc(c.t)}</b><small>${esc(c.en)}</small>
+      <span class="bar"><i style="width:${Math.round(seen/tot*100)}%"></i></span><span class="count">${seen}/${tot} 已練${wr?`・<span class="bd">${wr} 錯</span>`:''}</span></label>`;}).join("");
+  const counts=[10,20,30,"all"].map(c=>`<button class="pill${D.count===c?' on':''}" data-act="dcount" data-v="${c}">${c==="all"?"全部":c+" 題"}</button>`).join("");
+  const orders=[["due",`今日到期 ${selDue}`],["cram","考前衝刺"],["new","沒練過的優先"],["only","只做沒練過"],["wrong","錯題優先"],["rand","完全隨機"]].map(([k,t])=>`<button class="pill${D.order===k?' on':''}${k==="cram"&&near?' rec':''}" data-act="dorder" data-v="${k}">${t}${k==="cram"&&near?'<span class="rt">推薦</span>':''}</button>`).join("");
+  const HINT={due:"只出記憶曲線排到今天（含逾期）該複習的"+LBL.item+"。答錯隔天再出，答對間隔逐次拉長，但一定排在跑考前。",
+    cram:"不管排程，依不熟程度出題：最近答錯 → 用猜的 → 答得慢 → 沒練過 → 答對次數少。",
+    new:"先出沒練過的，再出錯題，最後才是答對過的。",only:"只出還沒練過的"+LBL.item+"。",wrong:"先出最近答錯的，再出沒練過的，最後才是答對過的。",rand:"選定範圍內完全隨機出題。"};
+  const n=buildCount();
+  return `<div class="stack dp"><header class="pagehead"><h2><span class="mk">跑考練習</span></h2><div class="en">${D.mode==="choice"?"看圖選出正確答案，選完立刻看每個選項的說明":"看講義原圖，先自己說出名稱與"+LBL.f+"，再看答案、自評對錯"}</div></header>
+   ${F.modes.length>1?`<div class="chips" role="group" aria-label="作答模式">${F.modes.map(m=>`<button class="pill${D.mode===m?' on':''}" data-act="dmode" data-v="${m}">${m==="choice"?"選擇題":"單字卡"}</button>`).join("")}</div>`:""}
+   ${bookEntry()}
+   <section class="card"><div class="spread"><h3><span class="step">1</span>選擇範圍</h3><div class="row"><button class="ghost" data-act="dall" data-v="1">全選</button><button class="ghost" data-act="dall" data-v="0">全不選</button></div></div>
+     <div class="units">${units}</div></section>
+   <section class="card"><h3><span class="step">2</span>題數與順序</h3>
+     <div class="chips">${counts}</div><div class="chips">${orders}</div><small class="muted">${HINT[D.order]}</small>
+     <div class="lab2" style="margin:4px 0 0">每站限時</div><div class="chips">${[[0,"不限時"],[15,"15 秒"],[30,"30 秒"],[60,"60 秒"]].map(s=>`<button class="pill${D.sec===s[0]?' on':''}" data-act="dsec" data-v="${s[0]}">${s[1]}</button>`).join("")}</div>
+     <small class="muted">${D.mode==="choice"?"限時到了直接判為答錯，並顯示正解。":"限時到了會自動翻出答案，再由你自評對錯。"}</small></section>
+   <section class="card tape startcard">
+     <div class="selbox">已選 <b>${sel.length}</b> 個${LBL.item}，其中 <b class="bl">${selNew}</b> 個沒練過${n!==sel.length?`；這一輪會出 <b>${n}</b> 題`:''}</div>
+     <div class="actions"><button class="pill primary" id="dstart" data-act="dstart" aria-disabled="${n?'false':'true'}">開始練習</button>
+       ${nS?`<button class="pill" data-act="dfav">★ 只練收藏（${nS}）</button>`:''}${nNW?`<button class="pill" data-act="dwrong">只練錯題（${nNW}）</button>`:''}</div>
+     ${n?'':`<small class="muted">${sel.length?'這個順序目前沒有可出的題目，換一個順序試試。':'請至少選一個章節。'}</small>`}
+     ${D.undo?`<div class="note g" id="undobar">剛才清除了 ${D.undo.n} 個${LBL.item}的作答紀錄　<button class="jump" data-act="wundo" style="min-height:44px">↩ 復原紀錄</button></div>`:''}
+     ${D.confirm?`<div class="confirm"><span>確定要清除全部 ${nRec} 個${LBL.item}的作答紀錄嗎？錯題本會歸零；收藏會保留。</span><div class="row"><button class="pill bad" data-act="wclear2">確定清除</button><button class="pill" data-act="wcancel">取消</button></div></div>`
+       :`<div class="spread"><span class="muted" style="font-size:.85rem">想從頭再練一次？</span><button class="ghost" data-act="wclear">清除作答紀錄</button></div>`}
+   </section></div>`;}
+function buildCount(){const sel=selIds();let m=sel.length;if(D.order==="due")m=sel.filter(isDue).length;else if(D.order==="only")m=sel.filter(i=>!S.rec[RK(i)]).length;
+  return D.count==="all"?m:Math.min(m,D.count);}
+
+/* ---------- 跑考練習：作答與總檢討 ---------- */
+function answerHTML(it){return `<div class="flip"><div class="big">${NM(it)}</div><div class="ans"><b>${LBL.f}：</b>${esc(plainTxt(it.f.join("；")))}<br><b>${LBL.c}：</b>${esc(plainTxt(it.c.join("；")))}</div></div>`;}
+function drillQuiz(){const r=D.run,cur=r.q[r.i],it=I[cur.id],n=r.q.length,last=r.i===n-1,judged=cur.ok!=null;
+  const dots=r.q.map((x,i)=>`<button class="${x.ok===true?'ok':x.ok===false?'no':i===r.i?'cur':''}${i===r.i?' at':''}" data-act="dgo" data-i="${i}" aria-label="跳到第 ${i+1} 題${x.ok===true?'（答對）':x.ok===false?'（答錯）':''}"></button>`).join("");
+  let body;
+  if(D.mode==="choice"&&!judged)body=choiceHTML(it,cur,false);
+  else if(!cur.flip)body=`<div class="flip"><div class="muted">先在心裡說出名稱和${LBL.f}，再按「看答案」</div></div><div class="rowc"><button class="pill primary wide" data-act="dflip">看答案</button></div>`;
+  else if(!judged)body=answerHTML(it)+`<div class="lab2" style="text-align:center">${cur.late?'時間到。':''}你剛剛答對了嗎？</div><div class="two"><button class="pill bad" data-act="dcard" data-v="no">✗ 答錯</button><button class="pill good" data-act="dcard" data-v="ok">✓ 答對</button></div>`;
+  else{const p=S.rec[RK(cur.id)];
+    body=`<div class="vrow"><div class="verdict ${cur.ok?'ok':'no'}">${cur.ok?'答對了！':'答錯了'}</div><button class="pill primary" data-act="dnext">${last?'看結果':'下一題 →'}</button></div>
+     <div class="row sched" id="nextdue"><span>下次複習：<b>${dueLabel(effDue(cur.id))}</b>${cur.g?'（用猜的，當成答錯）':cur.ok?(p&&p.sl?'（這題答得比較久，間隔縮短）':''):'（已進錯題本）'}</span>${cur.ok?`<button class="pill sm${cur.g?' on':''}" data-act="dguess" aria-pressed="${!!cur.g}">🎲 用猜的</button>`:''}</div>
+     ${D.mode==="choice"?choiceHTML(it,cur,true):""}${answerHTML(it)}
+     <div class="row"><button class="pill out sm" data-act="dx" data-id="${cur.id}">輸出這題（可複製文字）</button><button class="jump" data-act="jump" data-id="${cur.id}">看${LBL.item}卡</button></div>${xbox(r.x[cur.id],"x-"+cur.id)}`;}
+  return `<div class="stack dp">
+   <div class="rail"><div class="spread"><span class="mono muted">${r.i+1} / ${n}・第 ${chNo(cur.id)} 章${r.label?'・'+esc(r.label):''}</span><button class="ghost" data-act="dquit">結束並檢討</button></div>
+     <div class="dots" role="navigation" aria-label="題目進度，點選可跳到該題">${dots}</div></div>
+   <section class="card tape drillcard">
+     <div class="spread"><span class="clock" id="elapsed">⏱ ${cur.flip?'作答時間':'作答中'} ${fmtMs(cur.ms)}</span><span class="row">${D.sec&&!cur.flip?`<span class="mono muted" id="tleft">剩 ${D.sec} 秒</span>`:''}<button class="pill sm starb${S.star[cur.id]?' on':''}" data-act="dstar" data-id="${cur.id}" aria-pressed="${!!S.star[cur.id]}">${S.star[cur.id]?'★ 已收藏':'☆ 收藏'}</button></span></div>
+     ${D.sec&&!cur.flip?'<div class="timer"><i id="tbar"></i></div>':''}
+     <div class="qhead"><span class="qno">${String(r.i+1).padStart(2,"0")}</span><b>${esc(D.mode==="choice"&&it.mc&&it.mc.q||LBL.question||"這是什麼？")}</b></div>
+     ${(()=>{const im=cur.flip&&it.orig?it.orig:it.img;return `<button class="photo" data-act="zoom" data-img="${im}" data-cap="跑考練習" aria-label="放大圖片">${img(im,1)}</button>${cur.flip&&it.orig?'<div class="muted" style="font-size:.82rem;text-align:center">作答前遮住了圖上的標註，這是原圖</div>':''}`;})()}
+     ${body}
+     <div class="srcl mono">出處：${esc(LBL.source)} p.${it.p}${it.pp?`（印 ${it.pp}）`:""}</div></section>
+   <div class="nextbar"><button class="pill${r.i===0?' off':''}" data-act="dprev" aria-disabled="${r.i===0}">← 上一題</button>${judged?`<button class="pill primary" data-act="dnext">${last?'看結果':'下一題 →'}</button>`:`<small class="muted">${D.mode==="choice"?'選一個答案':cur.flip?'選「答對」或「答錯」':'先想好再看答案'}</small>`}</div></div>`;}
+function drillReview(){const r=D.run,L=r.q.filter(x=>x.ok!=null),right=L.filter(x=>x.ok).length,pct=L.length?Math.round(right/L.length*100):0;
+  const tot=L.reduce((a,x)=>a+x.ms,0),wrong=L.filter(x=>!x.ok),shown=D.rf==="wrong"?wrong:L;
+  const byC={};L.forEach(x=>{const c=chOf(x.id).id;byC[c]=byC[c]||[0,0];byC[c][1]++;if(x.ok)byC[c][0]++;});
+  const ub=DCH.filter(c=>byC[c.id]).map(c=>`<div class="r"><span>第 ${CH.indexOf(c)+1} 章　${esc(c.t)}</span><span class="mono">${byC[c.id][0]}/${byC[c.id][1]}</span><span class="bar"><i style="width:${Math.round(byC[c.id][0]/byC[c.id][1]*100)}%"></i></span></div>`).join("");
+  const items=shown.map(x=>{const it=I[x.id];return `<section class="card rq ${x.ok?'ok':'no'}">
+     <div class="row"><span class="tag pg">第 ${chNo(x.id)} 章</span><span class="tag pg">⏱ ${fmtMs(x.ms)}</span>${x.g?'<span class="tag hl">用猜的</span>':''}<span class="tag hw">複習 ${dueLabel(effDue(x.id))}</span></div>
+     <span class="verdict ${x.ok?'ok':'no'}">${x.ok?'✓ 答對':'✗ 答錯'}</span>
+     <button class="photo sm" data-act="zoom" data-img="${it.orig||it.img}" data-cap="${NM(it)}" aria-label="放大圖片">${img(it.orig||it.img)}</button>
+     ${answerHTML(it)}
+     <div class="row"><button class="pill out sm" data-act="dx" data-id="${x.id}">輸出這題（可複製文字）</button><button class="jump" data-act="jump" data-id="${x.id}">看${LBL.item}卡</button></div>${xbox(r.x[x.id],"x-"+x.id)}</section>`;}).join("");
+  return `<div class="stack dp"><section class="card tape"><h3><span class="mk">這一輪的總檢討</span></h3>
+    <div class="scorecard">${ringSVG(right,null,L.length,`<b>${pct}%</b><span>答對 ${right}/${L.length}</span>`,1)}<div class="ub">${ub||'<span class="muted">這一輪還沒有作答。</span>'}</div></div>
+    <div class="mono muted" id="runtime" style="font-size:.88rem">⏱ 這輪總時間 ${fmtMs(tot)}${L.length?`　平均每題 ${Math.round(tot/L.length/100)/10} 秒`:''}</div></section>
+   <div class="spread"><div class="chips"><button class="pill${D.rf==="all"?' on':''}" data-act="drf" data-v="all">全部題目</button><button class="pill${D.rf==="wrong"?' on':''}" data-act="drf" data-v="wrong">只看錯題（${wrong.length}）</button></div>
+     <div class="chips">${wrong.length?`<button class="pill out" data-act="dxround">輸出這輪錯題（${wrong.length}）</button><button class="pill" data-act="dredo">重練這輪錯題</button>`:''}<button class="pill primary" data-act="dhome">回到跑考練習</button></div></div>
+   ${xbox(r.x.round,"x-round")}
+   ${items||`<p class="muted">${L.length?'這一輪沒有錯題。':'這一輪還沒有作答。'}</p>`}
+   <div class="nextbar"><span></span><button class="pill primary" data-act="dhome">回到跑考練習</button></div></div>`;}
+function drillPage(){return !D.run?drillSetup():D.run.done?drillReview():drillQuiz();}
+
+/* ---------- 錯題本與收藏本 ---------- */
+let W={sel:{},sort:"ch",out:""}, B={sel:{},sort:"ch",out:"",undo:[]};
+const byCh=(a,b)=>CH.indexOf(chOf(a))-CH.indexOf(chOf(b));
+function wrongIds(){const ids=wrongSet();
+  if(W.sort==="n")ids.sort((a,b)=>S.rec[RK(b)].w-S.rec[RK(a)].w||byCh(a,b));
+  else if(W.sort==="due")ids.sort((a,b)=>effDue(a)-effDue(b)||byCh(a,b));
+  else ids.sort(byCh);return ids;}
+function starIds(){const ids=starSet();if(B.sort==="t")ids.sort((a,b)=>S.star[b]-S.star[a]||byCh(a,b));else ids.sort(byCh);return ids;}
+function bookRow(id,pre,sel,extra){const it=I[id];
+  return `<label class="wrow"><input type="checkbox" id="${pre}-${id}" data-act="${pre}sel" data-id="${id}" ${sel?'checked':''}><span class="b"><b>${NM(it)}</b>
+    <span class="x"><span class="tag pg">第 ${chNo(id)} 章</span>${extra}<button class="jump" data-act="jump" data-id="${id}">看${LBL.item}卡</button></span></span></label>`;}
+function wrongPage(){const ids=wrongIds(),sel=ids.filter(i=>W.sel[i]);
+  return `<div class="stack dp"><header class="pagehead"><h2><span class="mk">錯題本</span> <span class="muted mono" style="font-size:.9rem">${ids.length} 個</span></h2><div class="en">跑考練習答錯過的${LBL.item}；今天到期 ${ids.filter(isDue).length} 個</div></header>
+   <div class="chips"><button class="pill" data-act="go" data-r="drill">← 回跑考練習</button><button class="pill" data-act="go" data-r="starbook">⭐ 收藏本 ${starSet().length}</button></div>
+   ${ids.length?`<section class="card">
+    <div class="chips">${[["ch","照章節"],["n","照錯的次數"],["due","照複習日"]].map(s=>`<button class="pill${W.sort===s[0]?' on':''}" data-act="wsort" data-v="${s[0]}">${s[1]}</button>`).join("")}<button class="pill" data-act="wall">${sel.length===ids.length?'取消全選':'全選'}</button></div>
+    <div class="wlist" style="margin-top:10px">${ids.map(id=>{const p=S.rec[RK(id)];return bookRow(id,"w",W.sel[id],`<span class="tag rd">錯 ${p.w} 次</span><span class="tag ${p.l===1?'gn':'rd'}">後來答對 ${p.l===1?'✓':'✗'}</span>${p.g?'<span class="tag hl">用猜的</span>':''}<span class="tag hw">複習 ${dueLabel(effDue(id))}</span><span class="tag pg">上次 ⏱ ${fmtMs(p.ms||0)}</span>`);}).join("")}</div>
+    <div class="chips" style="margin-top:14px"><button class="pill ${sel.length?'out':'off'}" data-act="wout" aria-disabled="${sel.length?'false':'true'}">輸出勾選的錯題（${sel.length}）</button><button class="pill ${sel.length?'primary':'off'}" data-act="wgo" aria-disabled="${sel.length?'false':'true'}">練習勾選的題目（${sel.length}）</button></div>
+    ${xbox(W.out,"wouttxt")}
+    <p class="muted" style="font-size:.82rem;margin:8px 0 0">「錯的次數」是累計答錯幾次；「後來答對」看最近一次作答。答錯過的${LBL.item}會一直留在錯題本，清除作答紀錄後歸零。</p></section>`
+   :`<section class="card muted">錯題本還是空的。到「跑考練習」作答，自評「答錯」的${LBL.item}會出現在這裡，隔天再出一次。</section>`}
+   <section class="card"><h3 style="font-size:1rem">記憶曲線怎麼排</h3><ul style="margin:6px 0 0;padding-left:1.2em;font-size:.92rem">
+     <li>答錯：明天再出。</li><li>答對：間隔 1→2→4→7→14→30 天逐次拉長。</li>
+     <li>答對但比自己平均慢很多（約 1.8 倍且超過 12 秒）：間隔只小幅拉長。超過 2 分鐘或切到別的分頁的時間不算。</li>
+     <li>答對後按「🎲 用猜的」：當成答錯來排，明天再出。</li><li>複習日最晚排在跑考前一天，間隔最長約剩餘天數的一半。</li></ul></section></div>`;}
+function starPage(){const ids=starIds(),sel=ids.filter(i=>B.sel[i]);const u=B.undo.length?B.undo[B.undo.length-1]:null;
+  return `<div class="stack dp"><header class="pagehead"><h2>⭐ <span class="mk">收藏本</span> <span class="muted mono" style="font-size:.9rem">${ids.length} 個</span></h2><div class="en">自己標記的${LBL.item}，答對也可以收藏</div></header>
+   <div class="chips"><button class="pill" data-act="go" data-r="drill">← 回跑考練習</button><button class="pill" data-act="go" data-r="wrongbook">錯題本 ${wrongSet().length}</button></div>
+   ${u?`<div class="note g" id="starundo">剛才取消收藏了 ${Object.keys(u).length} 個　<button class="jump" data-act="bundo" style="min-height:44px">↩ 復原</button></div>`:''}
+   ${ids.length?`<section class="card">
+    <div class="chips">${[["ch","照章節"],["t","照收藏時間（新→舊）"]].map(s=>`<button class="pill${B.sort===s[0]?' on':''}" data-act="bsort" data-v="${s[0]}">${s[1]}</button>`).join("")}<button class="pill" data-act="ball">${sel.length===ids.length?'取消全選':'全選'}</button></div>
+    <div class="wlist" style="margin-top:10px">${ids.map(id=>{const p=S.rec[RK(id)];return bookRow(id,"b",B.sel[id],`<span class="tag ${p&&p.w?'rd':'pg'}">錯 ${p?p.w:0} 次</span><span class="tag ${!p?'pg':p.l===1?'gn':'rd'}">最近作答 ${!p?'— 還沒練過':p.l===1?'✓ 答對':'✗ 答錯'}</span>`);}).join("")}</div>
+    <div class="chips" style="margin-top:14px"><button class="pill ${sel.length?'out':'off'}" data-act="bout" aria-disabled="${sel.length?'false':'true'}">輸出勾選的收藏（${sel.length}）</button><button class="pill ${sel.length?'primary':'off'}" data-act="bgo" aria-disabled="${sel.length?'false':'true'}">練習勾選的題目（${sel.length}）</button><button class="pill ${sel.length?'':'off'}" data-act="bun" aria-disabled="${sel.length?'false':'true'}">取消收藏勾選的題目（${sel.length}）</button></div>
+    ${xbox(B.out,"bouttxt")}</section>`
+   :`<section class="card muted">還沒有收藏。在跑考練習作答時按右上的「☆ 收藏」，或在各章的${LBL.item}卡按「☆ 收藏」，就會出現在這裡。</section>`}</div>`;}
+function practiceBox(){const tot=allIds().length,done=allIds().filter(i=>S.rec[RK(i)]).length,good=allIds().filter(i=>S.rec[RK(i)]&&S.rec[RK(i)].l===1&&!S.rec[RK(i)].g).length;
+  const nDue=dueSet().length,nW=wrongSet().length,nS=starSet().length;
+  return `<section class="card pbox" id="pbox">${ringSVG(done,good,tot,`<b>${done}</b><span>/ ${tot}</span>`)}
+   <div class="pinfo"><div class="lab">跑考練習</div>
+    <div class="sub"><span class="dot b"></span>練過 ${done}　<span class="dot g"></span>最近答對 ${good}　今天到期 ${nDue}</div>
+    <div class="chips" style="margin-top:10px"><button class="pill primary" data-act="go" data-r="drill">開始練習</button>${nDue?`<button class="pill" data-act="dquick">複習到期 ${nDue}</button>`:''}<button class="pill${nW?' wb':''}" data-act="go" data-r="wrongbook">錯題本 ${nW}</button><button class="pill" data-act="go" data-r="starbook">⭐ 收藏本 ${nS}</button></div></div></section>`;}
+
+/* ---------- 外框 ---------- */
+const root=document.createElement("div");root.id="app";document.body.appendChild(root);
+function shell(){
+  const c=CH.find(x=>x.id===route);
+  const title=c?c.t:route==="wrongbook"?"錯題本":route==="starbook"?"收藏本":(TABS.find(t=>t[0]===route)||TABS[0])[1];
+  root.innerHTML=`<header class="top"><div class="top-in">
+    ${route!=="home"?'<button class="ibtn" data-act="go" data-r="home" aria-label="回首頁">← 首頁</button>':''}
+    <div class="top-title">${route==="home"?esc(SD.site.topTitle||SD.site.h1):esc(title)}</div>
+    <button class="ibtn" data-act="search" aria-label="搜尋">搜尋</button>
+    <button class="ibtn${S.mask?' on':''}" data-act="mask" aria-pressed="${S.mask}">${S.mask?'遮重點：開':'遮重點'}</button></div></header>
+   <div class="shell"><nav class="side" aria-label="目錄">
+     <div class="cd">距離跑考 ${cdText()}${cdUnit()}</div>
+     <button data-act="go" data-r="home" class="${route==="home"?'on':''}">首頁</button>
+     ${F.atlas?`<div class="sec">章節</div>${CH.map((x,i)=>`<button data-act="go" data-r="${x.id}" class="${route===x.id||(GCH&&x.id===GCH.id&&route==="trays")?'on':''}">${i+1}. ${esc(x.t)}${S.done[x.id]?' ✓':''}</button>`).join("")}`:""}
+     <div class="sec">複習工具</div>${[["key","講義標記（必考）"],["drill","跑考練習"],["wrongbook","錯題本"],["starbook","收藏本"],["mn","口訣總表"],["cmp","易混淆對照"]].filter(t=>(F.drill||!["drill","wrongbook","starbook"].includes(t[0]))&&(t[0]!=="mn"||MN.length)&&(t[0]!=="cmp"||CMP.length)).map(t=>`<button data-act="go" data-r="${t[0]}" class="${route===t[0]?'on':''}">${t[1]}</button>`).join("")}
+   </nav><main class="wrap" id="main"></main></div>
+   <nav class="tabs" aria-label="分頁" style="--tabs:${TABS.length}">${TABS.map(t=>`<button data-act="go" data-r="${t[0]}" class="${route===t[0]||(t[0]==="trays"&&GCH&&route===GCH.id)||(t[0]==="drill"&&(route==="wrongbook"||route==="starbook"))?'on':''}">${t[1]}</button>`).join("")}</nav>`;}
+function render(){
+  stopTimer();
+  document.body.classList.toggle("mask",!!S.mask);
+  document.body.classList.toggle("imgonly",imgOnly);
+  document.body.classList.toggle("nodrill",!F.drill);document.body.classList.toggle("noatlas",!F.atlas);
+  shell();
+  const c=CH.find(x=>x.id===route);
+  let h;
+  if((GCH&&route===GCH.id)||route==="trays")h=traysPage();
+  else if(c)h=chapter(c);
+  else if(route==="key")h=keyPage();
+  else if(route==="drill")h=drillPage();
+  else if(route==="wrongbook")h=wrongPage();
+  else if(route==="starbook")h=starPage();
+  else if(route==="cmp")h=cmpPage();
+  else if(route==="mn")h=mnPage();
+  else h=home();
+  $("#main").innerHTML=h;
+  if(pendingScroll){const el=document.getElementById(pendingScroll);pendingScroll=null;if(el){el.scrollIntoView({block:"start"});window.scrollBy(0,-70);}}
+  if(route==="drill"){const cur=curQ();if(cur&&isOpen(cur))startTimer();}
+}
+function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y);}
+function toast(t,ms,cls){const o=$(".toast");if(o)o.remove();const d=document.createElement("div");d.className="toast"+(cls?" "+cls:"");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2200);}
+
+/* ---------- 放大 ---------- */
+let LB=null;
+function openLB(btn){const list=[...document.querySelectorAll('#main [data-act="zoom"]')];
+  LB={list:list.map(b=>({img:b.dataset.img,cap:b.dataset.cap||""})),i:Math.max(0,list.indexOf(btn)),z:1};drawLB();}
+function drawLB(){let el=$(".lb");if(!el){el=document.createElement("div");el.className="lb";document.body.appendChild(el);}
+  const cur=LB.list[LB.i],d=DIM[cur.img];const hide=S.mask||route==="drill"||/測驗/.test(cur.cap);
+  el.innerHTML=`<div class="lb-bar"><button data-act="lbprev" aria-label="上一張">‹</button><button data-act="lbout" aria-label="縮小">－</button><button data-act="lbin" aria-label="放大">＋</button><button data-act="lbnext" aria-label="下一張">›</button><button data-act="lbclose">關閉</button></div>
+   <div class="lb-view"><img src="fig/${cur.img}.jpg" alt="" style="width:${Math.round(LB.z*100)}%;max-width:${Math.round(d[0]*1.6*LB.z)}px"></div>
+   <div class="lb-cap">${hide?'':esc(cur.cap)+'　'}${LB.i+1} / ${LB.list.length}</div>`;}
+function closeLB(){const el=$(".lb");if(el)el.remove();LB=null;}
+
+/* ---------- 搜尋 ---------- */
+function openSearch(){const el=document.createElement("div");el.className="sheet";el.id="sheet";
+  el.innerHTML=`<div class="sheet-in"><div class="srow"><input id="sq" type="search" placeholder="${esc(LBL.searchHint||"輸入英文或中文")}" aria-label="搜尋"><button class="pill" data-act="sclose">關閉</button></div><div id="shits"></div></div>`;
+  document.body.appendChild(el);const q=$("#sq");q.addEventListener("input",()=>drawHits(q.value));q.focus();drawHits("");}
+function drawHits(v){v=v.trim().toLowerCase();const box=$("#shits");if(!box)return;
+  if(!v){box.innerHTML='<p class="muted">可搜尋'+LBL.item+'名稱、'+LBL.f+'、'+LBL.c+'、'+LBL.group+'清單與口訣。</p>';return;}
+  const hits=[];
+  Object.entries(I).forEach(([id,it])=>{const txt=[it.n,it.z,it.f.join(" "),it.c.join(" "),it.ef||"",it.ec||"",it.hw||""].join(" ").toLowerCase();
+    if(txt.includes(v))hits.push(`<button class="hit" data-act="jump" data-id="${id}"><b>${NM(it)}</b><small>${esc(chOf(id).t)}｜${esc(plainTxt(it.f[0]))}</small></button>`);});
+  Object.entries(T).forEach(([tid,t])=>t.list.forEach(r=>{if((r[1]+" "+r[2]+" "+r[4]+" "+r[6]).toLowerCase().includes(v))hits.push(`<button class="hit" data-act="gotray" data-id="${tid}"><b>${esc(r[1])}(${esc(r[2])})</b><small>${esc(t.z)} ${r[0]} 號</small></button>`);}));
+  MN.forEach(m=>{if((m.topic+m.mn+m.ans).toLowerCase().includes(v))hits.push(`<button class="hit" data-act="gomn" data-id="${m.id}"><b>口訣：${esc(m.mn)}</b><small>${esc(plainTxt(m.topic))}</small></button>`);});
+  box.innerHTML=hits.length?hits.slice(0,60).join(""):'<p class="muted">找不到符合的內容。</p>';}
+function closeSearch(){const el=$("#sheet");if(el)el.remove();}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click",ev=>{try{
+  const k=ev.target.closest(".k");
+  if(k&&S.mask&&!ev.target.closest("[data-act]")){k.classList.toggle("show");return;}
+  if(k&&S.mask&&ev.target.closest('[data-act="jump"],[data-act="go"]')===null&&ev.target.closest("[data-act]")&&!k.classList.contains("show")){/* 交給下方 */}
+  const b=ev.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="go"){closeSearch();chFilter="all";go(b.dataset.r);window.scrollTo(0,0);}
+  else if(a==="mask"){S.mask=!S.mask;save();keepScroll(render);}
+  else if(a==="search")openSearch();
+  else if(a==="sclose")closeSearch();
+  else if(a==="jump"){closeSearch();closeLB();const id=b.dataset.id,c=chOf(id);chFilter="all";go(c.id,"i-"+id);}
+  else if(a==="gotray"){closeSearch();go("trays",b.dataset.id);}
+  else if(a==="gomn"){closeSearch();mnFilter="all";go("mn",b.dataset.id);}
+  else if(a==="scroll"){const el=document.getElementById(b.dataset.id);if(el){el.scrollIntoView({block:"start"});window.scrollBy(0,-70);}}
+  else if(a==="star"){const id=b.dataset.id;if(S.star[id])delete S.star[id];else S.star[id]=Date.now();save();keepScroll(render);}
+  else if(a==="chf"){chFilter=b.dataset.f;keepScroll(render);}
+  else if(a==="imgonly"){imgOnly=!imgOnly;keepScroll(render);}
+  else if(a==="keyf"){keyFilter=b.dataset.f;keepScroll(render);}
+  else if(a==="mnf"){mnFilter=b.dataset.f;keepScroll(render);}
+  else if(a==="zoom")openLB(b);
+  else if(a==="lbclose")closeLB();
+  else if(a==="lbin"){LB.z=Math.min(4,LB.z+0.5);drawLB();}
+  else if(a==="lbout"){LB.z=Math.max(0.5,LB.z-0.5);drawLB();}
+  else if(a==="lbprev"){LB.i=(LB.i-1+LB.list.length)%LB.list.length;LB.z=1;drawLB();}
+  else if(a==="lbnext"){LB.i=(LB.i+1)%LB.list.length;LB.z=1;drawLB();}
+  else if(a==="ans"){const key=b.dataset.c+"#"+b.dataset.i;if(S.quiz[key]!=null)return;S.quiz[key]=+b.dataset.j;save();
+    keepScroll(()=>{render();const d=document.getElementById("quiz-"+b.dataset.c);if(d)d.open=true;});}
+  else if(a==="requiz"){const c=b.dataset.c;Object.keys(S.quiz).forEach(k=>{if(k.startsWith(c+"#"))delete S.quiz[k];});save();
+    keepScroll(()=>{render();const d=document.getElementById("quiz-"+c);if(d)d.open=true;});}
+  else if(a==="done"){const c=b.dataset.c;const qs=QZ[c]||[];const nA=qs.filter((_,i)=>S.quiz[c+"#"+i]!=null).length;
+    if(nA<qs.length){toast(`還有 ${qs.length-nA} 題沒作答`);const d=document.getElementById("quiz-"+c);if(d)d.open=true;return;}
+    if(S.done[c])delete S.done[c];else S.done[c]=1;save();keepScroll(render);}
+  else if(a==="copy"){const t=PROMPT;const ok=()=>toast("已複製提示詞");
+    const fb=()=>{const p=$("#prompt");const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("已選取文字，請按複製");};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(fb);else fb();}
+  else if(a==="editdate"){const r=$("#daterow");if(r)r.hidden=!r.hidden;}
+  else if(a==="savedate"){const v=$("#examdate").value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){S.exam=v;save();render();toast("已更新跑考日期");}else toast("請選一個日期");}
+  else if(a==="resetdate"){S.exam="";save();render();toast("已恢復預設日期");}
+  else if(a==="dunit"){if(b.checked)D.units.add(b.dataset.id);else D.units.delete(b.dataset.id);keepScroll(render);}
+  else if(a==="dall"){D.units=new Set(b.dataset.v==="1"?DCH.map(c=>c.id):[]);keepScroll(render);}
+  else if(a==="dcount"){D.count=b.dataset.v==="all"?"all":+b.dataset.v;keepScroll(render);}
+  else if(a==="dorder"){D.order=b.dataset.v;keepScroll(render);}
+  else if(a==="dsec"){D.sec=+b.dataset.v;keepScroll(render);}
+  else if(a==="dstart"){const ids=buildList();if(!ids.length){toast(selIds().length?"這個順序目前沒有可出的題目":"請至少選一個章節");return;}startRun(ids,"");}
+  else if(a==="dfav"){startRun(shuffle(starSet()),"收藏");}
+  else if(a==="dwrong"){startRun(shuffle(nowWrong()),"錯題");}
+  else if(a==="dquick"){startRun(shuffle(dueSet()),"今天到期");}
+  else if(a==="dredo"){startRun(shuffle(D.run.q.filter(x=>x.ok===false).map(x=>x.id)),"重練錯題");}
+  else if(a==="dquit"){D.run.done=true;render();window.scrollTo(0,0);}
+  else if(a==="dhome"){D.run=null;route="drill";try{location.hash="drill";}catch(e){}render();window.scrollTo(0,0);}
+  else if(a==="drf"){D.rf=b.dataset.v;keepScroll(render);}
+  else if(a==="dgo"){D.run.i=+b.dataset.i;render();}
+  else if(a==="dprev"){if(D.run.i>0){D.run.i--;render();window.scrollTo(0,0);}}
+  else if(a==="dnext"){const r=D.run;if(r.q[r.i].ok==null)return;if(r.i===r.q.length-1)r.done=true;else r.i++;render();window.scrollTo(0,0);}
+  else if(a==="dflip"){const cur=curQ();if(cur&&!cur.flip){cur.flip=true;keepScroll(render);}}
+  else if(a==="dopt"){const cur=curQ();if(!cur||cur.ok!=null)return;const it=I[cur.id];cur.pick=+b.dataset.v;cur.flip=true;cur.ok=cur.pick===it.mc.a;record(cur.id,cur.ok,cur.ms);keepScroll(render);}
+  else if(a==="dmode"){D.mode=b.dataset.v;D.run=null;D.confirm=false;D.undo=null;W.sel={};W.out="";B.sel={};B.out="";keepScroll(render);}
+  else if(a==="dltpl"){(async()=>{let dl=null;try{dl=(window.claude&&window.claude.use)?await window.claude.use("downloads"):null;}catch(e){dl=null;}
+    if(dl){try{await dl.save({filename:"template.html",data:templateHTML()});toast("已下載 template.html");}catch(e){toast(e&&e.code==="declined"?"已取消下載":"無法下載，請改按「複製模板」");}return;}
+    try{const x=document.createElement("a");x.href=URL.createObjectURL(new Blob([templateHTML()],{type:"text/html"}));x.download="template.html";document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(x.href);x.remove();},1000);toast("已下載 template.html");}catch(e){toast("無法下載，請改按「複製模板」");}})();}
+  else if(a==="copytpl"){const t=templateHTML();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast("模板已複製",800,"copied")).catch(()=>toast("複製失敗，請改用下載"));else toast("複製失敗，請改用下載");}
+  else if(a==="dcard"){const cur=curQ();if(!cur||!cur.flip||cur.ok!=null)return;cur.ok=b.dataset.v==="ok";record(cur.id,cur.ok,cur.ms);keepScroll(render);}
+  else if(a==="dguess"){const cur=curQ(),p=cur&&S.rec[RK(cur.id)];if(!cur||!cur.ok||!p)return;
+    if(!cur.g){cur.prev={iv:p.iv,due:p.due};p.iv=0;p.due=twToday()+1;p.g=1;cur.g=true;}
+    else{p.iv=cur.prev.iv;p.due=cur.prev.due;p.g=0;cur.g=false;}save();keepScroll(render);}
+  else if(a==="dstar"){const id=b.dataset.id;if(S.star[id]){delete S.star[id];toast("已取消收藏");}else{S.star[id]=Date.now();toast("已收藏，可在收藏本查看");}save();keepScroll(render);}
+  else if(a==="dx"){const t=outText([b.dataset.id]);D.run.x[b.dataset.id]=t;keepScroll(render);copyText(t);}
+  else if(a==="dxround"){const ids=D.run.q.filter(x=>x.ok===false).map(x=>x.id);const t=outText(ids);D.run.x.round=t;keepScroll(render);copyText(t);}
+  else if(a==="wsort"){W.sort=b.dataset.v;keepScroll(render);}
+  else if(a==="wsel"){W.sel[b.dataset.id]=b.checked;keepScroll(render);}
+  else if(a==="wall"){const ids=wrongSet();const all=ids.every(i=>W.sel[i]);ids.forEach(i=>W.sel[i]=!all);keepScroll(render);}
+  else if(a==="wgo"){const ids=wrongIds().filter(i=>W.sel[i]);if(!ids.length){toast("先勾選要練習的"+LBL.item+"");return;}startRun(shuffle(ids),"錯題本勾選");}
+  else if(a==="wout"){const ids=wrongIds().filter(i=>W.sel[i]);if(!ids.length){toast("先勾選要輸出的"+LBL.item+"");return;}W.out=outText(ids);keepScroll(render);copyText(W.out);}
+  else if(a==="bsort"){B.sort=b.dataset.v;keepScroll(render);}
+  else if(a==="bsel"){B.sel[b.dataset.id]=b.checked;keepScroll(render);}
+  else if(a==="ball"){const ids=starSet();const all=ids.every(i=>B.sel[i]);ids.forEach(i=>B.sel[i]=!all);keepScroll(render);}
+  else if(a==="bgo"){const ids=starIds().filter(i=>B.sel[i]);if(!ids.length){toast("先勾選要練習的"+LBL.item+"");return;}startRun(shuffle(ids),"收藏本勾選");}
+  else if(a==="bout"){const ids=starIds().filter(i=>B.sel[i]);if(!ids.length){toast("先勾選要輸出的"+LBL.item+"");return;}B.out=outText(ids);keepScroll(render);copyText(B.out);}
+  else if(a==="bun"){const ids=starIds().filter(i=>B.sel[i]);if(!ids.length){toast("先勾選要取消收藏的"+LBL.item+"");return;}
+    const u={};ids.forEach(i=>{u[i]=S.star[i];delete S.star[i];});B.undo.push(u);B.out="";save();keepScroll(render);toast(`已取消收藏 ${ids.length} 個，可以按「↩ 復原」`);}
+  else if(a==="bundo"){const u=B.undo.pop();if(!u)return;Object.keys(u).forEach(i=>{S.star[i]=u[i];B.sel[i]=true;});save();keepScroll(render);toast("已復原收藏");}
+  else if(a==="wclear"){if(!modeKeys().length){toast("目前沒有作答紀錄");return;}D.confirm=true;keepScroll(render);}
+  else if(a==="wcancel"){D.confirm=false;keepScroll(render);}
+  else if(a==="wclear2"){const drop={},keep={};Object.keys(S.rec).forEach(k=>{(k.startsWith("C:")===(D.mode==="choice")?drop:keep)[k]=S.rec[k];});D.undo={rec:drop,tavg:S.tavg,known:S.known,sel:W.sel,n:Object.keys(drop).length};S.rec=keep;S.tavg={n:0,s:0};if(D.mode!=="choice")S.known={};W.sel={};W.out="";D.confirm=false;save();keepScroll(render);toast("已清除，可以按「↩ 復原紀錄」救回");}
+  else if(a==="wundo"){if(!D.undo)return;Object.assign(S.rec,D.undo.rec);S.tavg=D.undo.tavg;S.known=D.undo.known;W.sel=D.undo.sel;D.undo=null;save();keepScroll(render);toast("已復原作答紀錄");}
+}catch(e){console.error(e);toast("發生錯誤："+(e&&e.message||e));}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLB();closeSearch();}});
+
+route=parseHash();render();cloudInit();
+})();
+</script>
+</body></html>
