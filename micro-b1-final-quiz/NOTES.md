@@ -25,11 +25,10 @@
 2. 改 data.json，用 `exam-quiz-site` skill 的 `build.py` 以最新模板重新組裝。
 3. 發布回**原網址**（不要新建），版本號遞增，並更新此資料夾的 `index.html`。
 
-## GitHub Pages 鏡像（2026-11-27 起）
-- 公開網址：https://mayshowgunsmore.github.io/micro-b1-final-quiz/
-- Repo：`mayshowgunsmore.github.io`（公開，使用者站台，Pages 自動啟用），入口頁在根目錄 `index.html`。
-- 鏡像的 `index.html` 與本資料夾完全相同（未改程式）。差異只有：**進度存在瀏覽器 localStorage，不跨裝置同步**（`initStore()` 偵測不到 Claude 環境即退回本機），下載功能走瀏覽器原生下載。
-- 更新時要推三個地方：artifact 原網址 → 本資料夾 `index.html` → `mayshowgunsmore.github.io/micro-b1-final-quiz/index.html`。
+## GitHub Pages 鏡像
+- 2026-12-01 起放在 `cmudstudy/cld-sites-1151` 的 `micro-b1-final-quiz/`（本資料夾就是 Pages 版本體），網址 https://cmudstudy.github.io/cld-sites-1151/micro-b1-final-quiz/ （repo 開啟 Pages 後生效）。舊的 `mayshowgunsmore.github.io/micro-b1-final-quiz/` 已撤下。
+- 鏡像的 `index.html` 與 artifact 完全相同（未改程式）。差異只有：**進度存在瀏覽器 localStorage，不跨裝置同步**（`initStore()` 偵測不到 Claude 環境即退回本機），下載功能走瀏覽器原生下載。
+- 更新時：artifact 原網址 → 本資料夾 `index.html`（draft 分支）→ 上架時同步到 main。
 
 ## 題目來源（專案「微免B1複習」）
 10 份校內期末卷（1092–1141）＋ 12 份國考（110-1～115-2）；逐題篩選紀錄在專案文件 `claude/期末題庫篩選索引.md` 與 `claude/期末題庫複核調整_20261115.md`。
