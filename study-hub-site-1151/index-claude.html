@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>CMUD45考前小窩</title>
+<title>CMUD45考前小窩-1151</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>
-/* Layout: 標題與牙齒吉祥物在上，六科圓角連結卡排在一塊白色面板裡。 */
+<style id="theme">
+/* 小窩原色：淺綠底、白面板、手繪牙齒插圖用色（現行考前小窩的風格） */
 :root {
   --bg: #f3f6ef;
   --wash: #dcebc8;
@@ -60,6 +60,9 @@
   color-scheme: dark;
 }
 
+</style>
+<style>
+/* 模板固定版面：改風格請改 theme.css，不要改這裡 */
 body {
   background:
     radial-gradient(60rem 28rem at 92% -6%, var(--wash), transparent 70%),
@@ -153,6 +156,11 @@ h1 em {
 .howto-fold[open] > summary .chev::after { content: "收合"; }
 .howto-fold > summary:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 8px; }
 .howto-body { display: grid; gap: 14px; margin-top: 14px; }
+/* 聯絡信箱（data.json 的 contact，可省） */
+.contact-body { display: grid; gap: 8px; margin-top: 14px; }
+.contact-mail { font-size: 1.05rem; font-weight: 700; color: var(--green-ink); word-break: break-all; text-decoration: underline; text-underline-offset: 3px; }
+.contact-mail:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.contact-text { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.7; }
 .howto-steps { margin: 0; padding-left: 1.3em; color: var(--ink-soft); font-size: .92rem; line-height: 1.8; }
 .howto-steps b { color: var(--ink); }
 .howto-note { margin: 0; color: var(--ink-soft); font-size: .86rem; line-height: 1.7; }
@@ -338,278 +346,262 @@ h1 em {
     <g id="tooth-happy">
       <use href="#tooth-body"/><use href="#tooth-eyes"/><use href="#tooth-smile"/>
     </g>
+
+    <!-- 吉祥物圖庫（viewBox 0 0 150 140，給標題旁用）：site.mascot 指定 id 後面的名字 -->
+    <g id="mascot-graduate">
+      <g transform="translate(16 18)"><use href="#tooth-body"/><use href="#tooth-eyes"/>
+        <path class="ln coral" d="M51 59Q60 73 69 59Z"/></g>
+      <path class="ln yellow" d="M76 34L46 22L76 10L106 22Z"/>
+      <path class="ln nf" d="M60 28V38Q76 46 92 38V28"/>
+      <path class="ln nf" d="M106 22V38"/><circle class="coral ln" cx="106" cy="42" r="3.5"/>
+      <g transform="rotate(24 130 90)">
+        <rect class="yellow ln" x="124" y="62" width="12" height="44" rx="2"/>
+        <path class="tooth ln" d="M124 106L130 120L136 106Z"/>
+        <rect class="coral ln" x="124" y="56" width="12" height="8" rx="2"/>
+      </g>
+      <path class="ln nf" style="stroke:var(--green)" d="M11 58l3 7M4 66l7 3M18 48l-1 7"/>
+    </g>
+    <g id="mascot-wave">
+      <g transform="translate(16 18)"><use href="#tooth-happy"/></g>
+      <g transform="rotate(18 118 60)">
+        <path class="tooth ln" d="M110 72V46a6 6 0 0 1 12 0v22"/>
+        <path class="ln nf" d="M110 60q10 8 20 0"/>
+      </g>
+      <path class="ln nf" style="stroke:var(--green)" d="M11 58l3 7M4 66l7 3M18 48l-1 7"/>
+    </g>
+
+    <!-- 科目圖卡圖庫（viewBox 0 0 140 112）：subjects[].art 指定 id 後面的名字 -->
+    <g id="art-plain">
+      <g transform="translate(6 2)"><use href="#tooth-happy"/></g>
+      <path class="yellow ln" d="M118 18L122 28L132 32L122 36L118 46L114 36L104 32L114 28Z"/>
+    </g>
+    <g id="art-capsule">
+      <g transform="translate(0 2)"><use href="#tooth-happy"/></g>
+      <g transform="rotate(-35 112 72)">
+        <rect class="white ln" x="96" y="50" width="32" height="44" rx="16"/>
+        <path class="coral ln" d="M96 72V66A16 16 0 0 1 128 66V72Z"/>
+      </g>
+      <circle class="yellow ln" cx="122" cy="24" r="9"/><path class="ln nf" d="M116 24H128"/>
+    </g>
+    <g id="art-mask">
+      <g transform="translate(8 2)"><use href="#tooth-body"/><use href="#tooth-eyes"/>
+        <path class="ln nf" d="M34 58L23 52M86 58L97 52"/>
+        <rect class="blue ln" x="33" y="56" width="54" height="26" rx="8"/>
+        <path class="ln nf" d="M42 65H78M42 73H78"/>
+      </g>
+      <path class="coral ln" d="M122 44C115 34 104 42 110 51L122 62L134 51C140 42 129 34 122 44Z"/>
+    </g>
+    <g id="art-magnifier">
+      <g transform="translate(-2 2)"><use href="#tooth-happy"/></g>
+      <path class="ln nf" d="M104 78L126 102" style="stroke-width:6"/>
+      <circle class="white ln" cx="96" cy="66" r="19"/>
+      <circle class="purple ln" cx="96" cy="66" r="9"/><circle class="eye" cx="93" cy="64" r="2.4"/>
+      <circle class="coral ln" cx="124" cy="26" r="6"/>
+    </g>
+    <g id="art-microscope">
+      <g transform="translate(-2 30) scale(.66)"><use href="#tooth-happy"/></g>
+      <rect class="grey ln" x="78" y="96" width="50" height="10" rx="4"/>
+      <path class="ln nf" d="M116 96C128 78 124 50 104 38" style="stroke-width:7"/>
+      <g transform="rotate(-24 96 40)">
+        <rect class="blue ln" x="88" y="16" width="16" height="38" rx="4"/>
+        <rect class="grey ln" x="91" y="6" width="10" height="12" rx="2"/>
+        <rect class="grey ln" x="91" y="54" width="10" height="8" rx="2"/>
+      </g>
+      <rect class="coral ln" x="76" y="78" width="34" height="6" rx="2"/>
+    </g>
+    <g id="art-shield">
+      <g transform="translate(-4 2)"><use href="#tooth-happy"/></g>
+      <path class="green ln" d="M92 52L110 46L128 52V72C128 86 118 94 110 98C102 94 92 86 92 72Z"/>
+      <path class="ln nf" d="M102 72L108 79L119 64"/>
+      <g class="ln nf"><path d="M124 12V5M124 40V33M110 22H103M145 22H138M114 12L109 7M134 12L139 7M114 32L109 37M134 32L139 37"/></g>
+      <circle class="purple ln" cx="124" cy="22" r="11"/>
+      <circle class="eye" cx="120" cy="21" r="1.9"/><circle class="eye" cx="128" cy="21" r="1.9"/>
+      <path class="ln nf" d="M120 28Q124 24 128 28" style="stroke-width:2"/>
+    </g>
+    <g id="art-mirror">
+      <g transform="translate(0 2)"><use href="#tooth-happy"/>
+        <path class="blue ln" d="M48 25C54 30 66 30 72 25L77 34C68 38 52 38 43 34Z"/></g>
+      <path class="ln nf" d="M112 50L132 104" style="stroke-width:5"/>
+      <circle class="grey ln" cx="108" cy="36" r="16"/>
+      <circle class="white" cx="104" cy="32" r="4"/>
+      <path class="yellow ln" d="M20 8L23 15L30 18L23 21L20 28L17 21L10 18L17 15Z"/>
+    </g>
+    <g id="art-goggles">
+      <g transform="translate(-4 2)"><use href="#tooth-body"/><use href="#tooth-eyes"/><use href="#tooth-smile"/>
+        <rect class="blue ln" x="33" y="40" width="54" height="20" rx="9" style="fill-opacity:.55"/>
+        <path class="ln nf" d="M60 44V56"/>
+      </g>
+      <path class="grey ln" d="M90 98L104 62L116 62L106 100Z"/>
+      <path class="grey ln" d="M104 62L108 48L120 48L116 62Z"/>
+      <path class="ln nf" d="M114 48L126 42" style="stroke-width:4"/>
+      <circle class="white ln" cx="118" cy="22" r="13"/>
+      <rect class="coral ln" x="114" y="3" width="8" height="5" rx="1.5"/>
+      <path class="ln nf" d="M118 22V14M118 22L124 25"/>
+    </g>
+    <g id="art-book">
+      <g transform="translate(-6 2)"><use href="#tooth-happy"/></g>
+      <path class="white ln" d="M90 52h36v44H90Z"/>
+      <path class="ln nf" d="M108 52v44M96 64h8M112 64h8M96 76h8M112 76h8"/>
+      <circle class="green ln" cx="124" cy="30" r="8"/>
+      <path class="ln nf" d="M120 30l3 4 6-7"/>
+    </g>
+    <g id="art-tooth-chart">
+      <g transform="translate(-4 2)"><use href="#tooth-happy"/></g>
+      <rect class="white ln" x="92" y="44" width="40" height="52" rx="4"/>
+      <path class="ln nf" d="M100 86V68M112 86V58M124 86V74"/>
+      <path class="coral ln" d="M104 24h16v10h-16Z"/>
+    </g>
   </defs>
 </svg>
 
 <main class="room">
   <header>
     <div class="title">
-      <h1><span>CMUD45</span><span><em>考前小窩</em></span></h1>
+      <h1 id="site-h1"></h1>
+      <p class="lede" id="site-lede" hidden></p>
     </div>
-    <div class="mascot-wrap">
-      <!-- 戴學士帽、拿鉛筆和牙刷的牙齒 -->
-      <svg viewBox="0 0 150 140" role="img" aria-label="戴學士帽、拿著鉛筆的Q版牙齒">
-        <g transform="translate(16 18)"><use href="#tooth-body"/><use href="#tooth-eyes"/>
-          <path class="ln coral" d="M51 59Q60 73 69 59Z"/></g>
-        <path class="ln yellow" d="M76 34L46 22L76 10L106 22Z"/>
-        <path class="ln nf" d="M60 28V38Q76 46 92 38V28"/>
-        <path class="ln nf" d="M106 22V38"/><circle class="coral ln" cx="106" cy="42" r="3.5"/>
-        <g transform="rotate(24 130 90)">
-          <rect class="yellow ln" x="124" y="62" width="12" height="44" rx="2"/>
-          <path class="tooth ln" d="M124 106L130 120L136 106Z"/>
-          <rect class="coral ln" x="124" y="56" width="12" height="8" rx="2"/>
-        </g>
-        <path class="ln nf" style="stroke:var(--green)" d="M11 58l3 7M4 66l7 3M18 48l-1 7"/>
-      </svg>
-      <div class="bubble">考試加油！</div>
+    <div class="mascot-wrap" id="mascot-wrap" hidden>
+      <svg viewBox="0 0 150 140" role="img" id="mascot-svg"><use id="mascot-use" href="#mascot-graduate"/></svg>
+      <div class="bubble" id="mascot-bubble" hidden></div>
     </div>
   </header>
 
-  <section class="panel" aria-label="刷題網站連結">
-    <div class="panel-head"><i></i><h2>1151</h2><button type="button" id="exam-edit" class="exam-edit">改考試日期</button></div>
-    <ul class="subjects">
-      <li><div class="subject">
-        <div class="tile t-blue">
-          <!-- 牙齒抱膠囊 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(0 2)"><use href="#tooth-happy"/></g>
-            <g transform="rotate(-35 112 72)">
-              <rect class="white ln" x="96" y="50" width="32" height="44" rx="16"/>
-              <path class="coral ln" d="M96 72V66A16 16 0 0 1 128 66V72Z"/>
-            </g>
-            <circle class="yellow ln" cx="122" cy="24" r="9"/><path class="ln nf" d="M116 24H128"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>藥理學 B1</h3><span class="exam" data-sub="pharm"></span></div>
-          <div class="rows">
-            <div class="links final">
-              <a href="https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc" target="_blank" rel="noopener" aria-label="開啟藥理學 B1期末刷題網站">期末刷題 ↗</a>
-              <a href="https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq" target="_blank" rel="noopener" aria-label="開啟藥理學 B1期末複習網站">期末複習 ↗</a>
-            </div>
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR" target="_blank" rel="noopener" aria-label="開啟藥理學 B1期中刷題網站">期中刷題 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-
-      <li><div class="subject">
-        <div class="tile t-yellow">
-          <!-- 戴口罩的牙齒與愛心 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(8 2)"><use href="#tooth-body"/><use href="#tooth-eyes"/>
-              <path class="ln nf" d="M34 58L23 52M86 58L97 52"/>
-              <rect class="blue ln" x="33" y="56" width="54" height="26" rx="8"/>
-              <path class="ln nf" d="M42 65H78M42 73H78"/>
-            </g>
-            <path class="coral ln" d="M122 44C115 34 104 42 110 51L122 62L134 51C140 42 129 34 122 44Z"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>公衛</h3><span class="exam" data-sub="public"></span></div>
-          <div class="rows">
-            <div class="links final">
-              <a href="https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj" target="_blank" rel="noopener" aria-label="開啟公衛期末刷題網站">期末刷題 ↗</a>
-            </div>
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T" target="_blank" rel="noopener" aria-label="開啟公衛期中刷題網站">期中刷題 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-
-      <li><div class="subject">
-        <div class="tile t-rose">
-          <!-- 牙齒拿放大鏡看細胞 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(-2 2)"><use href="#tooth-happy"/></g>
-            <path class="ln nf" d="M104 78L126 102" style="stroke-width:6"/>
-            <circle class="white ln" cx="96" cy="66" r="19"/>
-            <circle class="purple ln" cx="96" cy="66" r="9"/><circle class="eye" cx="93" cy="64" r="2.4"/>
-            <circle class="coral ln" cx="124" cy="26" r="6"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>病理學 C</h3><span class="exam" data-sub="path"></span></div>
-          <div class="rows">
-            <div class="links final">
-              <a href="https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny" target="_blank" rel="noopener" aria-label="開啟病理學 C期末複習網站">期末複習 ↗</a>
-            </div>
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN" target="_blank" rel="noopener" aria-label="開啟病理學 C期中刷題網站">期中刷題 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-
-      <li><div class="subject">
-        <div class="tile t-lilac">
-          <!-- 小牙齒與顯微鏡 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(-2 30) scale(.66)"><use href="#tooth-happy"/></g>
-            <rect class="grey ln" x="78" y="96" width="50" height="10" rx="4"/>
-            <path class="ln nf" d="M116 96C128 78 124 50 104 38" style="stroke-width:7"/>
-            <g transform="rotate(-24 96 40)">
-              <rect class="blue ln" x="88" y="16" width="16" height="38" rx="4"/>
-              <rect class="grey ln" x="91" y="6" width="10" height="12" rx="2"/>
-              <rect class="grey ln" x="91" y="54" width="10" height="8" rx="2"/>
-            </g>
-            <rect class="coral ln" x="76" y="78" width="34" height="6" rx="2"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>病理實 B</h3><span class="exam" data-sub="pathlab"></span></div>
-          <div class="rows">
-            <div class="links final">
-              <a href="https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E" target="_blank" rel="noopener" aria-label="開啟病理實 B期末跑考網站">期末跑考 ↗</a>
-            </div>
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt" target="_blank" rel="noopener" aria-label="開啟病理實 B期中刷題網站">期中刷題 ↗</a>
-              <a href="https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB" target="_blank" rel="noopener" aria-label="開啟病理實 B期中圖譜網站">期中圖譜 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-
-      <li><div class="subject">
-        <div class="tile t-mint">
-          <!-- 牙齒舉盾牌擋細菌 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(-4 2)"><use href="#tooth-happy"/></g>
-            <path class="green ln" d="M92 52L110 46L128 52V72C128 86 118 94 110 98C102 94 92 86 92 72Z"/>
-            <path class="ln nf" d="M102 72L108 79L119 64"/>
-            <g class="ln nf"><path d="M124 12V5M124 40V33M110 22H103M145 22H138M114 12L109 7M134 12L139 7M114 32L109 37M134 32L139 37"/></g>
-            <circle class="purple ln" cx="124" cy="22" r="11"/>
-            <circle class="eye" cx="120" cy="21" r="1.9"/><circle class="eye" cx="128" cy="21" r="1.9"/>
-            <path class="ln nf" d="M120 28Q124 24 128 28" style="stroke-width:2"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>微免 B1</h3><span class="exam" data-sub="micro"></span></div>
-          <div class="rows">
-            <div class="links final">
-              <a href="https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd" target="_blank" rel="noopener" aria-label="開啟微免 B1期末刷題網站">期末刷題 ↗</a>
-              <a href="https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X" target="_blank" rel="noopener" aria-label="開啟微免 B1期末複習網站">期末複習 ↗</a>
-            </div>
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n" target="_blank" rel="noopener" aria-label="開啟微免 B1期中刷題網站">期中刷題 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-
-      <li><div class="subject">
-        <div class="tile t-peach">
-          <!-- 剛補好的牙齒與口鏡 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(0 2)"><use href="#tooth-happy"/>
-              <path class="blue ln" d="M48 25C54 30 66 30 72 25L77 34C68 38 52 38 43 34Z"/></g>
-            <path class="ln nf" d="M112 50L132 104" style="stroke-width:5"/>
-            <circle class="grey ln" cx="108" cy="36" r="16"/>
-            <circle class="white" cx="104" cy="32" r="4"/>
-            <path class="yellow ln" d="M20 8L23 15L30 18L23 21L20 28L17 21L10 18L17 15Z"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>牙體復形學</h3><span class="exam" data-sub="od"></span></div>
-          <div class="rows">
-            <div class="links final">
-              <a href="https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW" target="_blank" rel="noopener" aria-label="開啟牙體復形學期末刷題網站">期末刷題 ↗</a>
-              <a href="https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy" target="_blank" rel="noopener" aria-label="開啟牙體復形學期末複習網站">期末複習 ↗</a>
-            </div>
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS" target="_blank" rel="noopener" aria-label="開啟牙體復形學期中刷題網站">期中刷題 ↗</a>
-              <a href="https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa" target="_blank" rel="noopener" aria-label="開啟牙體復形學期中複習網站">期中複習 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-      <li><div class="subject">
-        <div class="tile t-sky">
-          <!-- 戴護目鏡的牙齒拿手機頭，旁邊是跑考計時碼錶 -->
-          <svg viewBox="0 0 140 112" aria-hidden="true">
-            <g transform="translate(-4 2)"><use href="#tooth-body"/><use href="#tooth-eyes"/><use href="#tooth-smile"/>
-              <rect class="blue ln" x="33" y="40" width="54" height="20" rx="9" style="fill-opacity:.55"/>
-              <path class="ln nf" d="M60 44V56"/>
-            </g>
-            <path class="grey ln" d="M90 98L104 62L116 62L106 100Z"/>
-            <path class="grey ln" d="M104 62L108 48L120 48L116 62Z"/>
-            <path class="ln nf" d="M114 48L126 42" style="stroke-width:4"/>
-            <circle class="white ln" cx="118" cy="22" r="13"/>
-            <rect class="coral ln" x="114" y="3" width="8" height="5" rx="1.5"/>
-            <path class="ln nf" d="M118 22V14M118 22L124 25"/>
-          </svg>
-        </div>
-        <div class="label label-two"><div class="head"><h3>牙體復形學實驗</h3><span class="exam" data-sub="odlab"></span></div>
-          <div class="rows">
-            <div class="links mid">
-              <a href="https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT" target="_blank" rel="noopener" aria-label="開啟牙體復形學實驗期中跑考網站">期中跑考 ↗</a>
-            </div>
-          </div>
-        </div>
-      </div></li>
-    </ul>
+  <section class="panel" aria-label="網站連結">
+    <div class="panel-head"><i></i><h2 id="panel-title"></h2><button type="button" id="exam-edit" class="exam-edit" hidden>改考試日期</button></div>
+    <ul class="subjects" id="subjects"></ul>
   </section>
 
-  <section class="panel tpl-panel" aria-label="網頁製作教學">
+  <section class="panel" id="contact" hidden aria-label="聯絡信箱">
     <details class="howto-fold">
-      <summary><span class="panel-head"><i></i><h2>網頁製作教學</h2></span><span class="chev"></span></summary>
+      <summary><span class="panel-head"><i></i><h2 id="contact-title">聯絡信箱</h2></span><span class="chev"></span></summary>
+      <div class="contact-body">
+        <a class="contact-mail" id="contact-mail" href="#"></a>
+        <p class="contact-text" id="contact-text" hidden></p>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel tpl-panel" id="howto" hidden aria-label="網頁製作教學">
+    <details class="howto-fold">
+      <summary><span class="panel-head"><i></i><h2 id="howto-title">網頁製作教學</h2></span><span class="chev"></span></summary>
       <div class="howto-body">
-        <ol class="howto-steps">
-          <li>選下面要做的網站種類，按<b>「複製提示詞」</b>。</li>
-          <li>按<b>「下載網站模板」</b>，檔名會帶種類名（例如 <b>exam-quiz-site_template.html</b>），不用改名；下載沒反應就按<b>「複製模板」</b>，貼到文字檔存成一樣的檔名。</li>
-          <li>在 Claude 開一個新對話，<b>貼上提示詞</b>，附上<b>剛下載的模板檔</b>和你自己的講義、考古題、共筆。</li>
-          <li>它會先一次問完需要的資訊（科目、考試、風格、標題區），回答後就會做好並發布成一個網址。</li>
-        </ol>
-        <p class="howto-note">需要能執行程式、上傳檔案的 Claude 環境（電腦版或網頁版）。每個提示詞標題旁是它最後更新的時間；提示詞與模板是同一組，請用同一個種類下的兩樣東西。</p>
-      <details class="kit" data-kit="exam-quiz-site">
-        <summary><span class="kit-title">刷題網站</span><span class="kit-time" data-time="exam-quiz-site">讀取中…</span><span class="kit-blurb">考古題逐選項詳解、非選題翻卡自評、錯題本、記憶曲線複習</span></summary>
-        <div class="kit-body">
-          <div class="kit-row">
-            <button type="button" class="main" data-act="copyPrompt" data-k="exam-quiz-site">複製提示詞</button>
-            <button type="button" data-act="dlTpl" data-k="exam-quiz-site">下載網站模板</button>
-            <button type="button" data-act="copyTpl" data-k="exam-quiz-site">複製模板</button>
-          </div>
-          <p class="kit-chg" data-chg="exam-quiz-site"></p>
-          <pre class="kit-pre" data-pre="exam-quiz-site">提示詞讀取中…</pre>
-        </div>
-      </details>
-      <details class="kit" data-kit="interactive-review-site">
-        <summary><span class="kit-title">互動複習網站</span><span class="kit-time" data-time="interactive-review-site">讀取中…</span><span class="kit-blurb">講義做成可讀的複習頁：白話說明、口訣、原圖、每節測驗</span></summary>
-        <div class="kit-body">
-          <div class="kit-row">
-            <button type="button" class="main" data-act="copyPrompt" data-k="interactive-review-site">複製提示詞</button>
-            <button type="button" data-act="dlTpl" data-k="interactive-review-site">下載網站模板</button>
-            <button type="button" data-act="copyTpl" data-k="interactive-review-site">複製模板</button>
-          </div>
-          <p class="kit-chg" data-chg="interactive-review-site"></p>
-          <pre class="kit-pre" data-pre="interactive-review-site">提示詞讀取中…</pre>
-        </div>
-      </details>
-      <details class="kit" data-kit="image-id-drill-site">
-        <summary><span class="kit-title">認圖片網站</span><span class="kit-time" data-time="image-id-drill-site">讀取中…</span><span class="kit-blurb">玻片、器械、標本的圖譜瀏覽與認圖練習</span></summary>
-        <div class="kit-body">
-          <div class="kit-row">
-            <button type="button" class="main" data-act="copyPrompt" data-k="image-id-drill-site">複製提示詞</button>
-            <button type="button" data-act="dlTpl" data-k="image-id-drill-site">下載網站模板</button>
-            <button type="button" data-act="copyTpl" data-k="image-id-drill-site">複製模板</button>
-          </div>
-          <p class="kit-chg" data-chg="image-id-drill-site"></p>
-          <pre class="kit-pre" data-pre="image-id-drill-site">提示詞讀取中…</pre>
-        </div>
-      </details>
+        <ol class="howto-steps" id="howto-steps"></ol>
+        <p class="howto-note" id="howto-note"></p>
+        <div id="kits"></div>
       </div>
     </details>
   </section>
 </main>
 
+<script id="site-data" type="application/json">{"schema":"study-hub-site/1","site":{"title":"CMUD45考前小窩-1151","heading":["CMUD45","考前小窩-1151"],"bubble":"考試加油！","mascot":"mascot-graduate","mascotAlt":"戴學士帽、拿著鉛筆的Q版牙齒","storageKey":"cmud45-exam-dates","dbDoc":"examDates","newTab":true,"pagesBase":"../","target":"claude"},"subjects":[{"id":"pharm","name":"藥理學 B1","tile":"blue","art":"art-capsule","exam":{"mid":"2026-10-28","fin":"2026-12-23"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc","pages":"pharm-b1-final-quiz/","url":"https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc"},{"label":"期末複習","claude":"https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq","pages":"pharm-b1-final-review/","url":"https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR","pages":"pharm-b1-mid-quiz/","url":"https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR"}]}]},{"id":"public","name":"公衛","tile":"yellow","art":"art-mask","exam":{"mid":"2026-10-29","fin":"2026-12-31"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj","pages":"ph-final-quiz/","url":"https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T","pages":"ph-mid-quiz/","url":"https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T"}]}]},{"id":"path","name":"病理學 C","tile":"rose","art":"art-magnifier","exam":{"mid":"2026-10-30","fin":"2026-12-18"},"rows":[{"style":"final","links":[{"label":"期末複習","claude":"https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny","pages":"path-c-final-review/","url":"https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN","pages":"path-c-mid-quiz/","url":"https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN"}]}]},{"id":"pathlab","name":"病理實 B","tile":"lilac","art":"art-microscope","exam":{"mid":"2026-11-02","fin":"2026-12-21"},"rows":[{"style":"final","links":[{"label":"期末跑考","claude":"https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E","pages":"pathlab-b-final-drill/","url":"https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt","pages":"pathlab-b-mid-quiz/","url":"https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt"},{"label":"期中圖譜","claude":"https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB","pages":"pathlab-b-mid-atlas/","url":"https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB"}]}]},{"id":"micro","name":"微免 B1","tile":"mint","art":"art-shield","exam":{"mid":"2026-11-03","fin":"2027-01-05"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd","pages":"micro-b1-final-quiz/","url":"https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd"},{"label":"期末複習","claude":"https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X","pages":"micro-b1-final-review/","url":"https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n","pages":"micro-b1-mid-quiz/","url":"https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n"}]}]},{"id":"od","name":"牙體復形學","tile":"peach","art":"art-mirror","exam":{"mid":"2026-11-06","fin":"2026-12-18"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW","pages":"od-final-quiz/","url":"https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW"},{"label":"期末複習","claude":"https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy","pages":"od-final-review/","url":"https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS","pages":"od-mid-quiz/","url":"https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS"},{"label":"期中複習","claude":"https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa","pages":"od-mid-review/","url":"https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa"}]}]},{"id":"odlab","name":"牙體復形學實驗","tile":"sky","art":"art-goggles","exam":{"mid":"","fin":""},"rows":[{"style":"mid","links":[{"label":"期中跑考","claude":"https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT","pages":"odlab-mid-drill/","url":"https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT"}]}]}],"contact":{"title":"聯絡信箱","email":"cumdstudy@gmail.com","text":"想增加的考古題或有改善建議可以來信"},"howto":{"title":"網頁製作教學","kitBase":"kit/","steps":["選下面要做的網站種類，按\u003cb>「複製提示詞」\u003c/b>。","按\u003cb>「下載網站模板」\u003c/b>，檔名會帶種類名（例如 \u003cb>exam-quiz-site_template.html\u003c/b>），不用改名；下載沒反應就按\u003cb>「複製模板」\u003c/b>，貼到文字檔存成一樣的檔名。","在 Claude 開一個新對話，\u003cb>貼上提示詞\u003c/b>，附上\u003cb>剛下載的模板檔\u003c/b>和你自己的講義、考古題、共筆。","它會先一次問完需要的資訊（科目、考試、風格、標題區），回答後就會做好並發布成一個網址。"],"note":"需要能執行程式、上傳檔案的 Claude 環境（電腦版或網頁版）。每個提示詞標題旁是它最後更新的時間；提示詞與模板是同一組，請用同一個種類下的兩樣東西。","kits":[{"id":"exam-quiz-site","title":"刷題網站","blurb":"考古題逐選項詳解、非選題翻卡自評、錯題本、記憶曲線複習"},{"id":"interactive-review-site","title":"互動複習網站","blurb":"講義做成可讀的複習頁：白話說明、口訣、原圖、每節測驗"},{"id":"image-id-drill-site","title":"認圖片網站","blurb":"玻片、器械、標本的圖譜瀏覽與認圖練習"}]}}</script>
+
 <script>
+/* 版面渲染：全部內容來自 site-data，模板不寫死任何科目或連結 */
+window.HUB = (function () {
+  var D = JSON.parse(document.getElementById("site-data").textContent);
+  var S = D.site || {};
+  var subs = D.subjects || [];
+
+  function tag(t, cls, text) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function artSvg(art, box) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", box);
+    svg.setAttribute("aria-hidden", "true");
+    var a = (art || "").trim();
+    if (a.charAt(0) === "<") svg.innerHTML = a;            // data.json 直接給 SVG 內容
+    else svg.innerHTML = '<use href="#' + (a || "art-plain") + '"/>';
+    return svg;
+  }
+
+  // 標題：heading 每個元素一行，最後一行（或 headingEm 指定的那行）加螢光底
+  (function () {
+    var h1 = document.getElementById("site-h1");
+    var lines = S.heading || [S.title || ""];
+    var em = (typeof S.headingEm === "number") ? S.headingEm : lines.length - 1;
+    lines.forEach(function (line, i) {
+      var sp = tag("span");
+      if (i === em) sp.appendChild(tag("em", "", line)); else sp.textContent = line;
+      h1.appendChild(sp);
+    });
+    if (S.lede) { var l = document.getElementById("site-lede"); l.textContent = S.lede; l.hidden = false; }
+  })();
+
+  // 吉祥物
+  (function () {
+    if (S.mascot === false || S.mascot === "none") return;
+    var wrap = document.getElementById("mascot-wrap");
+    var name = (typeof S.mascot === "string" && S.mascot) ? S.mascot : "mascot-graduate";
+    var svg = document.getElementById("mascot-svg");
+    if (name.charAt(0) === "<") svg.innerHTML = name;
+    else document.getElementById("mascot-use").setAttribute("href", "#" + name);
+    svg.setAttribute("aria-label", S.mascotAlt || "吉祥物");
+    if (S.bubble) { var b = document.getElementById("mascot-bubble"); b.textContent = S.bubble; b.hidden = false; }
+    wrap.hidden = false;
+  })();
+
+  // 科目卡
+  (function () {
+    var pt = document.getElementById("panel-title");
+    pt.textContent = S.panelTitle || "";
+    if (!S.panelTitle) pt.hidden = true;
+    var ul = document.getElementById("subjects");
+    var newTab = S.newTab !== false;
+    subs.forEach(function (s) {
+      var li = tag("li"), card = tag("div", "subject");
+      var tile = tag("div", "tile t-" + (s.tile || "blue"));
+      tile.appendChild(artSvg(s.art, "0 0 140 112"));
+      card.appendChild(tile);
+
+      var label = tag("div", "label label-two");
+      var head = tag("div", "head");
+      head.appendChild(tag("h3", "", s.name));
+      if (s.note) head.appendChild(tag("p", "", s.note));
+      if (s.exam) { var ex = tag("span", "exam"); ex.setAttribute("data-sub", s.id); head.appendChild(ex); }
+      label.appendChild(head);
+
+      var rows = tag("div", "rows");
+      (s.rows || []).forEach(function (row) {
+        var links = (row.links || []).filter(function (l) { return l && l.url; });
+        if (!links.length) return;
+        var box = tag("div", "links " + (row.style === "final" ? "final" : "mid"));
+        links.forEach(function (l) {
+          var a = tag("a", "", l.label + " ↗");
+          a.href = l.url;
+          if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
+          a.setAttribute("aria-label", "開啟" + s.name + l.label + "網站");
+          box.appendChild(a);
+        });
+        rows.appendChild(box);
+      });
+      label.appendChild(rows);
+      card.appendChild(label);
+      li.appendChild(card);
+      ul.appendChild(li);
+    });
+  })();
+
+  return { D: D, site: S, subs: subs, tag: tag };
+})();
+</script>
+
+<script>
+/* 考試倒數與自訂日期 */
 (function () {
-  var SUBS = [
-    { id: "pharm",   name: "藥理學 B1",     mid: "2026-10-28", fin: "2026-12-23" },
-    { id: "public",  name: "公衛",          mid: "2026-10-29", fin: "2026-12-31" },
-    { id: "path",    name: "病理學 C",      mid: "2026-10-30", fin: "2026-12-18" },
-    { id: "pathlab", name: "病理實 B",      mid: "2026-11-02", fin: "2026-12-21" },
-    { id: "micro",   name: "微免 B1",       mid: "2026-11-03", fin: "2027-01-05" },
-    { id: "od",      name: "牙體復形學",    mid: "2026-11-06", fin: "2026-12-18" },
-    { id: "odlab",   name: "牙體復形學實驗", mid: "",           fin: "" }
-  ];
-  var KEY = "cmud45-exam-dates";
+  var SUBS = HUB.subs.filter(function (s) { return s.exam; }).map(function (s) {
+    return { id: s.id, name: s.name, mid: (s.exam.mid || ""), fin: (s.exam.fin || "") };
+  });
+  var btn = document.getElementById("exam-edit");
+  if (!SUBS.length) return;
+  btn.hidden = false;
+
+  var KEY = HUB.site.storageKey || "study-hub-exam-dates";
+  var DOC = HUB.site.dbDoc || "examDates";
+  var tag = HUB.tag;
   var custom = read();
   var remote = null;
 
@@ -650,12 +642,6 @@ h1 em {
       else if (d === 0) el.appendChild(tag("span", "d soon", "就是今天"));
       else el.appendChild(tag("span", "", "已考完"));
     });
-  }
-  function tag(t, cls, text) {
-    var n = document.createElement(t);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
   }
 
   function open() {
@@ -728,11 +714,11 @@ h1 em {
     });
   }
 
-  document.getElementById("exam-edit").addEventListener("click", open);
+  btn.addEventListener("click", open);
   paint();
   setInterval(paint, 60 * 60 * 1000);
 
-  // 登入的人把自訂日期存進帳號，換裝置也接得上
+  // 登入的人把自訂日期存進帳號，換裝置也接得上；GitHub Pages 版沒有 window.claude，只會用 localStorage
   (async function () {
     if (!window.claude || !window.claude.use) return;
     try {
@@ -741,7 +727,7 @@ h1 em {
       if (!db || !user) return;
       var id = await user.id();
       if (!id) return;
-      var ref = db.collection("data/users/" + id).doc("examDates");
+      var ref = db.collection("data/users/" + id).doc(DOC);
       var snap = await ref.get();
       remote = ref;
       var saved = snap && snap.exists ? (snap.data() || {}).dates : null;
@@ -757,12 +743,47 @@ h1 em {
 })();
 </script>
 
+<script>
+/* 聯絡信箱：data.json 的 contact（可省），開闔方塊，放在教學面板上方 */
+(function(){
+  var C=HUB.D.contact; if(!C||!C.email) return;
+  if(C.title) document.getElementById('contact-title').textContent=C.title;
+  var a=document.getElementById('contact-mail');
+  a.textContent=C.email; a.href='mailto:'+C.email;
+  if(C.text){var t=document.getElementById('contact-text'); t.textContent=C.text; t.hidden=false;}
+  var sec=document.getElementById('contact'); sec.hidden=false;
+  if(C.title) sec.setAttribute('aria-label',C.title);
+})();
+</script>
 
 <script>
+/* 網頁製作教學：複製提示詞／下載模板，檔案來自 kitBase 底下的工具組 */
 (function(){
-  var KITS=['exam-quiz-site','interactive-review-site','image-id-drill-site'];
+  var H=HUB.D.howto; if(!H||!H.kits||!H.kits.length) return;
+  var BASE=H.kitBase||'kit/';
+  var KITS=H.kits.map(function(k){return k.id});
   var P={}, T={};      // 組好的提示詞、內嵌提示詞的模板
   var capP=(window.claude&&claude.use)?claude.use('downloads').catch(function(){return null}):Promise.resolve(null);
+
+  var sec=document.getElementById('howto'); sec.hidden=false;
+  if(H.title) document.getElementById('howto-title').textContent=H.title;
+  var ol=document.getElementById('howto-steps');
+  (H.steps||[]).forEach(function(s){var li=document.createElement('li');li.innerHTML=s;ol.appendChild(li)});
+  if(H.note) document.getElementById('howto-note').innerHTML=H.note;
+  var box=document.getElementById('kits');
+  H.kits.forEach(function(k){
+    var d=document.createElement('details'); d.className='kit'; d.setAttribute('data-kit',k.id);
+    d.innerHTML='<summary><span class="kit-title"></span><span class="kit-time" data-time="'+k.id+'">讀取中…</span><span class="kit-blurb"></span></summary>'
+      +'<div class="kit-body"><div class="kit-row">'
+      +'<button type="button" class="main" data-act="copyPrompt" data-k="'+k.id+'">複製提示詞</button>'
+      +'<button type="button" data-act="dlTpl" data-k="'+k.id+'">下載網站模板</button>'
+      +'<button type="button" data-act="copyTpl" data-k="'+k.id+'">複製模板</button>'
+      +'</div><p class="kit-chg" data-chg="'+k.id+'"></p>'
+      +'<pre class="kit-pre" data-pre="'+k.id+'">提示詞讀取中…</pre></div>';
+    d.querySelector('.kit-title').textContent=k.title||k.id;
+    d.querySelector('.kit-blurb').textContent=k.blurb||'';
+    box.appendChild(d);
+  });
 
   var toastEl=null, toastT=0;
   function toast(s,ms){
@@ -789,7 +810,7 @@ h1 em {
   }
   function load(k){
     if(P[k]) return Promise.resolve();
-    var b='kit/'+k+'/';
+    var b=BASE+k+'/';
     return Promise.all([txt(b+'references/prompt.md'),txt(b+'references/schema.md'),txt(b+'assets/template.html')]).then(function(r){
       var pr=r[0].split('{{SCHEMA}}').join(r[1].trim());
       var slot='/*PROMPT*/""/*/PROMPT*/';
@@ -800,7 +821,7 @@ h1 em {
     });
   }
 
-  fetch('kit/manifest.json').then(function(r){return r.json()}).then(function(m){
+  fetch(BASE+'manifest.json').then(function(r){return r.json()}).then(function(m){
     KITS.forEach(function(k){
       var x=(m.kits||{})[k]||{};
       var t=document.querySelector('[data-time="'+k+'"]'); if(t) t.textContent=x.updatedAt?('更新 '+x.updatedAt):'';
@@ -847,5 +868,3 @@ h1 em {
   });
 })();
 </script>
-
-</body></html>

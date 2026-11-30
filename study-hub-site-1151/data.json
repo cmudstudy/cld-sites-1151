@@ -1,15 +1,14 @@
 {
  "schema": "study-hub-site/1",
  "site": {
-  "title": "CMUD45考前小窩",
+  "title": "CMUD45考前小窩-1151",
   "heading": [
    "CMUD45",
-   "考前小窩"
+   "考前小窩-1151"
   ],
   "bubble": "考試加油！",
   "mascot": "mascot-graduate",
   "mascotAlt": "戴學士帽、拿著鉛筆的Q版牙齒",
-  "panelTitle": "1151",
   "storageKey": "cmud45-exam-dates",
   "dbDoc": "examDates",
   "newTab": true,
@@ -256,6 +255,11 @@
    ]
   }
  ],
+ "contact": {
+  "title": "聯絡信箱",
+  "email": "cumdstudy@gmail.com",
+  "text": "想增加的考古題或有改善建議可以來信"
+ },
  "howto": {
   "title": "網頁製作教學",
   "kitBase": "kit/",
