@@ -417,6 +417,7 @@ const SK=D.site.storageKey;const LS_KEY=SK+"-progress-v1",FAV_KEY=SK+"-fav-v1",P
 let P={},FAV={},X={},docRef=null,saving=false,pendingSave=false,saveTimer=null;
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+try{const ns=navigator.storage;if(ns&&ns.persist&&ns.persisted)ns.persisted().then(p=>p||ns.persist()).catch(()=>{});}catch(e){} /* 申請瀏覽器不要自動清掉本機進度（GitHub Pages 版與沒登入時靠 localStorage） */
 function lsWrite(){lsSet(LS_KEY,P);lsSet(FAV_KEY,FAV);lsSet(X_KEY,X);}
 function merge(a,b){const out={...a};for(const k in b){const x=out[k],y=b[k];if(!x||((y&&y.t)||0)>((x&&x.t)||0))out[k]=y;}return out;}
 async function initStore(){
