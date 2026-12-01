@@ -31,7 +31,7 @@
 | `pathlab-b-final-drill/` | 認圖片 | 病理實B-期末跑考 | CMU_病理實B期末跑考_1151_D45菜菜撈撈_v2.0 | 2026-12-01 | [開啟](https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E) |
 | `pathlab-b-mid-atlas/` | 認圖片 | 病理實B-期中玻片圖譜 | CMU病理實B期中玻片圖譜_牙醫系_1151 | 2026-11-07 | [開啟](https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB) |
 | `pathlab-b-mid-quiz/` | 刷題 | 病理實B-期中刷題 | CMU病理實B期中刷題_1151_D45菜菜撈撈_v1.0 | 2026-11-07 | [開啟](https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt) |
-| `ph-final-quiz/` | 刷題 | 公衛-期末刷題 | CMU_公衛期末刷題_1151_D45菜菜撈撈_v1.3 | 2026-11-27 | [開啟](https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj) |
+| `ph-final-quiz/` | 刷題 | 公衛-期末刷題 | CMU_公衛期末刷題_1151_D45菜菜撈撈_v2.0 | 2026-12-01 | [開啟](https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj) |
 | `ph-mid-quiz/` | 刷題 | 公衛-期中刷題 | CMU公衛期中刷題_1151_D45菜菜撈撈_v3.1 | 2026-11-07 | [開啟](https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T) |
 | `pharm-b1-final-quiz/` | 刷題 | 藥理學B1-期末刷題 | CMU_藥理學B1期末刷題_1151_D45菜菜撈撈_v2.0 | 2026-12-01 | [開啟](https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc) |
 | `pharm-b1-final-review/` | 複習 | 藥理學B1-期末複習 | CMU_藥理學B1期末複習_1151_D45菜菜撈撈_v2.0 | 2026-12-01 | [開啟](https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq) |
