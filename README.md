@@ -48,6 +48,17 @@
 
 2026-12-01 由 `mayshowgunsmore/cla-quiz-sites-backup`、`cla-review-sites-backup`、`cla-image-sites-backup` 三個舊備份 repo 連同 git 歷史合併而來，資料夾從中文名改成上表的英文短名（「原名」欄）。考前小窩的 Claude 版備份與 data.json 同日從 `cmudstudy/cld-study-site-skills` 的 `kaoqian-xiaowo/` 搬進 `study-hub-site-1151/`。三個舊 repo 與 `mayshowgunsmore.github.io` 已於 2026-12-01 刪除。
 
+## 小窩樣式（依節日更換）
+
+改樣式只動 `study-hub-site-1151/theme.css` 與 `data.json` 的 `site` 三個欄位，科目、連結、考試日期都不受影響；換完 Claude 版與 Pages 版一起重新 build。說「小窩換回原樣」或「小窩換成〈節日〉」就照下表換。
+
+| 樣式 | theme.css 來源（正本 `study-hub-site/assets/themes/`） | `mascot`／`mascotAlt` | `decor` |
+|---|---|---|---|
+| **原樣** | `xiaowo.css`（淺綠小窩原色） | `mascot-graduate`／戴學士帽、拿著鉛筆的Q版牙齒 | 不寫 |
+| 聖誕（2026-12-01 起使用中） | `christmas.css` | `mascot-santa`／戴聖誕帽的Q版牙齒 | `christmas` |
+
+原樣最後一版：commit `883121e`（main）、`aea01e2`（draft）。
+
 最後整理：2026-12-01
 
 「網站最後更新」是網站本體最後一次發布的日期（台灣時間）；每次備份網站時一併更新。
