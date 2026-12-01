@@ -442,6 +442,7 @@ let S={done:{},star:{},quiz:{},known:{},rec:{},tavg:{n:0,s:0},exam:"",mask:false
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(S,r);}catch(e){}
 if(!S.rec||typeof S.rec!=="object")S.rec={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}cloudSave();}
+try{const ns=navigator.storage;if(ns&&ns.persist&&ns.persisted)ns.persisted().then(p=>p||ns.persist()).catch(()=>{});}catch(e){} /* 申請瀏覽器不要自動清掉本機進度（GitHub Pages 版與沒登入時靠 localStorage） */
 let DB=null,UID=null,cT=null;
 function cloudSave(){if(!DB||!UID||!SD.site.dbDoc)return;clearTimeout(cT);cT=setTimeout(()=>{try{DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).set({s:JSON.parse(JSON.stringify(S)),at:Date.now()});}catch(e){}},700);}
 async function cloudInit(){try{if(!SD.site.dbDoc||!window.claude||!window.claude.use)return;const u=await window.claude.use("user");if(!u)return;UID=await u.id();if(!UID)return;DB=await window.claude.use("db");if(!DB)return;
