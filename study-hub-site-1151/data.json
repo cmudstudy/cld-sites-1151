@@ -7,11 +7,12 @@
    "考前小窩-1151"
   ],
   "bubble": "考試加油！",
-  "mascot": "mascot-graduate",
-  "mascotAlt": "戴學士帽、拿著鉛筆的Q版牙齒",
+  "mascot": "mascot-santa",
+  "mascotAlt": "戴聖誕帽的Q版牙齒",
   "storageKey": "cmud45-exam-dates",
   "dbDoc": "examDates",
   "newTab": true,
+  "decor": "christmas",
   "pagesBase": "../"
  },
  "subjects": [

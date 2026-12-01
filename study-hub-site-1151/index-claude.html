@@ -280,6 +280,39 @@ h1 em {
   .subject:hover { transform: none; }
 }
 
+/* 節慶裝飾（site.decor）：預設不顯示；"christmas"＝頂端燈串、飄雪、面板冬青 */
+.decor-lights, .decor-snow { display: none; }
+body.decor-christmas .room { padding-top: calc(clamp(24px, 4.5vw, 52px) + 26px); }
+body.decor-christmas .decor-lights {
+  display: block; position: absolute; left: 0; right: 0; top: env(safe-area-inset-top, 0px);
+  height: 44px; pointer-events: none; z-index: 1; overflow: hidden;
+}
+.decor-lights svg { display: block; width: 100%; height: 44px; }
+.decor-lights .wire { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; opacity: .55; }
+.decor-lights .cap { fill: var(--ink-soft); opacity: .7; }
+.decor-lights .bulb { animation: decor-twinkle 2.4s ease-in-out infinite; }
+@keyframes decor-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+body.decor-christmas .decor-snow {
+  display: block; position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+}
+.decor-snow i {
+  position: absolute; top: -12px; border-radius: 50%; background: var(--snow, #b4c6d8);
+  animation: decor-fall linear infinite; opacity: .85;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .decor-snow i { background: #f4f7fb; opacity: .55; } }
+:root[data-theme="dark"] .decor-snow i { background: #f4f7fb; opacity: .55; }
+@keyframes decor-fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
+body.decor-christmas .room { position: relative; z-index: 1; }
+.decor-holly { display: none; }
+body.decor-christmas .decor-holly {
+  display: block; position: absolute; top: -20px; left: 18px; width: 64px; height: 44px; pointer-events: none;
+}
+body.decor-christmas .room > .panel:first-of-type { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .decor-lights .bulb { animation: none; }
+  body.decor-christmas .decor-snow { display: none; }
+}
+
 /* 考試日期晶片與設定視窗 */
 .panel-head { justify-content: flex-start; }
 .exam-edit {
@@ -360,6 +393,14 @@ h1 em {
         <rect class="coral ln" x="124" y="56" width="12" height="8" rx="2"/>
       </g>
       <path class="ln nf" style="stroke:var(--green)" d="M11 58l3 7M4 66l7 3M18 48l-1 7"/>
+    </g>
+    <g id="mascot-santa">
+      <g transform="translate(16 18)"><use href="#tooth-body"/><use href="#tooth-eyes"/>
+        <path class="ln coral" d="M51 59Q60 73 69 59Z"/></g>
+      <path class="ln coral" d="M50 32Q60 6 94 8Q112 10 118 30L106 32Q100 20 92 20Q74 22 70 32Z"/>
+      <circle class="tooth ln" cx="120" cy="34" r="7"/>
+      <rect class="tooth ln" x="44" y="28" width="66" height="12" rx="6"/>
+      <path class="ln nf" style="stroke:var(--art-blue)" d="M12 52v12M6 58h12M8 54l8 8M16 54l-8 8M132 84v10M127 89h10"/>
     </g>
     <g id="mascot-wave">
       <g transform="translate(16 18)"><use href="#tooth-happy"/></g>
@@ -454,6 +495,8 @@ h1 em {
   </defs>
 </svg>
 
+<div class="decor-snow" id="decor-snow" aria-hidden="true"></div>
+<div class="decor-lights" id="decor-lights" aria-hidden="true"></div>
 <main class="room">
   <header>
     <div class="title">
@@ -467,6 +510,7 @@ h1 em {
   </header>
 
   <section class="panel" aria-label="網站連結">
+    <svg class="decor-holly" viewBox="0 0 64 44" aria-hidden="true"><path d="M30 26C22 10 8 14 2 8C6 18 2 24 6 30C12 26 20 32 30 26Z" fill="#2f7d4f" stroke="#1d4d31" stroke-width="1.5"/><path d="M34 26C42 10 56 14 62 8C58 18 62 24 58 30C52 26 44 32 34 26Z" fill="#3a8f5c" stroke="#1d4d31" stroke-width="1.5"/><circle cx="27" cy="30" r="5.5" fill="#c62b3f" stroke="#7d1424" stroke-width="1.2"/><circle cx="37" cy="30" r="5.5" fill="#d93a4d" stroke="#7d1424" stroke-width="1.2"/><circle cx="32" cy="37" r="5.5" fill="#c62b3f" stroke="#7d1424" stroke-width="1.2"/></svg>
     <div class="panel-head"><i></i><h2 id="panel-title"></h2><button type="button" id="exam-edit" class="exam-edit" hidden>改考試日期</button></div>
     <ul class="subjects" id="subjects"></ul>
   </section>
@@ -493,7 +537,7 @@ h1 em {
   </section>
 </main>
 
-<script id="site-data" type="application/json">{"schema":"study-hub-site/1","site":{"title":"CMUD45考前小窩-1151","heading":["CMUD45","考前小窩-1151"],"bubble":"考試加油！","mascot":"mascot-graduate","mascotAlt":"戴學士帽、拿著鉛筆的Q版牙齒","storageKey":"cmud45-exam-dates","dbDoc":"examDates","newTab":true,"pagesBase":"../","target":"claude"},"subjects":[{"id":"pharm","name":"藥理學 B1","tile":"blue","art":"art-capsule","exam":{"mid":"2026-10-28","fin":"2026-12-23"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc","pages":"pharm-b1-final-quiz/","url":"https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc"},{"label":"期末複習","claude":"https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq","pages":"pharm-b1-final-review/","url":"https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR","pages":"pharm-b1-mid-quiz/","url":"https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR"}]}]},{"id":"public","name":"公衛","tile":"yellow","art":"art-mask","exam":{"mid":"2026-10-29","fin":"2026-12-31"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj","pages":"ph-final-quiz/","url":"https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T","pages":"ph-mid-quiz/","url":"https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T"}]}]},{"id":"path","name":"病理學 C","tile":"rose","art":"art-magnifier","exam":{"mid":"2026-10-30","fin":"2026-12-18"},"rows":[{"style":"final","links":[{"label":"期末複習","claude":"https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny","pages":"path-c-final-review/","url":"https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN","pages":"path-c-mid-quiz/","url":"https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN"}]}]},{"id":"pathlab","name":"病理實 B","tile":"lilac","art":"art-microscope","exam":{"mid":"2026-11-02","fin":"2026-12-21"},"rows":[{"style":"final","links":[{"label":"期末跑考","claude":"https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E","pages":"pathlab-b-final-drill/","url":"https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt","pages":"pathlab-b-mid-quiz/","url":"https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt"},{"label":"期中圖譜","claude":"https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB","pages":"pathlab-b-mid-atlas/","url":"https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB"}]}]},{"id":"micro","name":"微免 B1","tile":"mint","art":"art-shield","exam":{"mid":"2026-11-03","fin":"2027-01-05"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd","pages":"micro-b1-final-quiz/","url":"https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd"},{"label":"期末複習","claude":"https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X","pages":"micro-b1-final-review/","url":"https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n","pages":"micro-b1-mid-quiz/","url":"https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n"}]}]},{"id":"od","name":"牙體復形學","tile":"peach","art":"art-mirror","exam":{"mid":"2026-11-06","fin":"2026-12-18"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW","pages":"od-final-quiz/","url":"https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW"},{"label":"期末複習","claude":"https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy","pages":"od-final-review/","url":"https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS","pages":"od-mid-quiz/","url":"https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS"},{"label":"期中複習","claude":"https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa","pages":"od-mid-review/","url":"https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa"}]}]},{"id":"odlab","name":"牙體復形學實驗","tile":"sky","art":"art-goggles","exam":{"mid":"","fin":""},"rows":[{"style":"mid","links":[{"label":"期中跑考","claude":"https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT","pages":"odlab-mid-drill/","url":"https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT"}]}]}],"contact":{"title":"聯絡信箱","email":"cmudstudy+hub1151@gmail.com","text":"想增加的考古題或有改善建議可以來信"},"howto":{"title":"網頁製作教學","kitBase":"kit/","steps":["選下面要做的網站種類，按\u003cb>「複製提示詞」\u003c/b>。","按\u003cb>「下載網站模板」\u003c/b>，檔名會帶種類名（例如 \u003cb>exam-quiz-site_template.html\u003c/b>），不用改名；下載沒反應就按\u003cb>「複製模板」\u003c/b>，貼到文字檔存成一樣的檔名。","在 Claude 開一個新對話，\u003cb>貼上提示詞\u003c/b>，附上\u003cb>剛下載的模板檔\u003c/b>和你自己的講義、考古題、共筆。","它會先一次問完需要的資訊（科目、考試、風格、標題區），回答後就會做好並發布成一個網址。"],"note":"需要能執行程式、上傳檔案的 Claude 環境（電腦版或網頁版）。每個提示詞標題旁是它最後更新的時間；提示詞與模板是同一組，請用同一個種類下的兩樣東西。","kits":[{"id":"exam-quiz-site","title":"刷題網站","blurb":"考古題逐選項詳解、非選題翻卡自評、錯題本、記憶曲線複習"},{"id":"interactive-review-site","title":"互動複習網站","blurb":"講義做成可讀的複習頁：白話說明、口訣、原圖、每節測驗"},{"id":"image-id-drill-site","title":"認圖片網站","blurb":"玻片、器械、標本的圖譜瀏覽與認圖練習"}]}}</script>
+<script id="site-data" type="application/json">{"schema":"study-hub-site/1","site":{"title":"CMUD45考前小窩-1151","heading":["CMUD45","考前小窩-1151"],"bubble":"考試加油！","mascot":"mascot-santa","mascotAlt":"戴聖誕帽的Q版牙齒","storageKey":"cmud45-exam-dates","dbDoc":"examDates","newTab":true,"decor":"christmas","pagesBase":"../","target":"claude"},"subjects":[{"id":"pharm","name":"藥理學 B1","tile":"blue","art":"art-capsule","exam":{"mid":"2026-10-28","fin":"2026-12-23"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc","pages":"pharm-b1-final-quiz/","url":"https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc"},{"label":"期末複習","claude":"https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq","pages":"pharm-b1-final-review/","url":"https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR","pages":"pharm-b1-mid-quiz/","url":"https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR"}]}]},{"id":"public","name":"公衛","tile":"yellow","art":"art-mask","exam":{"mid":"2026-10-29","fin":"2026-12-31"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj","pages":"ph-final-quiz/","url":"https://claude.ai/artifact/G1YSKwGonw7FiUEjD9nwGj"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T","pages":"ph-mid-quiz/","url":"https://claude.ai/artifact/Y91Tchz3b6aUKKLbrfPQ1T"}]}]},{"id":"path","name":"病理學 C","tile":"rose","art":"art-magnifier","exam":{"mid":"2026-10-30","fin":"2026-12-18"},"rows":[{"style":"final","links":[{"label":"期末複習","claude":"https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny","pages":"path-c-final-review/","url":"https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN","pages":"path-c-mid-quiz/","url":"https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN"}]}]},{"id":"pathlab","name":"病理實 B","tile":"lilac","art":"art-microscope","exam":{"mid":"2026-11-02","fin":"2026-12-21"},"rows":[{"style":"final","links":[{"label":"期末跑考","claude":"https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E","pages":"pathlab-b-final-drill/","url":"https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt","pages":"pathlab-b-mid-quiz/","url":"https://claude.ai/artifact/JPEKRyh9buVsoLztgnqFWt"},{"label":"期中圖譜","claude":"https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB","pages":"pathlab-b-mid-atlas/","url":"https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB"}]}]},{"id":"micro","name":"微免 B1","tile":"mint","art":"art-shield","exam":{"mid":"2026-11-03","fin":"2027-01-05"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd","pages":"micro-b1-final-quiz/","url":"https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd"},{"label":"期末複習","claude":"https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X","pages":"micro-b1-final-review/","url":"https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n","pages":"micro-b1-mid-quiz/","url":"https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n"}]}]},{"id":"od","name":"牙體復形學","tile":"peach","art":"art-mirror","exam":{"mid":"2026-11-06","fin":"2026-12-18"},"rows":[{"style":"final","links":[{"label":"期末刷題","claude":"https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW","pages":"od-final-quiz/","url":"https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW"},{"label":"期末複習","claude":"https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy","pages":"od-final-review/","url":"https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy"}]},{"style":"mid","links":[{"label":"期中刷題","claude":"https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS","pages":"od-mid-quiz/","url":"https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS"},{"label":"期中複習","claude":"https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa","pages":"od-mid-review/","url":"https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa"}]}]},{"id":"odlab","name":"牙體復形學實驗","tile":"sky","art":"art-goggles","exam":{"mid":"","fin":""},"rows":[{"style":"mid","links":[{"label":"期中跑考","claude":"https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT","pages":"odlab-mid-drill/","url":"https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT"}]}]}],"contact":{"title":"聯絡信箱","email":"cmudstudy+hub1151@gmail.com","text":"想增加的考古題或有改善建議可以來信"},"howto":{"title":"網頁製作教學","kitBase":"kit/","steps":["選下面要做的網站種類，按\u003cb>「複製提示詞」\u003c/b>。","按\u003cb>「下載網站模板」\u003c/b>，檔名會帶種類名（例如 \u003cb>exam-quiz-site_template.html\u003c/b>），不用改名；下載沒反應就按\u003cb>「複製模板」\u003c/b>，貼到文字檔存成一樣的檔名。","在 Claude 開一個新對話，\u003cb>貼上提示詞\u003c/b>，附上\u003cb>剛下載的模板檔\u003c/b>和你自己的講義、考古題、共筆。","它會先一次問完需要的資訊（科目、考試、風格、標題區），回答後就會做好並發布成一個網址。"],"note":"需要能執行程式、上傳檔案的 Claude 環境（電腦版或網頁版）。每個提示詞標題旁是它最後更新的時間；提示詞與模板是同一組，請用同一個種類下的兩樣東西。","kits":[{"id":"exam-quiz-site","title":"刷題網站","blurb":"考古題逐選項詳解、非選題翻卡自評、錯題本、記憶曲線複習"},{"id":"interactive-review-site","title":"互動複習網站","blurb":"講義做成可讀的複習頁：白話說明、口訣、原圖、每節測驗"},{"id":"image-id-drill-site","title":"認圖片網站","blurb":"玻片、器械、標本的圖譜瀏覽與認圖練習"}]}}</script>
 
 <script>
 /* 版面渲染：全部內容來自 site-data，模板不寫死任何科目或連結 */
@@ -529,6 +573,34 @@ window.HUB = (function () {
       h1.appendChild(sp);
     });
     if (S.lede) { var l = document.getElementById("site-lede"); l.textContent = S.lede; l.hidden = false; }
+  })();
+
+  // 節慶裝飾（site.decor）
+  (function () {
+    if (S.decor !== "christmas") return;
+    document.body.classList.add("decor-christmas");
+    var box = document.getElementById("decor-lights"), NS = "http://www.w3.org/2000/svg";
+    var cols = ["#e23b4e", "#f2c14e", "#2f9e63", "#4a90e2", "#f07f3c"];
+    function draw() {
+      var W = Math.max(320, box.clientWidth || window.innerWidth), gap = 58, n = Math.ceil(W / gap) + 1;
+      var d = "M0 6", s = '<svg viewBox="0 0 ' + W + ' 44" preserveAspectRatio="none">', b = "";
+      for (var i = 0; i < n; i++) {
+        var x0 = i * gap, x1 = x0 + gap, xm = x0 + gap / 2;
+        d += " Q" + xm + " 30 " + x1 + " 6";
+        var c = cols[i % cols.length];
+        b += '<rect class="cap" x="' + (xm - 3) + '" y="16" width="6" height="5" rx="1"/>' +
+             '<ellipse class="bulb" cx="' + xm + '" cy="28" rx="5.5" ry="8" fill="' + c + '" style="animation-delay:' + ((i * 0.37) % 2.4).toFixed(2) + 's"/>';
+      }
+      box.innerHTML = s + '<path class="wire" d="' + d + '"/>' + b + "</svg>";
+    }
+    draw();
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 150); });
+    var snow = document.getElementById("decor-snow"), html = "";
+    for (var k = 0; k < 28; k++) {
+      var sz = 3 + (k * 7 % 5), left = (k * 37) % 100, dur = 9 + (k * 13 % 9), del = -((k * 5.3) % dur);
+      html += '<i style="left:' + left + "%;width:" + sz + "px;height:" + sz + "px;animation-duration:" + dur + "s;animation-delay:" + del.toFixed(1) + "s;--dx:" + ((k % 2 ? 1 : -1) * (10 + k % 30)) + 'px"></i>';
+    }
+    snow.innerHTML = html;
   })();
 
   // 吉祥物
