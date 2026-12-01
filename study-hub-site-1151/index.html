@@ -613,6 +613,11 @@ window.HUB = (function () {
     try { localStorage.setItem(KEY, JSON.stringify(custom)); } catch (e) {}
     if (remote) remote.set({ dates: custom }).catch(function () {});
   }
+  // 申請瀏覽器不要自動清掉本機存的考試日期（GitHub Pages 版只靠 localStorage）
+  try {
+    var ns = navigator.storage;
+    if (ns && ns.persist && ns.persisted) ns.persisted().then(function (p) { return p || ns.persist(); }).catch(function () {});
+  } catch (e) {}
   function dateOf(s, which) {
     var c = custom[s.id] || {};
     var v = (which in c) ? c[which] : s[which];
