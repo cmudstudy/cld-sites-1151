@@ -9,16 +9,24 @@ SLOT = re.compile(r'/\*PROMPT\*/(.*?)/\*/PROMPT\*/', re.S)
 
 
 def parts(html):
-    base = re.search(r'<style id="base">(.*?)</style>', html, re.S).group(1)
-    code = re.search(r'<script id="app-code">(.*?)</script>', html, re.S).group(1)
+    b = re.search(r'<style id="base">(.*?)</style>', html, re.S)
+    c = re.search(r'<script id="app-code">(.*?)</script>', html, re.S)
+    if not (b and c):
+        return None
+    code = c.group(1)
     m = SLOT.search(code)
     prompt = json.loads(m.group(1)) if m else None
-    return base, SLOT.sub('/*PROMPT*//*/PROMPT*/', code), prompt
+    return b.group(1), SLOT.sub('/*PROMPT*//*/PROMPT*/', code), prompt
 
 
 s = io.open(page, encoding='utf-8').read()
 t = io.open(kit + '/assets/template.html', encoding='utf-8').read()
-pb, pc, pp = parts(s)
+got = parts(s)
+if got is None:
+    print('  這一頁不是用這套模板組裝的（舊模板或舊版網站，找不到 <style id="base"> 或 <script id="app-code">）')
+    print('❌ 舊模板，未對齊：要用工具組重新 build（舊版網站先照 SKILL.md 轉成 data.json）')
+    sys.exit(1)
+pb, pc, pp = got
 tb, tc, _ = parts(t)
 pr = io.open(kit + '/references/prompt.md', encoding='utf-8').read()
 sc = io.open(kit + '/references/schema.md', encoding='utf-8').read().strip()
