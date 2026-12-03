@@ -99,6 +99,11 @@
      "style": "final",
      "links": [
       {
+       "label": "期末刷題",
+       "claude": "https://claude.ai/artifact/Jeb8HCJxwF1ETXrbuHXXPD",
+       "pages": "path-c-final-quiz/"
+      },
+      {
        "label": "期末複習",
        "claude": "https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny",
        "pages": "path-c-final-review/"
