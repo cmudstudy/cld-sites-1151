@@ -4,6 +4,7 @@
 __THEME__
 </style>
 <style id="base">
+.fbcard{background:color-mix(in srgb,var(--blue) 13%,var(--surface));border:2px solid var(--blue);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.92rem;color:var(--ink);line-height:1.55}.fbcard h3{margin:0 0 4px;font-size:1rem;color:var(--blue)}.fbcard p{margin:0 0 6px}.fbcard.on{background:color-mix(in srgb,var(--green) 13%,var(--surface));border-color:var(--green)}.fbcard.on h3{color:var(--green)}.fbrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fbmsg{margin:8px 0 0;color:var(--green)}.fbmsg.bad{color:var(--red)}
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -350,6 +351,7 @@ body.noatlas .jump[data-act="jump"]{display:none}
 </style>
 </head><body>
 <script id="site-data" type="application/json">__DATA__</script>
+<script id="fb-config" type="application/json">null</script>
 <script id="app-code">
 (function(){
 "use strict";
@@ -444,12 +446,99 @@ if(!S.rec||typeof S.rec!=="object")S.rec={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}cloudSave();}
 try{const ns=navigator.storage;if(ns&&ns.persist&&ns.persisted)ns.persisted().then(p=>p||ns.persist()).catch(()=>{});}catch(e){} /* 申請瀏覽器不要自動清掉本機進度（GitHub Pages 版與沒登入時靠 localStorage） */
 let DB=null,UID=null,cT=null;
-function cloudSave(){if(!DB||!UID||!SD.site.dbDoc)return;clearTimeout(cT);cT=setTimeout(()=>{try{DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).set({s:JSON.parse(JSON.stringify(S)),at:Date.now()});}catch(e){}},700);}
-async function cloudInit(){try{if(!SD.site.dbDoc||!window.claude||!window.claude.use)return;const u=await window.claude.use("user");if(!u)return;UID=await u.id();if(!UID)return;DB=await window.claude.use("db");if(!DB)return;
-  const snap=await DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).get();if(!snap||!snap.exists)return;const r=(JSON.parse(JSON.stringify(snap.data()||{}))||{}).s||{};
+let fbQueued=false;
+function fbWrite(){if(!DB||!UID||!SD.site.dbDoc)return Promise.resolve();fbQueued=false;return Promise.resolve(DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).set({s:JSON.parse(JSON.stringify(S)),at:Date.now()})).then(()=>{if(DB&&DB.fb&&FB.err)fbSay("");}).catch(()=>{if(DB&&DB.fb)fbSay("雲端儲存失敗，進度先存在這台裝置，稍後會再試。",1);});}
+function cloudSave(){if(!DB||!UID||!SD.site.dbDoc)return;
+  if(DB.fb){fbQueued=true;if(!cT)cT=setTimeout(()=>{cT=null;fbWrite();},FB_THROTTLE);return;}
+  clearTimeout(cT);cT=setTimeout(()=>{try{fbWrite();}catch(e){}},700);}
+async function cloudInit(){try{if(!SD.site.dbDoc)return;if(!window.claude||!window.claude.use){fbInit();return;}const u=await window.claude.use("user");if(!u)return;UID=await u.id();if(!UID)return;DB=await window.claude.use("db");if(!DB)return;
+  const snap=await DB.doc("data/users/"+UID+"/"+SD.site.dbDoc).get();if(!snap||!snap.exists)return;cloudMerge(snap.data());if(!(route==="drill"&&D.run))render();}catch(e){}}
+function cloudMerge(raw){const r=(JSON.parse(JSON.stringify(raw||{}))||{}).s||{};
   ["done","star","quiz","known","rec"].forEach(k=>{S[k]=Object.assign({},r[k]||{},S[k]||{});});
   if(r.tavg&&(!S.tavg||(r.tavg.n||0)>(S.tavg.n||0)))S.tavg=r.tavg;if(!S.exam&&r.exam)S.exam=r.exam;
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(!(route==="drill"&&D.run))render();}catch(e){}}
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+/* ---------- 雲端同步（GitHub Pages 版）：Google 登入 → Firebase Firestore users/{uid}/sites/{dbDoc} ----------
+   三層：Claude 版用 Claude db（cloudInit）；網頁版有 fb-config 就用 Google 登入存 Firebase；都沒有就只存瀏覽器。
+   兩邊紀錄不互通。fb-config 由 build.py 填入，模板本身是 null（公開版、下載的模板、離線版都不帶設定）。
+   Firebase 時 DB 換成同介面的包裝（doc().get()／set()），存檔沿用 cloudSave，但最多每 20 秒寫一次、切走頁面時補存。 */
+const FB_CFG=(()=>{try{const e=document.getElementById("fb-config");const c=e?JSON.parse(e.textContent):null;return c&&c.apiKey&&c.projectId?c:null;}catch(e){return null;}})();
+const FB_VER="10.14.1",FB_UID_KEY=KEY+"-fbuid-v1",FB_THROTTLE=20000;
+const FB={on:false,ready:false,loadErr:false,user:null,busy:false,msg:"",err:false,mods:null,auth:null,db:null};
+const INAPP=/Line\/|Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|KAKAOTALK/i.test(navigator.userAgent||"");
+function fbEsc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function fbSay(m,err){FB.msg=m||"";FB.err=!!err;fbPaint();}
+function fbInner(){
+  let h="";
+  if(FB.loadErr) h+=`<h3>☁️ 雲端同步</h3><p>雲端同步載入失敗（可能是網路不穩或瀏覽器擋住），進度先存在這台裝置。重新整理頁面可以再試一次。</p>`;
+  else if(!FB.ready) h+=`<h3>☁️ 雲端同步</h3><p>載入中…</p>`;
+  else if(FB.user){const n=FB.user.email||FB.user.displayName||"Google 帳號";
+    h+=`<h3>☁️ 雲端同步中</h3><p>已用 <b>${fbEsc(n)}</b> 登入，錯題、收藏與練習紀錄會自動存到雲端；換手機或電腦時，打開這個網站、用同一個帳號登入就能接著讀。</p>
+    <div class="fbrow"><button type="button" class="pill" data-fb="out">登出</button><button type="button" class="pill" data-fb="clear">清除雲端紀錄</button></div>`;}
+  else{h+=`<h3>☁️ 登入 Google，錯題本跨裝置同步</h3><p>登入後錯題、收藏與練習紀錄會自動存到雲端，換手機或電腦用同一個帳號登入就能接著讀；登入前在這台裝置的紀錄會一起併進去。不登入也能用，進度只存在這台裝置。</p>
+    ${INAPP?`<p class="fbmsg bad">現在是在 App 內建的瀏覽器裡（例如 LINE、Instagram），Google 不允許在這裡登入：請從右上角選單選「用瀏覽器開啟」，改用 Safari 或 Chrome。</p>`:""}
+    <div class="fbrow"><button type="button" class="pill primary" data-fb="in"${FB.busy?" disabled":""}>${FB.busy?"登入中…":"用 Google 登入"}</button></div>`;}
+  if(FB.msg)h+=`<p class="fbmsg${FB.err?" bad":""}">${FB.msg}</p>`;
+  return h;}
+function fbBox(){if(!FB.on)return "";return `<div class="fbcard${FB.user?" on":""}" data-fbbox>${fbInner()}</div>`;}
+function fbPaint(){document.querySelectorAll("[data-fbbox]").forEach(b=>{b.innerHTML=fbInner();b.classList.toggle("on",!!FB.user);});}
+async function fbInit(){
+  if(!FB_CFG||OFFLINE||!/^https?:$/.test(location.protocol))return;
+  FB.on=true;if(!(route==="drill"&&D.run))render();
+  try{
+    const b="https://www.gstatic.com/firebasejs/"+FB_VER+"/";
+    const [app,auth,fs]=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-auth.js"),import(b+"firebase-firestore.js")]);
+    FB.mods={app,auth,fs};
+    const a=app.initializeApp(FB_CFG);
+    FB.auth=auth.getAuth(a);FB.db=fs.getFirestore(a);
+    FB.ready=true;fbPaint();
+    auth.onAuthStateChanged(FB.auth,u=>{fbUser(u);});
+  }catch(e){FB.loadErr=true;fbPaint();}
+}
+async function fbUser(u){
+  FB.user=u||null;
+  if(!u){if(DB&&DB.fb){DB=null;UID=null;}if(!(route==="drill"&&D.run))render();return;}
+  const fs=FB.mods.fs,ref=fs.doc(FB.db,"users",u.uid,"sites",String(SD.site.dbDoc));
+  try{
+    fbSay("同步中…");
+    const snap=await fs.getDoc(ref);
+    const prev=(()=>{try{return JSON.parse(localStorage.getItem(FB_UID_KEY)||"null")}catch(e){return null}})();
+    if(prev&&prev!==u.uid){S=Object.assign({done:{},star:{},quiz:{},known:{},rec:{},tavg:{n:0,s:0},exam:""},{mask:S.mask});}  /* 這台裝置上次登入的是別的帳號：不把那個人的紀錄併進來 */
+    try{localStorage.setItem(FB_UID_KEY,JSON.stringify(u.uid))}catch(e){}
+    DB={fb:true,doc:()=>({get:async()=>{const s=await fs.getDoc(ref);return {exists:s.exists(),data:()=>s.data()}},set:o=>fs.setDoc(ref,JSON.parse(JSON.stringify(o))),del:()=>fs.deleteDoc(ref)})};
+    UID=u.uid;
+    const d=(snap.exists()&&snap.data())||null;
+    if(d)cloudMerge(d);
+    fbSay("");
+    save();fbFlush();
+    if(!(route==="drill"&&D.run))render();
+  }catch(e){if(DB&&DB.fb){DB=null;UID=null;}const c=(e&&e.code)||"";
+    fbSay(c==="permission-denied"?"雲端拒絕讀取（權限設定有問題），進度先存在這台裝置。":"讀取雲端紀錄失敗，進度先存在這台裝置。重新整理頁面可以再試一次。",1);}
+}
+async function fbLogin(){
+  if(!FB.ready||FB.busy)return;
+  const A=FB.mods.auth,p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  FB.busy=true;fbSay("");
+  try{await A.signInWithPopup(FB.auth,p);}
+  catch(e){const c=(e&&e.code)||"";
+    if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"||c==="auth/user-cancelled")fbSay("已取消登入。");
+    else if(c==="auth/popup-blocked")fbSay("登入視窗被瀏覽器擋住了：請允許這個網站開啟彈出式視窗，再按一次「用 Google 登入」。",1);
+    else if(c==="auth/unauthorized-domain")fbSay("這個網址還沒加入雲端的授權網域，暫時無法登入。",1);
+    else if(c==="auth/network-request-failed")fbSay("網路連線失敗，請稍後再試。",1);
+    else fbSay("登入失敗（"+fbEsc(c||"未知錯誤")+"）。如果是在 LINE、Instagram 等 App 裡打開的，請改用 Safari 或 Chrome。",1);}
+  FB.busy=false;fbPaint();}
+async function fbFlush(){if(fbQueued){clearTimeout(cT);cT=null;fbQueued=false;try{await fbWrite();}catch(e){}}}
+async function fbLogout(){await fbFlush();try{await FB.mods.auth.signOut(FB.auth);fbSay("已登出。這台裝置上的進度還在，之後只存在這台裝置。");}catch(e){fbSay("登出失敗，請稍後再試。",1);}}
+async function fbClear(){
+  if(!confirm("清除雲端紀錄？\n\n會刪掉雲端上這個網站的紀錄，然後登出，刪了不能復原（需要的話先用「進度備份」下載一份）。這台裝置上的進度不受影響。其他還登入著的手機或電腦，之後使用時會把它們自己的進度再存上去，要完全清乾淨請在那些裝置也登出。"))return;
+  const r=DB;if(!r||!r.fb)return;
+  clearTimeout(cT);cT=null;fbQueued=false;DB=null;UID=null;
+  try{await r.doc().del();await FB.mods.auth.signOut(FB.auth);fbSay("已清除雲端紀錄並登出。這台裝置上的進度還在。");}
+  catch(e){DB=r;UID=FB.user&&FB.user.uid;fbSay("清除失敗，請稍後再試。",1);}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fb]");if(!b)return;e.preventDefault();
+  const a=b.dataset.fb;if(a==="in")fbLogin();else if(a==="out")fbLogout();else if(a==="clear")fbClear();});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")fbFlush();});
+window.addEventListener("pagehide",()=>{fbFlush();});
+
 const PG_SITE=KEY,PG_BTN={p:"pill primary",s:"pill"};
 const PG_MERGE="兩邊的紀錄都留下，同一張圖取較新的那次作答（記憶曲線排程跟著它），完成標記與收藏兩邊加起來；網站上沒設考試日期時才用檔案裡的。";
 function progGet(){const o=pgClone(S);delete o.mask;return o;}
@@ -595,6 +684,7 @@ function home(){
       <details><summary>怎麼用</summary><div class="body"><ul>${(SD.howto||[]).map(x=>`<li>${fillN(x)}</li>`).join("")}</ul></div></details>
     </div>
   </section>
+  ${fbBox()}
   <section class="duo">
     <div class="card stat"><div class="lab">距離跑考${custom?"（自訂日期）":""}</div><div class="num"><span id="cdnum">${cdText()}</span><span style="font-size:1rem"> ${cdUnit()}</span></div>
       <div class="sub mono">${esc(examDate().replace(/-/g,"/"))}</div>
@@ -846,6 +936,7 @@ function bookEntry(){const nW=wrongSet().length,nS=starSet().length;
   return `<section class="card tape" id="books">
     <div class="wb-entry"><div><h3>錯題本</h3><small class="muted">列出答錯過的${LBL.item}，可勾選輸出或練習</small></div><b>${nW}</b></div>
     <div class="two"><button class="pill" data-act="go" data-r="wrongbook">查看錯題本</button><button class="pill" data-act="go" data-r="starbook">⭐ 收藏本 ${nS}</button></div>
+    ${fbBox()}
     <details class="info"><summary>使用說明：輸出錯題</summary><ol class="howto">
       <li><b>單題輸出</b>：看完答案並按下答對或答錯後，按「輸出這題」；總檢討每一題下方也有。</li>
       <li><b>整輪輸出</b>：一輪結束後，在總檢討按「輸出這輪錯題」。</li>
