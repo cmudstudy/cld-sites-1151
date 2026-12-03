@@ -1,5 +1,5 @@
 {"schema":"interactive-review-site/1",
- "site":{"pageTitle":"學校_病理學期末複習_1151_作者_v1.0","name":"學校_病理學期末複習_1151_作者","version":"v1.0","title":"病理 期末複習","sub":"1151 ・ 作者 ・ v1.0","h1":"病理學期末複習","heroLine":"　1151 學年・醫學系　範圍：共筆 n01","examName":"期末考","examDefault":"2026-12-20","storageKey":"example-patho-fin","dbDoc":"progress","chapterHeading":"章節","foot":"本站為個人複習整理。"},
+ "site":{"pageTitle":"學校_病理學期末複習_1151_作者_v1.0","name":"學校_病理學期末複習_1151_作者","version":"v1.0","title":"病理 期末複習","sub":"1151 ・ 作者 ・ v1.0","h1":"病理學期末複習","heroLine":"　1151 學年・醫學系　範圍：共筆 n01","examName":"期末考","examDefault":"2026-12-20","storageKey":"example-patho-fin-1151","dbDoc":"pathofinrv1151","chapterHeading":"章節","foot":"本站為個人複習整理。"},
  "info":[{"h":"範圍","t":"共筆 n01，共 {chapters} 份 {secs} 節。"},{"h":"本節測驗","t":"{quizSecs} 節、{qTotal} 題（其中自編 {qSelf} 題）。"},{"h":"自編內容","t":"白話說、中文註解（{gloss} 個）、口訣（{mn} 則）、示意圖（{diag} 張）、互動圖（{wg} 組）都是本站另外整理，<b>沒有經過老師審閱</b>。"}],
  "howto":["考試倒數可按<b>修改日期</b>改成實際考試日，按「恢復預設」回到 {examDefaultMD}。","該節測驗<b>全部作答完</b>才能按<b>標記完成</b>。","右上角的<b>遮重點</b>會蓋住關鍵字、口訣解答與示意圖答案。"],
  "keyTip":"","sprint":{"hotLead":"來源：近年期末卷。","fixLead":"共筆與講義不一致之處，不直接改掉共筆內容。"},
