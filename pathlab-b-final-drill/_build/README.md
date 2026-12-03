@@ -28,7 +28,7 @@ json.dump(d, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, inden
 ```
 
 ## 永遠不可改
-- `site.storageKey` = `cmu-patho-lab-b-final-v1`、`site.dbDoc` = `progress`
+- `site.storageKey` = `pathlab-b-final-drill-1151`、`site.dbDoc` = `pathlab-b-final-drill-1151`（2026-12-03 v2.2 起；原為 `cmu-patho-lab-b-final-v1`／`progress`，使用者同意舊進度不接）
 - 題目 id：`<章前綴><兩位數>`，章前綴 `cv` 心血管、`hm` 造血、`rp` 呼吸、`ur` 腎泌尿、`gi` 胃腸肝膽、`gb` 生殖乳房。id 就是作答紀錄的 key，要加題只能往後加新 id；拿掉的題目只能不顯示，id 不可重用。
 - 已拿掉不用的 id：cv19、cv20、cv22、cv23、ur21、ur27（標註遮不乾淨）、cv24（D43 的陳舊性心肌梗塞和 D44 衝突）。
 
