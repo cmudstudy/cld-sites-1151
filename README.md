@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|
 | `anat-b-all-quiz/` | 刷題 | 大體解剖學B-全範圍刷題 | CMU_大體解剖學B全範圍刷題_1151_D45菜菜撈撈_v2.1 | 2026-12-01 | [開啟](https://claude.ai/artifact/K7JS2fhP2FMixgLPGw7xFt) |
 | `anat-b-all-review/` | 複習 | 大體解剖學B-全範圍複習 | CMU_大體解剖學B全範圍複習_1151_D45菜菜撈撈_v2.1 | 2026-12-01 | [開啟](https://claude.ai/artifact/8FC1G7wgnNL2CMzXQtDvSw) |
-| `micro-b1-final-quiz/` | 刷題 | 微免B1-期末刷題 | CMU_微免B1期末刷題_1151_D45菜菜撈撈_v2.1 | 2026-12-01 | [開啟](https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd) |
+| `micro-b1-final-quiz/` | 刷題 | 微免B1-期末刷題 | CMU_微免B1期末刷題_1151_D45菜菜撈撈_v2.2 | 2026-12-03 | [開啟](https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd) |
 | `micro-b1-final-review/` | 複習 | 微免B1-期末複習 | CMU_微免B1期末複習_1151_D45菜菜撈撈_v2.1 | 2026-12-01 | [開啟](https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X) |
 | `micro-b1-mid-quiz/` | 刷題 | 微免B1-期中刷題 | CMU微免B1期中刷題_1151_D45菜菜撈撈_v1.2 | 2026-11-07 | [開啟](https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n) |
 | `od-final-quiz/` | 刷題 | 牙體復形學-期末刷題 | CMU_OD期末刷題_1151_D45菜菜撈撈_v2.1 | 2026-12-01 | [開啟](https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW) |
@@ -59,6 +59,6 @@
 
 原樣最後一版：commit `883121e`（main）、`aea01e2`（draft）。
 
-最後整理：2026-12-01
+最後整理：2026-12-03
 
 「網站最後更新」是網站本體最後一次發布的日期（台灣時間）；每次備份網站時一併更新。
