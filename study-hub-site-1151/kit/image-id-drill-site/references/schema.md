@@ -22,7 +22,7 @@
 | band | 可省。最多兩段文字的陣列，標籤帶左右兩段：`["學校・科目・系級・學期・by 作者","範圍"]`，空著的項目省略 |
 | heroLine | 大標下一行說明，可用 `{items}`、`{groups}`、`{mn}`、`{diag}`、`{cmp}`、`{chapters}` |
 | examDefault | **必填**。預設考試日 `YYYY-MM-DD` |
-| storageKey / dbDoc | **必填**。存檔名稱（英數小寫加連字號，例 `school-patho-lab-mid-v1`、`progress`）。**發布後永遠不可改** |
+| storageKey / dbDoc | **必填**。存檔名稱（英數小寫加連字號，**結尾加學期代號**，例 `school-patho-lab-mid-1152`、`patholabmid1152`；網頁版所有學期共用同一個網域，不帶學期會和別學期的同名網站接在一起）。**發布後永遠不可改** |
 
 ### features（開工前問答的結果）
 `{"atlas":true,"drill":true,"modes":["choice","flash"]}`

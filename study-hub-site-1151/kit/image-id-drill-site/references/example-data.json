@@ -1,5 +1,5 @@
 {"schema":"image-id-drill-site/1",
- "site":{"pageTitle":"學校_病理實驗期中跑考_1151_作者_v1.0","h1":"病理實驗期中跑考","topTitle":"病理實驗跑考","version":"v1.0","band":["學校・病理學實驗・醫學系・1151・by 作者","講義第 2 講"],"heroLine":"看玻片認診斷：{items} 張玻片，照講義整理。","examDefault":"2026-11-30","storageKey":"example-patho-lab-mid-v1","dbDoc":"progress"},
+ "site":{"pageTitle":"學校_病理實驗期中跑考_1151_作者_v1.0","h1":"病理實驗期中跑考","topTitle":"病理實驗跑考","version":"v1.0","band":["學校・病理學實驗・醫學系・1151・by 作者","講義第 2 講"],"heroLine":"看玻片認診斷：{items} 張玻片，照講義整理。","examDefault":"2026-11-30","storageKey":"example-patho-lab-mid-1151","dbDoc":"patholabmid1151"},
  "features":{"atlas":true,"drill":true,"modes":["choice","flash"]},
  "labels":{"item":"玻片","f":"看片重點","c":"鑑別","group":"組合","source":"講義","nameOrder":"zh","question":"這張玻片的診斷是什麼？","searchHint":"輸入英文或中文，例如 granuloma"},
  "info":["範圍：講義第 2 講，共 {items} 張玻片。","作答前的圖遮掉了講義上的文字標註與箭頭，答完會換回原圖。","選擇題的干擾選項與詳解是自編的，沒有老師審閱。"],

@@ -21,6 +21,12 @@ for k in ('pageTitle','name','version','title','sub','h1','examName','examDefaul
     if k not in S: E.append('site 缺少 '+k)
 if not re.match(r'^\d{4}-\d{2}-\d{2}$',str(S.get('examDefault',''))): E.append('site.examDefault 要寫成 YYYY-MM-DD')
 if 'storageKey' in S and not re.match(r'^[a-z0-9-]+$',str(S['storageKey'])): W.append('site.storageKey 建議只用英數小寫與連字號（已發布的網站不要改）')
+for _k in ('storageKey','dbDoc'):  # 學期代號：GitHub Pages 版所有學期共用同一個網域與雲端，存檔名稱不帶學期會和別學期同名網站的紀錄混在一起
+    if _k in S and not re.search(r'\d{4}$',str(S[_k])): W.append(f'site.{_k} 結尾要加學期代號（例 …-1152、…1161）；已發布的網站不要改')
+_sem=sorted({m for v in S.values() if isinstance(v,str) for m in re.findall(r'_(\d{4})_',v)})
+if len(_sem)==1:
+    for _k in ('storageKey','dbDoc'):
+        if _k in S and re.search(r'\d{4}$',str(S[_k])) and not str(S[_k]).endswith(_sem[0]): W.append(f'site.{_k} 結尾的學期代號和網站名稱的 {_sem[0]} 不一樣')
 TABS=('home','key','sprint','cmp','num','mn','wrong','fav')
 if 'tabs' in S:
     if not isinstance(S['tabs'],list): E.append('site.tabs 要是陣列')
