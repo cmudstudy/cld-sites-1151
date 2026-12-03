@@ -173,6 +173,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .xbox{display:flex;flex-direction:column;gap:6px}
 .xbox textarea{width:100%;min-height:180px;resize:vertical;font-family:var(--body);font-size:.85rem;line-height:1.6;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--label);background:var(--label-soft);color:var(--ink)}
 .wb-entry{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fbcard{background:var(--eosin-soft);border:2px solid var(--eosin);border-radius:12px;padding:12px 14px;font-size:.92rem;color:var(--ink)}.fbcard h3{margin:0 0 4px;font-size:1rem;color:var(--hema)}.fbcard p{margin:0 0 6px;line-height:1.55}.fbcard .pgrow{margin-top:6px}.fbcard .xbtn{font-size:.95rem;padding:9px 16px}.fbcard.on{background:var(--good-soft);border-color:var(--good)}.fbcard.on h3{color:var(--good)}.fbcard .pgmsg{margin-top:6px}
 .wb-entry b{font-family:var(--mono);font-size:1.4rem;color:var(--bad)}
 .wrap.s-wrongs{max-width:980px}
 .wtable{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -463,21 +464,20 @@ const FB_VER="10.14.1",FB_UID_KEY=SK+"-fbuid-v1";
 const FB={on:false,ready:false,loadErr:false,user:null,busy:false,open:false,msg:"",err:false,mods:null,auth:null,db:null};
 const INAPP=/Line\/|Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|KAKAOTALK/i.test(navigator.userAgent||"");
 function fbSay(m,err){FB.msg=m||"";FB.err=!!err;fbPaint();}
-function fbSum(){return "雲端同步（Google 登入）"+(FB.user?"・已登入":"");}
 function fbInner(){
   let h="";
-  if(FB.loadErr) h+=`<p>雲端同步載入失敗（可能是網路不穩或瀏覽器擋住），進度先存在這台裝置。重新整理頁面可以再試一次。</p>`;
-  else if(!FB.ready) h+=`<p>載入中…</p>`;
+  if(FB.loadErr) h+=`<h3>☁️ 雲端同步</h3><p>雲端同步載入失敗（可能是網路不穩或瀏覽器擋住），進度先存在這台裝置。重新整理頁面可以再試一次。</p>`;
+  else if(!FB.ready) h+=`<h3>☁️ 雲端同步</h3><p>載入中…</p>`;
   else if(FB.user){const n=FB.user.email||FB.user.displayName||"Google 帳號";
-    h+=`<p>已用 <b>${esc(n)}</b> 登入。作答紀錄、收藏與考試日期會自動存到雲端；換手機或電腦時，打開這個網站、用同一個帳號登入就能接著寫。</p>
+    h+=`<h3>☁️ 雲端同步中</h3><p>已用 <b>${esc(n)}</b> 登入，錯題、收藏與作答紀錄會自動存到雲端；換手機或電腦時，打開這個網站、用同一個帳號登入就能接著寫。</p>
     <div class="pgrow"><button type="button" class="ghost" data-fb="out">登出</button><button type="button" class="ghost" data-fb="clear">清除雲端紀錄</button></div>`;}
-  else{h+=`<p>用 Google 帳號登入後，作答紀錄、收藏與考試日期會自動存到雲端，換手機或電腦用同一個帳號登入就能接著寫。登入前在這台裝置寫的紀錄會一起併進去。不登入也能用，進度只存在這台裝置的瀏覽器。</p>
+  else{h+=`<h3>☁️ 登入 Google，錯題本跨裝置同步</h3><p>登入後錯題、收藏與作答紀錄會自動存到雲端，換手機或電腦用同一個帳號登入就能接著寫；登入前在這台裝置寫的紀錄會一起併進去。不登入也能用，進度只存在這台裝置。</p>
     ${INAPP?`<p class="pgmsg bad">現在是在 App 內建的瀏覽器裡（例如 LINE、Instagram），Google 不允許在這裡登入：請從右上角選單選「用瀏覽器開啟」，改用 Safari 或 Chrome。</p>`:""}
     <div class="pgrow"><button type="button" class="xbtn" data-fb="in"${FB.busy?" disabled":""}>${FB.busy?"登入中…":"用 Google 登入"}</button></div>`;}
   if(FB.msg)h+=`<p class="pgmsg${FB.err?" bad":""}">${FB.msg}</p>`;
   return h;}
-function fbBox(){if(!FB.on)return "";return `<details class="info" id="fbDet"${FB.open?" open":""}><summary id="fbSum">${fbSum()}</summary><div class="muted infotxt" id="fbBody">${fbInner()}</div></details>`;}
-function fbPaint(){const b=document.getElementById("fbBody");if(b)b.innerHTML=fbInner();const s=document.getElementById("fbSum");if(s)s.textContent=fbSum();}
+function fbBox(){if(!FB.on)return "";return `<div class="fbcard${FB.user?" on":""}" id="fbBody">${fbInner()}</div>`;}
+function fbPaint(){const b=document.getElementById("fbBody");if(b){b.innerHTML=fbInner();b.classList.toggle("on",!!FB.user);}}
 async function fbInit(){
   if(!FB_CFG||OFFLINE||!/^https?:$/.test(location.protocol))return;
   FB.on=true;render(true);
@@ -493,7 +493,7 @@ async function fbInit(){
 }
 async function fbUser(u){
   FB.user=u||null;
-  if(!u){if(docRef&&docRef.fb)docRef=null;fbPaint();return;}
+  if(!u){if(docRef&&docRef.fb)docRef=null;render(true);return;}
   const fs=FB.mods.fs,ref=fs.doc(FB.db,"users",u.uid,"sites",D.site.dbDoc);
   try{
     fbSay("同步中…");
@@ -539,7 +539,7 @@ async function fbClear(){FB.open=true;if(!(await fbAsk()))return;
   catch(e){docRef=r;fbSay("清除失敗，請稍後再試。",1);}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fb]");if(!b)return;
   const a=b.dataset.fb;if(a==="in")fbLogin();else if(a==="out")fbLogout();else if(a==="clear")fbClear();});
-document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="fbDet")FB.open=e.target.open;},true);
+
 
 const PG_SITE=SK,PG_BTN={p:"xbtn",s:"ghost"};
 const PG_MERGE="兩邊的紀錄都留下，同一題取較新的那次作答（記憶曲線排程跟著它），收藏兩邊加起來，考試日期取較新改的那次。";
@@ -727,7 +727,6 @@ function setupHTML(){
       ${D.site.deco==="pill"?`<div class="pill" aria-hidden="true"><i></i><i></i></div>`:D.site.deco==="tissue"?`<div class="tissue" aria-hidden="true"></div>`:""}
       <div class="infos">
         <details class="info"><summary>${OFFLINE?"離線版（目前使用中）":"下載離線版"}</summary><div class="muted infotxt"><p>${offlineNote()}</p>${OFFLINE?"":`<div class="row"><button class="xbtn" id="dlOff">下載離線版</button></div>`}</div></details>
-        ${fbBox()}
         <details class="info" id="pgDet"><summary>進度備份（下載／上傳）</summary><div class="muted infotxt" id="pgBody">${progBoxInner()}</div></details>
         <details class="info lede-box"><summary>網頁提示詞</summary><div class="promptbox"><div class="row"><button class="xbtn" id="copyPrompt">複製提示詞</button><button id="dlTpl">下載網站模板</button><button class="ghost" id="copyTpl">複製模板</button></div><small class="muted">通用版，任何科目都能用：複製提示詞並下載網站模板，連同你的講義、考古題交給 Claude。下載沒反應時改按「複製模板」，貼到文字檔存成 template.html。</small><pre class="promptpre" id="promptText">${esc(PROMPT)}</pre></div></details>
       <details class="info"><summary>網頁說明</summary><div class="muted infotxt">
@@ -751,11 +750,12 @@ function setupHTML(){
             <div class="mini"><b style="color:var(--eosin)">${fav}</b><span>收藏</span></div>
           </div>
         </div>
-        <small class="muted">${docRef?"作答紀錄和收藏存在你自己的帳號，別人來刷題看不到也改不到你的進度。":"作答紀錄和收藏存在這個瀏覽器；登入 claude.ai 開啟會改存到你自己的帳號。每個人的進度各自獨立。"}</small>
+        <small class="muted">${docRef&&docRef.fb?"作答紀錄和收藏存在你的 Google 帳號（雲端），別人來刷題看不到也改不到你的進度。":docRef?"作答紀錄和收藏存在你自己的帳號，別人來刷題看不到也改不到你的進度。":FB.on?"作答紀錄和收藏存在這個瀏覽器；在下方錯題本區用 Google 登入，就會改存到雲端、換裝置也能接著寫。每個人的進度各自獨立。":"作答紀錄和收藏存在這個瀏覽器；登入 claude.ai 開啟會改存到你自己的帳號。每個人的進度各自獨立。"}</small>
       </section>
       <section class="card">
         <div class="wb-entry"><div><h2>錯題本</h2><small class="muted">表格列出答錯過的題目，可勾選輸出</small></div><b>${QS.filter(q=>wrongTimes(q.id)>0).length}</b></div>
         <div class="wbtns"><button id="openWrongs">查看錯題本</button><button id="openFavs">⭐ 收藏本 ${fav}</button></div>
+        ${fbBox()}
         <details class="info"><summary>使用說明：輸出錯題</summary><div class="muted infotxt">
           <p><b>單題輸出：</b>每題作答後（以及總檢討的每一題）按黃色「輸出這題」，題目、選項、答案和逐選項詳解會自動複製，並展開文字框可再複製。</p>
           <p><b>整輪輸出：</b>寫完一輪在總檢討按「輸出這輪錯題」，一次複製這輪所有錯題。</p>
