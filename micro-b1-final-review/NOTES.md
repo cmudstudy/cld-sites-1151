@@ -7,8 +7,8 @@
 2026-11-14 曾誤建第二個網站，已合併回本站並刪除。要改網站一律發布到上面的 slug，不要新建。
 
 ## 絕對不能改（改了所有人的進度與雲端同步會歸零）
-- `site.storageKey` = `cmu-micro-fin`
-- `site.dbDoc` = `progress`
+- `site.storageKey` = `micro-b1-final-review-1151`（2026-12-03 v2.2 起；原為 `cmu-micro-fin`，使用者同意舊進度不接）
+- `site.dbDoc` = `micro-b1-final-review-1151`（原為 `progress`）
 - 節的 id 或切法有變動時，改用 `contentVersion` ＋ `secMap`（目前 `contentVersion` = `2026-11-14-merge`）。現在已經有人在用，下次換 `contentVersion` 時 `secMap` 要列出「舊 id → 新 id」，不能再用空的 `{}`。規則見 `interactive-review-site` skill 的 schema.md。
 
 ## 必考標記的兩種來源（每則都附出處）
