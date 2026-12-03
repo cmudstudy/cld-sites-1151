@@ -1,0 +1,20 @@
+# 學期網站 repo 自動檢查（正本：總部 repo tools/ci/sites-check.yml，放到學期 repo 的 .github/workflows/check.yml）
+# 推 draft 或 main 時跑 .github/scripts/check_sites.py：README 表格、期末與全範圍網站的資料與模板對齊、
+# Firebase 設定、考前小窩連結與 kit、有沒有放進私人檔案或 token。
+# 只檢查、不部署：上架照舊由 Claude 推 main，GitHub Pages 自己發布。
+# 失敗時 GitHub 會寄信給推送的人。
+name: 自動檢查
+on:
+  push:
+    branches: [draft, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查
+        run: python3 .github/scripts/check_sites.py . --branch "${GITHUB_REF_NAME}"
