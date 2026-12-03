@@ -271,6 +271,7 @@ html.bmodal-open,html.bmodal-open body{overflow:hidden}
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast" hidden></div>
 <script id="site-data" type="application/json">__DATA__</script>
+<script id="fb-config" type="application/json">null</script>
 <script id="app-code">
 const D=JSON.parse(document.getElementById("site-data").textContent);
 /* ---------- 離線版：按下按鈕時把網站內容與全部圖片打包成單一 HTML ---------- */
@@ -395,7 +396,7 @@ function dueText(d){const n=d-today();return n<=0?"今天":n===1?"明天（"+dnL
 
 /* ---------- progress: db (private per person) + localStorage backup ---------- */
 const SK=D.site.storageKey;const LS_KEY=SK+"-progress-v1",FAV_KEY=SK+"-fav-v1",PREF_KEY=SK+"-prefs-v1",X_KEY=SK+"-exam-v1";
-let P={},FAV={},X={},docRef=null,saving=false,pendingSave=false,saveTimer=null;
+let P={},FAV={},X={},docRef=null,saving=false,pendingSave=false,saveTimer=null,saveQueued=false;
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 try{const ns=navigator.storage;if(ns&&ns.persist&&ns.persisted)ns.persisted().then(p=>p||ns.persist()).catch(()=>{});}catch(e){} /* 申請瀏覽器不要自動清掉本機進度（GitHub Pages 版與沒登入時靠 localStorage） */
@@ -403,7 +404,7 @@ function lsWrite(){lsSet(LS_KEY,P);lsSet(FAV_KEY,FAV);lsSet(X_KEY,X);}
 function merge(a,b){const out={...a};for(const k in b){const x=out[k],y=b[k];if(!x||((y&&y.t)||0)>((x&&x.t)||0))out[k]=y;}return out;}
 async function initStore(){
   try{
-    if(!window.claude||!window.claude.use) return;
+    if(!window.claude||!window.claude.use){fbInit();return;}
     const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
     if(!d||!u) return;
     const uid=await u.id(); if(!uid) return;
@@ -417,15 +418,110 @@ async function initStore(){
   }catch(e){docRef=null;}
 }
 async function save(){
+  clearTimeout(saveTimer);saveTimer=null;saveQueued=false;
   lsWrite();
   if(!docRef) return;
   if(saving){pendingSave=true;return;}
   saving=true;
-  try{await docRef.set({p:P,f:FAV,x:X,updated:Date.now()});}catch(e){}
+  try{await docRef.set({p:P,f:FAV,x:X,updated:Date.now()});if(docRef&&docRef.fb&&FB.err){fbSay("");}}
+  catch(e){if(docRef&&docRef.fb)fbSay("雲端儲存失敗，進度先存在這台裝置，稍後作答時會再試。",1);}
   saving=false;
   if(pendingSave){pendingSave=false;save();}
 }
-function saveSoon(){lsWrite();clearTimeout(saveTimer);saveTimer=setTimeout(save,1200);}
+/* Firebase 版最多每 20 秒寫一次雲端（免費額度一天 2 萬次寫入），離開或切走頁面時立刻補存；本機每次都立刻存 */
+const FB_THROTTLE=20000;
+function saveSoon(){lsWrite();saveQueued=true;
+  if(docRef&&docRef.fb){if(!saveTimer)saveTimer=setTimeout(save,FB_THROTTLE);return;}
+  clearTimeout(saveTimer);saveTimer=setTimeout(save,1200);}
+function flushSave(){if(saveQueued)save();}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSave();});
+window.addEventListener("pagehide",flushSave);
+
+/* ---------- 雲端同步（GitHub Pages 版）：Google 登入 → Firebase Firestore users/{uid}/sites/{dbDoc} ----------
+   三層：Claude 版用 Claude db（initStore）；網頁版有 fb-config 就用 Google 登入存 Firebase；都沒有就只存瀏覽器。
+   兩邊紀錄不互通。fb-config 由 build.py 填入，模板本身是 null（公開版、下載的模板、離線版都不帶設定）。 */
+const FB_CFG=(()=>{try{const e=document.getElementById("fb-config");const c=e?JSON.parse(e.textContent):null;return c&&c.apiKey&&c.projectId?c:null;}catch(e){return null;}})();
+const FB_VER="10.14.1",FB_UID_KEY=SK+"-fbuid-v1";
+const FB={on:false,ready:false,loadErr:false,user:null,busy:false,open:false,msg:"",err:false,mods:null,auth:null,db:null};
+const INAPP=/Line\/|Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|KAKAOTALK/i.test(navigator.userAgent||"");
+function fbSay(m,err){FB.msg=m||"";FB.err=!!err;fbPaint();}
+function fbSum(){return "雲端同步（Google 登入）"+(FB.user?"・已登入":"");}
+function fbInner(){
+  let h="";
+  if(FB.loadErr) h+=`<p>雲端同步載入失敗（可能是網路不穩或瀏覽器擋住），進度先存在這台裝置。重新整理頁面可以再試一次。</p>`;
+  else if(!FB.ready) h+=`<p>載入中…</p>`;
+  else if(FB.user){const n=FB.user.email||FB.user.displayName||"Google 帳號";
+    h+=`<p>已用 <b>${esc(n)}</b> 登入。作答紀錄、收藏與考試日期會自動存到雲端；換手機或電腦時，打開這個網站、用同一個帳號登入就能接著寫。</p>
+    <div class="pgrow"><button type="button" class="ghost" data-fb="out">登出</button><button type="button" class="ghost" data-fb="clear">清除雲端紀錄</button></div>`;}
+  else{h+=`<p>用 Google 帳號登入後，作答紀錄、收藏與考試日期會自動存到雲端，換手機或電腦用同一個帳號登入就能接著寫。登入前在這台裝置寫的紀錄會一起併進去。不登入也能用，進度只存在這台裝置的瀏覽器。</p>
+    ${INAPP?`<p class="pgmsg bad">現在是在 App 內建的瀏覽器裡（例如 LINE、Instagram），Google 不允許在這裡登入：請從右上角選單選「用瀏覽器開啟」，改用 Safari 或 Chrome。</p>`:""}
+    <div class="pgrow"><button type="button" class="xbtn" data-fb="in"${FB.busy?" disabled":""}>${FB.busy?"登入中…":"用 Google 登入"}</button></div>`;}
+  if(FB.msg)h+=`<p class="pgmsg${FB.err?" bad":""}">${FB.msg}</p>`;
+  return h;}
+function fbBox(){if(!FB.on)return "";return `<details class="info" id="fbDet"${FB.open?" open":""}><summary id="fbSum">${fbSum()}</summary><div class="muted infotxt" id="fbBody">${fbInner()}</div></details>`;}
+function fbPaint(){const b=document.getElementById("fbBody");if(b)b.innerHTML=fbInner();const s=document.getElementById("fbSum");if(s)s.textContent=fbSum();}
+async function fbInit(){
+  if(!FB_CFG||OFFLINE||!/^https?:$/.test(location.protocol))return;
+  FB.on=true;render(true);
+  try{
+    const b="https://www.gstatic.com/firebasejs/"+FB_VER+"/";
+    const [app,auth,fs]=await Promise.all([import(b+"firebase-app.js"),import(b+"firebase-auth.js"),import(b+"firebase-firestore.js")]);
+    FB.mods={app,auth,fs};
+    const a=app.initializeApp(FB_CFG);
+    FB.auth=auth.getAuth(a);FB.db=fs.getFirestore(a);
+    FB.ready=true;fbPaint();
+    auth.onAuthStateChanged(FB.auth,u=>{fbUser(u);});
+  }catch(e){FB.loadErr=true;fbPaint();}
+}
+async function fbUser(u){
+  FB.user=u||null;
+  if(!u){if(docRef&&docRef.fb)docRef=null;fbPaint();return;}
+  const fs=FB.mods.fs,ref=fs.doc(FB.db,"users",u.uid,"sites",D.site.dbDoc);
+  try{
+    fbSay("同步中…");
+    const snap=await fs.getDoc(ref);
+    const d0=(snap.exists()&&snap.data())||{};const remote=d0.p||{},rf=d0.f||{},rx=d0.x||{};
+    const before=JSON.stringify([remote,rf,rx]);
+    const prev=lsGet(FB_UID_KEY);
+    if(prev&&prev!==u.uid){P=remote;FAV=rf;X=rx;applyAlias();}  /* 這台裝置上次登入的是別的帳號：不把那個人的紀錄併進來 */
+    else{P=merge(remote,P);FAV=Object.assign({},rf,FAV);applyAlias();if((rx.t||0)>(X.t||0))X=rx;}
+    lsSet(FB_UID_KEY,u.uid);lsWrite();
+    docRef={fb:true,set:o=>fs.setDoc(ref,JSON.parse(JSON.stringify(o))),del:()=>fs.deleteDoc(ref)};
+    fbSay("");
+    if(JSON.stringify([P,FAV,X])!==before) save();
+    if(state.screen==="setup")autoCram();
+    render(true);
+  }catch(e){docRef=null;const c=(e&&e.code)||"";
+    fbSay(c==="permission-denied"?"雲端拒絕讀取（權限設定有問題），進度先存在這台裝置。":"讀取雲端紀錄失敗，進度先存在這台裝置。重新整理頁面可以再試一次。",1);}
+}
+async function fbLogin(){
+  if(!FB.ready||FB.busy)return;
+  const A=FB.mods.auth,p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  FB.busy=true;FB.open=true;fbSay("");
+  try{await A.signInWithPopup(FB.auth,p);}
+  catch(e){const c=(e&&e.code)||"";
+    if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"||c==="auth/user-cancelled")fbSay("已取消登入。");
+    else if(c==="auth/popup-blocked")fbSay("登入視窗被瀏覽器擋住了：請允許這個網站開啟彈出式視窗，再按一次「用 Google 登入」。",1);
+    else if(c==="auth/unauthorized-domain")fbSay("這個網址還沒加入雲端的授權網域，暫時無法登入。",1);
+    else if(c==="auth/network-request-failed")fbSay("網路連線失敗，請稍後再試。",1);
+    else fbSay("登入失敗（"+esc(c||"未知錯誤")+"）。如果是在 LINE、Instagram 等 App 裡打開的，請改用 Safari 或 Chrome。",1);}
+  FB.busy=false;fbPaint();}
+async function fbLogout(){FB.open=true;if(saveQueued)await save();try{await FB.mods.auth.signOut(FB.auth);fbSay("已登出。這台裝置上的進度還在，之後只存在這台裝置。");}catch(e){fbSay("登出失敗，請稍後再試。",1);}}
+function fbAsk(){return new Promise(res=>{if(document.querySelector(".pdfask"))return res(false);
+  const d=document.createElement("div");d.className="pdfask";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  d.innerHTML=`<div class="pdfask-card"><div class="pdfask-t">清除雲端紀錄？</div><p class="pdfask-s">會刪掉雲端上這個網站的作答紀錄、收藏與考試日期，然後登出，刪了不能復原（需要的話先用「進度備份」下載一份）。這台裝置上的進度不受影響。其他還登入著的手機或電腦，之後作答時會把它們自己的進度再存上去，要完全清乾淨請在那些裝置也登出。</p>
+  <button type="button" class="pdfask-o" data-m="yes"><b>確定清除並登出</b></button><button type="button" class="pdfask-x" data-m="">取消</button></div>`;
+  const done=m=>{d.remove();document.removeEventListener("keydown",kd);res(m==="yes");};const kd=e=>{if(e.key==="Escape")done(null);};
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)done(b.dataset.m);else if(e.target===d)done(null);});
+  document.addEventListener("keydown",kd);document.body.appendChild(d);const f=d.querySelector(".pdfask-x");if(f)f.focus();});}
+async function fbClear(){FB.open=true;if(!(await fbAsk()))return;
+  const r=docRef;if(!r||!r.fb)return;
+  clearTimeout(saveTimer);saveTimer=null;saveQueued=false;docRef=null;
+  try{await r.del();await FB.mods.auth.signOut(FB.auth);fbSay("已清除雲端紀錄並登出。這台裝置上的進度還在。");}
+  catch(e){docRef=r;fbSay("清除失敗，請稍後再試。",1);}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fb]");if(!b)return;
+  const a=b.dataset.fb;if(a==="in")fbLogin();else if(a==="out")fbLogout();else if(a==="clear")fbClear();});
+document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="fbDet")FB.open=e.target.open;},true);
 
 const PG_SITE=SK,PG_BTN={p:"xbtn",s:"ghost"};
 const PG_MERGE="兩邊的紀錄都留下，同一題取較新的那次作答（記憶曲線排程跟著它），收藏兩邊加起來，考試日期取較新改的那次。";
@@ -613,6 +709,7 @@ function setupHTML(){
       ${D.site.deco==="pill"?`<div class="pill" aria-hidden="true"><i></i><i></i></div>`:D.site.deco==="tissue"?`<div class="tissue" aria-hidden="true"></div>`:""}
       <div class="infos">
         <details class="info"><summary>${OFFLINE?"離線版（目前使用中）":"下載離線版"}</summary><div class="muted infotxt"><p>${offlineNote()}</p>${OFFLINE?"":`<div class="row"><button class="xbtn" id="dlOff">下載離線版</button></div>`}</div></details>
+        ${fbBox()}
         <details class="info" id="pgDet"><summary>進度備份（下載／上傳）</summary><div class="muted infotxt" id="pgBody">${progBoxInner()}</div></details>
         <details class="info lede-box"><summary>網頁提示詞</summary><div class="promptbox"><div class="row"><button class="xbtn" id="copyPrompt">複製提示詞</button><button id="dlTpl">下載網站模板</button><button class="ghost" id="copyTpl">複製模板</button></div><small class="muted">通用版，任何科目都能用：複製提示詞並下載網站模板，連同你的講義、考古題交給 Claude。下載沒反應時改按「複製模板」，貼到文字檔存成 template.html。</small><pre class="promptpre" id="promptText">${esc(PROMPT)}</pre></div></details>
       <details class="info"><summary>網頁說明</summary><div class="muted infotxt">
