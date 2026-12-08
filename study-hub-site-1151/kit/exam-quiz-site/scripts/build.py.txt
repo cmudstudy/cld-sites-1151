@@ -41,8 +41,8 @@ if pr:
     t=sub(r'(?<=/\*PROMPT\*/).*?(?=/\*/PROMPT\*/)',p,t)
 if not nofb:
     if not fb:
-        c=os.path.join(here,'..','..','tools','firebase-config.json')
-        fb=c if os.path.exists(c) else None
+        fb=next((c for c in (os.path.join(here,'..','..','..','tools','firebase-config.json'),
+                             os.path.join(here,'..','..','tools','firebase-config.json')) if os.path.exists(c)),None)
     if fb:
         slot='<script id="fb-config" type="application/json">null</script>'
         if slot in t:
