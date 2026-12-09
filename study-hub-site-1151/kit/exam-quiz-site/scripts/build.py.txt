@@ -3,7 +3,7 @@
 usage: build.py TEMPLATE DATA.json THEME.css OUT.html [--prompt PROMPT.md] [--schema SCHEMA.md] [--firebase CONFIG.json | --no-firebase]
 --schema 只在提示詞含 {{SCHEMA}}、而規範檔不在預設位置時才需要指定。
 --firebase 指定 Firebase 網頁設定（GitHub Pages 版用 Google 登入同步作答紀錄）；沒指定時，
-  自動找正本 repo 的 tools/firebase-config.json（只有私人正本有，公開版與技能內備份沒有，就不加）。
+  依序檢查環境變數 FIREBASE_CONFIG、目前工作目錄的 tools/firebase-config.json，以及上層目錄的 tools/firebase-config.json（找不到就不加）。
   --no-firebase 強制不加。
 TEMPLATE can be assets/template.html or a template.html exported from any site ("下載網站模板")."""
 import sys,re,json,subprocess,os
@@ -41,8 +41,10 @@ if pr:
     t=sub(r'(?<=/\*PROMPT\*/).*?(?=/\*/PROMPT\*/)',p,t)
 if not nofb:
     if not fb:
-        fb=next((c for c in (os.path.join(here,'..','..','..','tools','firebase-config.json'),
-                             os.path.join(here,'..','..','tools','firebase-config.json')) if os.path.exists(c)),None)
+        fb=next((c for c in (os.environ.get('FIREBASE_CONFIG'),
+                             os.path.join(os.getcwd(),'tools','firebase-config.json'),
+                             os.path.join(here,'..','..','..','tools','firebase-config.json'),
+                             os.path.join(here,'..','..','tools','firebase-config.json')) if c and os.path.exists(c)),None)
     if fb:
         slot='<script id="fb-config" type="application/json">null</script>'
         if slot in t:
