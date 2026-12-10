@@ -20,7 +20,7 @@
         "scripts/pdf_figs.py.txt",
         "scripts/validate.py.txt"
       ],
-      "toolsUpdatedAt": "2026-12-01 23:31:58"
+      "toolsUpdatedAt": "2026-12-10 13:58:56"
     },
     "interactive-review-site": {
       "title": "互動複習網站",
@@ -41,7 +41,7 @@
         "scripts/pdf_figs.py.txt",
         "scripts/validate.py.txt"
       ],
-      "toolsUpdatedAt": "2026-12-01 23:31:58"
+      "toolsUpdatedAt": "2026-12-10 13:58:56"
     },
     "image-id-drill-site": {
       "title": "認圖片網站",
@@ -62,7 +62,7 @@
         "scripts/pdf_figs.py.txt",
         "scripts/validate.py.txt"
       ],
-      "toolsUpdatedAt": "2026-12-01 23:31:58"
+      "toolsUpdatedAt": "2026-12-10 13:58:56"
     }
   }
 }
