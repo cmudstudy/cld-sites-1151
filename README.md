@@ -37,6 +37,7 @@
 | `pharm-b1-final-quiz/` | 刷題 | 藥理學B1-期末刷題 | CMU_藥理學B1期末刷題_1151_D45菜菜撈撈_v2.2 | 2026-12-05 | [開啟](https://claude.ai/artifact/MKiBhE43SpmQRk4uBknMBc) |
 | `pharm-b1-final-review/` | 複習 | 藥理學B1-期末複習 | CMU_藥理學B1期末複習_1151_D45菜菜撈撈_v2.2 | 2026-12-11 | [開啟](https://claude.ai/artifact/2U4mGmAwXn4rotQ2q4kLxq) |
 | `pharm-b1-mid-quiz/` | 刷題 | 藥理學B1-期中刷題 | CMU藥理學B1期中刷題_1151_D45菜菜撈撈_v3.2 | 2026-11-07 | [開啟](https://claude.ai/artifact/9PqPuCGb5iF1yJg3vATJwR) |
+| `pharm-lab-final-quiz/` | 刷題 | 藥理學實驗-期末刷題 | CMU_藥理學實驗期末刷題_1151_D45菜菜撈撈_v1.0 | 2026-12-12 | [開啟](https://claude.ai/artifact/2F9ZcBgqPRZ9hLCLCQ6XVe) |
 
 | 資料夾 | 內容 |
 |---|---|
