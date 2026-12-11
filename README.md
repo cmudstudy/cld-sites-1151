@@ -21,8 +21,8 @@
 | `micro-b1-final-quiz/` | 刷題 | 微免B1-期末刷題 | CMU_微免B1期末刷題_1151_D45菜菜撈撈_v2.3 | 2026-12-05 | [開啟](https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd) |
 | `micro-b1-final-review/` | 複習 | 微免B1-期末複習 | CMU_微免B1期末複習_1151_D45菜菜撈撈_v2.2 | 2026-12-03 | [開啟](https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X) |
 | `micro-b1-mid-quiz/` | 刷題 | 微免B1-期中刷題 | CMU微免B1期中刷題_1151_D45菜菜撈撈_v1.2 | 2026-11-07 | [開啟](https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n) |
-| `od-final-quiz/` | 刷題 | 牙體復形學-期末刷題 | CMU_OD期末刷題_1151_D45菜菜撈撈_v2.3 | 2026-12-05 | [開啟](https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW) |
-| `od-final-review/` | 複習 | 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v2.3 | 2026-12-05 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) |
+| `od-final-quiz/` | 刷題 | 牙體復形學-期末刷題 | CMU_OD期末刷題_1151_D45菜菜撈撈_v2.4 | 2026-12-11 | [開啟](https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW) |
+| `od-final-review/` | 複習 | 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v2.4 | 2026-12-11 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) |
 | `od-mid-quiz/` | 刷題 | 牙體復形學-期中刷題 | CMU牙體復形學期中刷題_1151_D45菜菜撈撈_v1.1 | 2026-11-07 | [開啟](https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS) |
 | `od-mid-review/` | 複習 | 牙體復形學-期中複習 | CMU_OD期中複習_1151_D45菜菜撈撈_v2.1 | 2026-11-07 | [開啟](https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa) |
 | `odlab-mid-drill/` | 認圖片 | 牙體復形學實驗-期中跑考 | CMU_OD實期中跑考_1151_D45菜菜撈撈_v1.4 | 2026-11-15 | [開啟](https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT) |
@@ -60,6 +60,6 @@
 
 原樣最後一版：commit `883121e`（main）、`aea01e2`（draft）。
 
-最後整理：2026-12-05
+最後整理：2026-12-11
 
 「網站最後更新」是網站本體最後一次發布的日期（台灣時間）；每次備份網站時一併更新。
