@@ -54,6 +54,28 @@
    ]
   },
   {
+   "id": "pharmlab",
+   "name": "藥理學實驗",
+   "tile": "blue",
+   "art": "<g transform=\"translate(-4 2)\"><use href=\"#tooth-happy\"/></g><path class=\"white ln\" d=\"M104 40h16v18l16 32a6 6 0 0 1-5 9h-38a6 6 0 0 1-5-9l16-32Z\"/><path class=\"green ln\" d=\"M95 78h34l7 12a6 6 0 0 1-5 9h-38a6 6 0 0 1-5-9Z\"/><path class=\"ln nf\" d=\"M101 40h22\"/><circle class=\"white ln\" cx=\"106\" cy=\"88\" r=\"3\"/><circle class=\"white ln\" cx=\"119\" cy=\"92\" r=\"2\"/><circle class=\"coral ln\" cx=\"128\" cy=\"24\" r=\"7\"/>",
+   "exam": {
+    "mid": "",
+    "fin": "2026-12-14"
+   },
+   "rows": [
+    {
+     "style": "final",
+     "links": [
+      {
+       "label": "期末刷題",
+       "claude": "https://claude.ai/artifact/2F9ZcBgqPRZ9hLCLCQ6XVe",
+       "pages": "pharm-lab-final-quiz/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "public",
    "name": "公衛",
    "tile": "yellow",
