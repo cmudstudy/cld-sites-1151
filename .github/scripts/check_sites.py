@@ -9,6 +9,9 @@ usage: python3 check_sites.py [REPO_ROOT] [--branch draft|main]
   2. 期末與全範圍網站（資料夾名沒有 -mid-）：用這學期考前小窩 kit/ 的 validate.py 檢查內嵌的 data.json、
      用 align_check.py 檢查模板與提示詞和 kit 一致，且有 Firebase 設定（Pages 版靠它登入同步）
      期中網站維持舊版不動（2026-12-03 決定），只列出來不檢查
+     模板對齊（align_check）在 main 是 ❌、在 draft 只是 ⚠️（2026-12-12 決定）：
+       要試做新模板就只推 draft，確認效果後再整批重 build 推 main
+     根目錄可放「對齊豁免.json」（{"資料夾名": "原因"}）讓某站長期不比對模板，原因留空會 ❌
   3. 考前小窩：data.json 是合法 JSON、兩個版本都在、每個 pages 連結指到的資料夾都存在、kit 的檔案齊全
   4. 公開 repo 不放私人東西：不能有 firebase-config.json、交接、handoff、.env，也不能有 token 或私鑰
 """
@@ -20,6 +23,7 @@ if '--branch' in A:
     i = A.index('--branch'); BRANCH = A[i + 1]; del A[i:i + 2]
 ROOT = os.path.abspath(A[0] if A else '.')
 ERR, WARN, OK = [], [], []
+EXEMPT = {}
 KIND = {'quiz': 'exam-quiz-site', 'review': 'interactive-review-site', 'drill': 'image-id-drill-site',
         'atlas': 'image-id-drill-site'}
 
@@ -65,6 +69,18 @@ else:
     if not gone and not extra:
         good('README 表格和 %d 個網站資料夾對得上' % len(sites))
 
+# 對齊豁免清單：{"資料夾名": "原因"}，讓某站長期不比對模板（例：期中網站以外的特例）
+ex = os.path.join(ROOT, '對齊豁免.json')
+if os.path.isfile(ex):
+    try:
+        for kk, vv in json.load(open(ex, encoding='utf-8')).items():
+            if not isinstance(vv, str) or not vv.strip():
+                bad('對齊豁免.json 的「%s」沒寫原因，每一筆都要寫為什麼不比對模板' % kk)
+            else:
+                EXEMPT[kk] = vv.strip()
+    except ValueError as e:
+        bad('對齊豁免.json 不是合法 JSON：%s' % e)
+
 # 2. 網站
 tmp = tempfile.mkdtemp()
 try:
@@ -103,15 +119,26 @@ try:
                         probs.append('validate.py 沒過：\n' + (r.stdout + r.stderr).strip())
                 except ValueError as e:
                     probs.append('內嵌的 data.json 不是合法 JSON：%s' % e)
-            r = subprocess.run([sys.executable, os.path.join(tmp, k, 'align_check.py'), page, os.path.join(kitdir, k)],
-                               capture_output=True, text=True)
-            if r.returncode:
-                probs.append('align_check 沒對齊：\n' + (r.stdout + r.stderr).strip())
+            softs = []
+            if s in EXEMPT:
+                print('ℹ️ %s：在對齊豁免.json 裡，不比對模板（原因：%s）' % (s, EXEMPT[s]))
+            else:
+                r = subprocess.run([sys.executable, os.path.join(tmp, k, 'align_check.py'), page, os.path.join(kitdir, k)],
+                                   capture_output=True, text=True)
+                if r.returncode:
+                    detail = 'align_check 沒對齊：\n' + (r.stdout + r.stderr).strip()
+                    # main（上架）必須全站同一份模板；draft 允許單站先試做，只提醒
+                    (probs if BRANCH == 'main' else softs).append(detail)
             fb = re.search(r'<script id="fb-config" type="application/json">(.*?)</script>', html, re.S)
             if not fb or fb.group(1).strip() == 'null':
                 probs.append('沒有 Firebase 設定（Pages 版不能登入同步）：build 時要在正本 repo 裡跑，或加 --firebase')
             if probs:
                 bad('%s（%s）' % (s, k), '\n'.join(probs))
+            elif softs:
+                warn('%s（%s）模板和 kit 不一致，draft 先放行；推 main 前要整批重 build' % (s, k))
+                print('   ' + '\n'.join(softs).strip().replace('\n', '\n   ')[-2000:])
+            elif s in EXEMPT:
+                good('%s：資料通過、有 Firebase 設定（模板已豁免比對）' % s)
             else:
                 good('%s：資料通過、和 kit 對齊、有 Firebase 設定' % s)
         if mids:
