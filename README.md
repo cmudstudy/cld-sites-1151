@@ -21,13 +21,13 @@
 | `micro-b1-final-quiz/` | 刷題 | 微免B1-期末刷題 | CMU_微免B1期末刷題_1151_D45菜菜撈撈_v2.4 | 2026-12-12 | [開啟](https://claude.ai/artifact/T3MeuBRjqnDRZjNek5pGPd) |
 | `micro-b1-final-review/` | 複習 | 微免B1-期末複習 | CMU_微免B1期末複習_1151_D45菜菜撈撈_v2.3 | 2026-12-12 | [開啟](https://claude.ai/artifact/9bcmdp8WgPF1B5Y1f7sP9X) |
 | `micro-b1-mid-quiz/` | 刷題 | 微免B1-期中刷題 | CMU微免B1期中刷題_1151_D45菜菜撈撈_v1.2 | 2026-11-07 | [開啟](https://claude.ai/artifact/KLJri8Nq6urcxF9wyWHG8n) |
-| `od-final-quiz/` | 刷題 | 牙體復形學-期末刷題 | CMU_OD期末刷題_1151_D45菜菜撈撈_v2.6 | 2026-12-12 | [開啟](https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW) |
-| `od-final-review/` | 複習 | 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v2.6 | 2026-12-12 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) |
+| `od-final-quiz/` | 刷題 | 牙體復形學-期末刷題 | CMU_OD期末刷題_1151_D45菜菜撈撈_v2.7 | 2026-12-13 | [開啟](https://claude.ai/artifact/BCv4dDx8RtbXWLc9SkbutW) |
+| `od-final-review/` | 複習 | 牙體復形學-期末複習 | CMU_OD期末複習_1151_D45菜菜撈撈_v2.7 | 2026-12-13 | [開啟](https://claude.ai/artifact/Jktg5CqCRUmnAfbNzdp5wy) |
 | `od-mid-quiz/` | 刷題 | 牙體復形學-期中刷題 | CMU牙體復形學期中刷題_1151_D45菜菜撈撈_v1.1 | 2026-11-07 | [開啟](https://claude.ai/artifact/TrXSYjPDk9DLF7vKnewBdS) |
 | `od-mid-review/` | 複習 | 牙體復形學-期中複習 | CMU_OD期中複習_1151_D45菜菜撈撈_v2.1 | 2026-11-07 | [開啟](https://claude.ai/artifact/4ivhDLBE3rLWv4pm3PTWLa) |
 | `odlab-mid-drill/` | 認圖片 | 牙體復形學實驗-期中跑考 | CMU_OD實期中跑考_1151_D45菜菜撈撈_v1.4 | 2026-11-15 | [開啟](https://claude.ai/artifact/1NmNAztrC8VQs4s9a3PEPT) |
-| `path-c-final-quiz/` | 刷題 | 病理學C-期末刷題 | CMU_病理學C期末刷題_1151_D45菜菜撈撈_v1.4 | 2026-12-12 | [開啟](https://claude.ai/artifact/Jeb8HCJxwF1ETXrbuHXXPD) |
-| `path-c-final-review/` | 複習 | 病理學C-期末複習 | CMU_病理學C期末複習_1151_D45菜菜撈撈_v2.6 | 2026-12-12 | [開啟](https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny) |
+| `path-c-final-quiz/` | 刷題 | 病理學C-期末刷題 | CMU_病理學C期末刷題_1151_D45菜菜撈撈_v1.5 | 2026-12-13 | [開啟](https://claude.ai/artifact/Jeb8HCJxwF1ETXrbuHXXPD) |
+| `path-c-final-review/` | 複習 | 病理學C-期末複習 | CMU_病理學C期末複習_1151_D45菜菜撈撈_v2.7 | 2026-12-13 | [開啟](https://claude.ai/artifact/WzbaP2Lryy899AkRR7XDny) |
 | `path-c-mid-quiz/` | 刷題 | 病理學C-期中刷題 | CMU病理學C期中刷題_1151_D45菜菜撈撈_v3.3 | 2026-11-07 | [開啟](https://claude.ai/artifact/RcVcmw8UyNE8m34pkHMPdN) |
 | `pathlab-b-final-drill/` | 認圖片 | 病理實B-期末跑考 | CMU_病理實B期末跑考_1151_D45菜菜撈撈_v2.3 | 2026-12-12 | [開啟](https://claude.ai/artifact/GZjqy81BEyRtqUqsnMFU6E) |
 | `pathlab-b-mid-atlas/` | 認圖片 | 病理實B-期中玻片圖譜 | CMU病理實B期中玻片圖譜_牙醫系_1151 | 2026-11-07 | [開啟](https://claude.ai/artifact/L8qZWsRTmgQxrdcpy298WB) |
@@ -61,6 +61,6 @@
 
 原樣最後一版：commit `883121e`（main）、`aea01e2`（draft）。
 
-最後整理：2026-12-12
+最後整理：2026-12-13
 
 「網站最後更新」是網站本體最後一次發布的日期（台灣時間）；每次備份網站時一併更新。
