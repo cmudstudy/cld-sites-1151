@@ -108,6 +108,28 @@
    ]
   },
   {
+   "id": "acu",
+   "name": "針灸學概論",
+   "tile": "lilac",
+   "art": "<g transform=\"translate(-6 2)\"><use href=\"#tooth-happy\"/></g><path class=\"ln nf\" d=\"M112 46V96\"/><rect class=\"yellow ln\" x=\"106\" y=\"18\" width=\"12\" height=\"28\" rx=\"3\"/><path class=\"ln nf\" d=\"M106 26h12M106 32h12M106 38h12\"/><circle class=\"coral ln\" cx=\"112\" cy=\"14\" r=\"4\"/><path class=\"ln nf\" d=\"M126 60l6-4M126 70h8M126 80l6 4\"/>",
+   "exam": {
+    "mid": "2026-10-29",
+    "fin": "2026-12-24"
+   },
+   "rows": [
+    {
+     "style": "final",
+     "links": [
+      {
+       "label": "期末複習",
+       "claude": "https://claude.ai/artifact/JRi2shYvSmSHFmRpuqTEmc",
+       "pages": "acu-final-review/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "path",
    "name": "病理學 C",
    "tile": "rose",
