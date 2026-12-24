@@ -38,10 +38,11 @@
         "references/schema.md",
         "scripts/align_check.py.txt",
         "scripts/build.py.txt",
+        "scripts/coverage_check.py.txt",
         "scripts/pdf_figs.py.txt",
         "scripts/validate.py.txt"
       ],
-      "toolsUpdatedAt": "2026-12-10 13:58:56"
+      "toolsUpdatedAt": "2026-12-25 02:10:54"
     },
     "image-id-drill-site": {
       "title": "認圖片網站",

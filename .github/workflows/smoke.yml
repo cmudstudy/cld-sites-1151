@@ -1,0 +1,35 @@
+# 上架後線上實測（正本：總部 repo tools/ci/sites-smoke.yml，放到學期 repo 的 .github/workflows/smoke.yml）
+# 推 main 後等 GitHub Pages 換成新版，用真的瀏覽器打開每個網站：程式錯誤、讀不到的檔案、版面溢出、
+# 標題、雲端同步能不能載入、刷題網站能不能作答。手機寬度截圖放在這次執行的 Artifacts（留 14 天）。
+# 只檢查、不部署，也不會改網站。手動重跑：Actions → 上架後實測 → Run workflow。
+name: 上架後實測
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smoke
+  cancel-in-progress: true   # 連續推兩次時只測最新的
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: 安裝瀏覽器工具與中文字型
+        run: |
+          pip install playwright
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - name: 實測
+        run: python3 .github/scripts/smoke_sites.py . --base "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" --shots shots
+      - name: 保存截圖
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 手機截圖
+          path: shots
+          retention-days: 14
+          if-no-files-found: ignore

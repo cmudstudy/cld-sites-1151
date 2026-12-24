@@ -36,4 +36,4 @@
 - [x] 2026-12-23 v2.5：重切成細卡、加每章總覽卡，測驗增為 288 題（題庫優先），附講義清單 `checklists/`。
 
 ## 兩個分支的差別
-- 2026-12-23：main 的 `index.html` 內嵌提示詞用 main 小窩 `kit/` 的版本（draft 與 Claude 版用較新的），內容與模板程式相同；小窩 `kit/` 上到 main 後，下次重 build 就會一致。
+- 目前沒有差別：2026-12-24 全站重新組裝後，main、draft 與 Claude 版的 `index.html` 完全相同。
