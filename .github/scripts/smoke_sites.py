@@ -34,6 +34,7 @@ BASE, SHOTS = opt('--base').rstrip('/') + '/', opt('--shots')
 ONLY = [x.strip().rstrip('/') for x in opt('--only').split(',') if x.strip()]
 ROOT = os.path.abspath(A[0] if A else '.')
 WAIT = 15 * 60  # 等發布最多幾秒
+FB_BOX = "document.querySelector('#fbBody,[data-fbbox]')"  # 三種網站「雲端同步」那一格；載入成功會出現「登入 Google」
 if not BASE.startswith('http'):
     sys.exit(__doc__)
 
@@ -100,8 +101,8 @@ with sync_playwright() as p:
                         probs[s].append('標題「%s」和 README 的「%s」不同' % (pg.title(), names[s]))
                     if fb and fb.group(1).strip() != 'null' and not LOCAL:
                         try:
-                            pg.wait_for_function("typeof FB!=='undefined'&&(FB.ready||FB.loadErr)", timeout=30000)
-                            ok = pg.evaluate('FB.ready')
+                            pg.wait_for_function(FB_BOX + '&&!/載入中/.test(' + FB_BOX + '.textContent)', timeout=30000)
+                            ok = pg.evaluate('/登入 Google/.test(' + FB_BOX + '.textContent)')
                         except Exception:  # noqa
                             ok = False
                         (notes if ok else probs)[s].append('雲端同步載入成功' if ok else '雲端同步沒有載入成功')
