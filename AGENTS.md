@@ -10,3 +10,4 @@
 - **各網站的資料**：網站資料夾裡 `index.html` 的 `<script id="site-data">` 那一段就是該站的資料（題目、詳解、章節）；資料夾與科目的對照見 `README.md` 表格。考前小窩的資料在 `study-hub-site-1151/data.json`。
 - 這個 repo 是公開的：不要放交接、待辦、帳號設定或講義等原始教材。
 - **自動檢查**：推 `draft` 或 `main` 時 GitHub Actions 會跑 `.github/scripts/check_sites.py`（只檢查、不部署）。這支是總部 `tools/ci/check_sites.py` 的複本，要改先改總部。不要強制推送或刪除 `main`。
+- **上架後實測**：推 `main` 後會再跑 `.github/scripts/smoke_sites.py`，等 GitHub Pages 換成新版，用真的瀏覽器打開每個網站（程式錯誤、讀不到的檔案、版面溢出、標題、雲端同步、刷題能不能作答），手機截圖在那次執行的 Artifacts。上架後看 Actions「上架後實測」是不是綠燈；也可以手動 Run workflow。

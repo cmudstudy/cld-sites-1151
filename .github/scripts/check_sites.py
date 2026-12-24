@@ -5,7 +5,7 @@
 usage: python3 check_sites.py [REPO_ROOT] [--branch draft|main]
 
 檢查項目（任何一項 ❌ 就以錯誤結束，Actions 會標紅並寄信；⚠️ 只提醒）：
-  1. README 網站表格和資料夾對得上
+  1. README 網站表格和資料夾對得上，表格的網站名稱和網頁標題相同（版號沒跟著改會抓到）
   2. 現役網站（未列入 對齊豁免.json）：用這學期考前小窩 kit/ 的 validate.py 檢查內嵌的 data.json、
      用 align_check.py 檢查模板與提示詞和 kit 一致，且有 Firebase 設定（Pages 版靠它登入同步）
      模板對齊（align_check）在 main 是 ❌、在 draft 只是 ⚠️（2026-12-12 決定）：
@@ -15,7 +15,7 @@ usage: python3 check_sites.py [REPO_ROOT] [--branch draft|main]
   3. 考前小窩：data.json 是合法 JSON、兩個版本都在、每個 pages 連結指到的資料夾都存在、kit 的檔案齊全
   4. 公開 repo 不放私人東西：不能有 firebase-config.json、交接、handoff、.env，也不能有 token 或私鑰
 """
-import glob, json, os, re, shutil, subprocess, sys, tempfile
+import glob, html as htmllib, json, os, re, shutil, subprocess, sys, tempfile
 
 A = sys.argv[1:]
 BRANCH = os.environ.get('GITHUB_REF_NAME', '')
@@ -68,6 +68,17 @@ else:
         bad('有網站資料夾但 README 表格沒列：' + '、'.join(extra))
     if not gone and not extra:
         good('README 表格和 %d 個網站資料夾對得上' % len(sites))
+    named = dict(re.findall(r'^\|\s*`([^`/]+)/`\s*\|(?:[^|\n]*\|){2}\s*([^|\n]+?)\s*\|', rd(readme), re.M))
+    off = []
+    for s in sites:
+        t = re.search(r'<title>(.*?)</title>', rd(os.path.join(ROOT, s, 'index.html')), re.S)
+        t = htmllib.unescape(t.group(1)).strip() if t else '（沒有標題）'
+        if s in named and t != named[s]:
+            off.append('%s：網頁標題「%s」，README 寫「%s」' % (s, t, named[s]))
+    if off:
+        bad('README 的網站名稱和網頁標題不同', '\n'.join(off))
+    else:
+        good('README 的網站名稱都和網頁標題相同')
 
 # 對齊豁免清單：{"資料夾名": "原因"}，讓長期維持舊版或不跟新模板走的網站略過現行 kit 檢查
 ex = os.path.join(ROOT, '對齊豁免.json')
