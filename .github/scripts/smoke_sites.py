@@ -109,7 +109,12 @@ with sync_playwright() as p:
                     if re.search(r'<script id="site-data" type="application/json">\s*\{\s*"schema"\s*:\s*"exam-quiz-site/', html):
                         n0 = pg.evaluate('localStorage.length')
                         pg.get_by_role('button', name=re.compile('^開始練習')).first.click(timeout=8000)
-                        pg.locator('.opt').first.click(timeout=8000)
+                        pg.locator('.opt,[data-flip]').first.wait_for(timeout=8000)
+                        if pg.locator('.opt').count():
+                            pg.locator('.opt').first.click(timeout=8000)
+                        else:  # 第一題是非選題（單字卡）：翻卡再自評
+                            pg.locator('[data-flip]').first.click(timeout=8000)
+                            pg.locator('[data-self="Y"]').first.click(timeout=8000)
                         pg.wait_for_timeout(1200)
                         saved = pg.evaluate("Object.keys(localStorage).some(k=>/progress/.test(k)&&localStorage[k].length>10)")
                         (notes if saved else probs)[s].append('作答有存下來' if saved else '作答沒有存進瀏覽器（localStorage %d 筆）' % n0)

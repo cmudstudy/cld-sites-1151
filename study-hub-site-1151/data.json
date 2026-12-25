@@ -241,6 +241,28 @@
    ]
   },
   {
+   "id": "microlab",
+   "name": "微免實 B1",
+   "tile": "mint",
+   "art": "<g transform=\"translate(-6 2)\"><use href=\"#tooth-happy\"/></g><ellipse class=\"white ln\" cx=\"108\" cy=\"78\" rx=\"28\" ry=\"22\"/><ellipse class=\"green ln\" cx=\"108\" cy=\"78\" rx=\"21\" ry=\"15.5\"/><circle class=\"yellow ln\" cx=\"100\" cy=\"74\" r=\"3.2\"/><circle class=\"yellow ln\" cx=\"112\" cy=\"71\" r=\"2.6\"/><circle class=\"yellow ln\" cx=\"108\" cy=\"83\" r=\"3\"/><circle class=\"yellow ln\" cx=\"119\" cy=\"80\" r=\"2.2\"/><circle class=\"ln nf\" cx=\"101\" cy=\"46\" r=\"5\"/><path class=\"ln nf\" d=\"M105 43L124 26\"/><path class=\"coral ln\" d=\"M121 24l9-9 5 5-9 9Z\"/>",
+   "exam": {
+    "mid": "",
+    "fin": "2026-12-30"
+   },
+   "rows": [
+    {
+     "style": "final",
+     "links": [
+      {
+       "label": "期末刷題",
+       "claude": "https://claude.ai/artifact/1pzPZCSDA3QMHxjAPUfvEo",
+       "pages": "micro-lab-final-quiz/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "od",
    "name": "牙體復形學",
    "tile": "peach",
