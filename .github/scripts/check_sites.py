@@ -119,9 +119,11 @@ try:
             m = re.search(r'-(quiz|review|drill|atlas)$', s)
             if not m:
                 bad('%s：資料夾名要以 -quiz／-review／-drill／-atlas 結尾，才知道是哪種網站' % s); continue
-            k = KIND[m.group(1)]
             page = os.path.join(ROOT, s, 'index.html')
             html = rd(page)
+            # 用哪一套模板以網站資料的 schema 為準（例：看圖作答的 -quiz 用認圖片模板），沒寫才看資料夾名
+            sc = re.search(r'<script id="site-data" type="application/json">\s*\{\s*"schema"\s*:\s*"([\w-]+)/', html)
+            k = sc.group(1) if sc and sc.group(1) in KIND.values() else KIND[m.group(1)]
             probs = []
             d = re.search(r'<script id="site-data" type="application/json">(.*?)</script>', html, re.S)
             if not d:

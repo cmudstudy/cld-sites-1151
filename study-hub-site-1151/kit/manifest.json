@@ -33,6 +33,7 @@
         "assets/themes/notebook.css",
         "assets/themes/pastel.css",
         "assets/themes/slate.css",
+        "assets/themes/warriors.css",
         "references/example-data.json",
         "references/prompt.md",
         "references/schema.md",
@@ -42,7 +43,7 @@
         "scripts/pdf_figs.py.txt",
         "scripts/validate.py.txt"
       ],
-      "toolsUpdatedAt": "2026-12-25 02:10:54"
+      "toolsUpdatedAt": "2026-12-25 12:11:34"
     },
     "image-id-drill-site": {
       "title": "認圖片網站",
@@ -55,6 +56,7 @@
         "assets/themes/notebook.css",
         "assets/themes/pastel.css",
         "assets/themes/slate.css",
+        "assets/themes/warriors.css",
         "references/example-data.json",
         "references/prompt.md",
         "references/schema.md",
@@ -63,7 +65,7 @@
         "scripts/pdf_figs.py.txt",
         "scripts/validate.py.txt"
       ],
-      "toolsUpdatedAt": "2026-12-10 13:58:56"
+      "toolsUpdatedAt": "2026-12-25 12:11:34"
     }
   }
 }

@@ -106,7 +106,7 @@ with sync_playwright() as p:
                         except Exception:  # noqa
                             ok = False
                         (notes if ok else probs)[s].append('雲端同步載入成功' if ok else '雲端同步沒有載入成功')
-                    if s.endswith('-quiz') and 'id="app-code"' in html:
+                    if re.search(r'<script id="site-data" type="application/json">\s*\{\s*"schema"\s*:\s*"exam-quiz-site/', html):
                         n0 = pg.evaluate('localStorage.length')
                         pg.get_by_role('button', name=re.compile('^開始練習')).first.click(timeout=8000)
                         pg.locator('.opt').first.click(timeout=8000)
